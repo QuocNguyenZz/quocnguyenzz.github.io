@@ -1855,6 +1855,245 @@ html[data-theme="dark"] #invoiceModal{
   #invoiceModal .inv-kpi .k{font-size:9px; letter-spacing:.06em;}
 }
 /* v20261201-delivaddr-css-end */
+/* v20261202-addrmodal-css: the KPI thu 5 thanh nut + modal dia chi */
+#invoiceModal .inv-kpi.is-addr{cursor:pointer;}
+#invoiceModal .inv-kpi.is-addr:hover{border-color:var(--accent-bar);}
+#invoiceModal .inv-kpi.is-addr:focus-visible{outline:2px solid var(--focus); outline-offset:2px;}
+#invoiceModal .inv-kpi.is-addr::after{
+  content:'\203A'; position:absolute; top:8px; right:11px;
+  font-size:17px; line-height:1; font-weight:700; color:var(--accent-bar);
+  opacity:.55; transition:transform 140ms ease, opacity 140ms ease;
+}
+#invoiceModal .inv-kpi.is-addr:hover::after{transform:translateX(2px); opacity:1;}
+
+#addrModal{
+  --ad-tint:rgba(50,166,74,.055);
+  --ad-tint-2:rgba(50,166,74,.12);
+  --ad-hair:rgba(20,81,29,.09);
+  --ad-zebra:rgba(50,166,74,.028);
+  --ad-track:rgba(20,81,29,.18);
+  --ad-total-bg:#E4F3E9;
+  --ad-head-bg:#E9F5ED;
+  --ad-shadow:0 30px 70px -30px rgba(6,37,16,.44), 0 2px 8px rgba(6,37,16,.08);
+  display:none; position:fixed; inset:0; z-index:2150;
+  background:var(--overlay);
+  -webkit-backdrop-filter:blur(7px) saturate(115%); backdrop-filter:blur(7px) saturate(115%);
+  align-items:center; justify-content:center; overflow:auto;
+  padding:clamp(14px,3vw,38px) clamp(10px,2vw,20px);
+}
+html[data-theme="dark"] #addrModal{
+  --ad-tint:rgba(201,162,39,.06);
+  --ad-tint-2:rgba(201,162,39,.13);
+  --ad-hair:rgba(237,230,216,.08);
+  --ad-zebra:rgba(201,162,39,.032);
+  --ad-track:rgba(237,230,216,.14);
+  --ad-total-bg:#1B1B22;
+  --ad-head-bg:#1F1F25;
+  --ad-shadow:0 34px 80px -30px rgba(0,0,0,.85), 0 2px 10px rgba(0,0,0,.45);
+}
+#addrModal.open{display:flex; animation:overlayIn 180ms ease both;}
+#addrModal .ad-panel{
+  position:relative; width:100%; max-width:980px; margin:0 auto;
+  display:flex; flex-direction:column;
+  max-height:calc(100vh - clamp(28px,6vw,76px));
+  padding:26px 28px 22px;
+  background:
+    radial-gradient(120% 80% at 6% 0%, var(--ad-tint-2), transparent 58%),
+    linear-gradient(180deg, var(--ad-tint), transparent 250px),
+    var(--surface);
+  border:1px solid var(--border); border-radius:20px;
+  box-shadow:var(--ad-shadow);
+}
+#addrModal .ad-panel::before{
+  content:''; position:absolute; top:0; left:26px; right:26px; height:2px;
+  border-radius:0 0 2px 2px; pointer-events:none;
+  background:linear-gradient(90deg, transparent, var(--accent-bar) 22%, var(--accent-bar) 78%, transparent);
+  opacity:.7;
+}
+#addrModal.open .ad-panel{animation:panelIn 220ms cubic-bezier(.2,.75,.25,1);}
+#addrModal .ad-close{
+  position:absolute; top:16px; right:16px; width:36px; height:36px;
+  display:flex; align-items:center; justify-content:center;
+  border:1px solid var(--border-soft); border-radius:12px;
+  background:var(--page); color:var(--muted); font-size:17px; line-height:1;
+  cursor:pointer;
+  transition:background 140ms ease, color 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+#addrModal .ad-close:hover{background:var(--red-bg); color:var(--red); border-color:var(--red-soft); transform:rotate(90deg);}
+#addrModal .ad-close:focus-visible{outline:2px solid var(--focus); outline-offset:2px;}
+#addrModal .ad-kicker{
+  flex:0 0 auto; display:flex; align-items:center; gap:8px;
+  font-size:10.5px; font-weight:800; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--legend);
+}
+#addrModal .ad-kicker::before{
+  content:''; width:5px; height:5px; border-radius:2px; flex:0 0 auto;
+  background:var(--accent-bar); box-shadow:0 0 0 3px var(--ad-tint-2);
+}
+#addrModal .ad-title{
+  flex:0 0 auto;
+  font-size:clamp(22px,2.6vw,29px); font-weight:800; letter-spacing:-.025em;
+  line-height:1.14; margin:8px 0 6px; padding-right:52px; color:var(--text);
+}
+#addrModal .ad-sub{
+  flex:0 0 auto; font-size:12.5px; color:var(--muted); line-height:1.5;
+  margin:0 0 16px; max-width:82ch; overflow-wrap:anywhere;
+}
+#addrModal .ad-kpis{
+  flex:0 0 auto; display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px; margin:0 0 14px;
+}
+#addrModal .ad-kpi{
+  min-width:0; padding:11px 13px 12px;
+  background:var(--page); border:1px solid var(--border-soft); border-radius:13px;
+}
+#addrModal .ad-kpi .k{
+  font-size:9.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--legend); line-height:1.25;
+}
+#addrModal .ad-kpi .v{
+  font-size:clamp(17px,1.7vw,22px); font-weight:800; letter-spacing:-.02em;
+  color:var(--text); margin:4px 0 0; line-height:1.15;
+  font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+}
+#addrModal .ad-kpi:nth-child(3) .v{color:var(--gold);}
+#addrModal .ad-kpi .n{font-size:10.5px; color:var(--muted); line-height:1.35; margin-top:2px;}
+#addrModal .ad-toolbar{flex:0 0 auto; position:relative; display:flex; align-items:center; gap:10px; margin:0 0 12px;}
+#addrModal .ad-toolbar::before{
+  content:''; position:absolute; left:13px; top:50%; width:14px; height:14px;
+  margin-top:-7px; background:currentColor; color:var(--muted); opacity:.6;
+  pointer-events:none;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='8.6' cy='8.6' r='5.4'/%3E%3Cpath d='m12.8 12.8 4 4'/%3E%3C/svg%3E") center/14px 14px no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='8.6' cy='8.6' r='5.4'/%3E%3Cpath d='m12.8 12.8 4 4'/%3E%3C/svg%3E") center/14px 14px no-repeat;
+}
+#addrModal .ad-toolbar input{
+  flex:1; min-width:0; height:38px; padding:0 12px 0 36px;
+  background:var(--page); color:var(--text);
+  border:1px solid var(--border-soft); border-radius:10px;
+  font-size:12.5px; font-family:inherit;
+  transition:border-color 140ms ease, box-shadow 140ms ease;
+}
+#addrModal .ad-toolbar input:hover{border-color:var(--border);}
+#addrModal .ad-toolbar input:focus{outline:none; border-color:var(--accent-bar); box-shadow:var(--ring);}
+#addrModal .ad-toolbar input::placeholder{color:var(--muted); opacity:.6;}
+#addrModal .ad-count{
+  flex:0 0 auto; padding:5px 11px; border-radius:999px;
+  background:var(--surface-2); border:1px solid var(--border-soft);
+  color:var(--text-2); font-size:10.5px; font-weight:800;
+  white-space:nowrap; font-variant-numeric:tabular-nums;
+}
+#addrModal .ad-card{
+  display:flex; flex-direction:column; min-height:0; flex:1 1 auto;
+  border:1px solid var(--border-soft); border-radius:14px; overflow:hidden;
+  background:var(--page);
+}
+#addrModal .ad-tablewrap{
+  flex:1 1 auto; min-height:0; max-height:none; overflow:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin; scrollbar-color:var(--g-04) transparent;
+}
+#addrModal .ad-tablewrap::-webkit-scrollbar{width:9px; height:9px;}
+#addrModal .ad-tablewrap::-webkit-scrollbar-thumb{background:var(--g-04); border-radius:99px; border:3px solid var(--page);}
+#addrModal .ad-tablewrap::-webkit-scrollbar-thumb:hover{background:var(--g-05);}
+#addrModal table.ad-table{width:100%; border-collapse:collapse; font-size:12.5px; table-layout:fixed;}
+#addrModal table.ad-table thead th{
+  position:sticky; top:0; z-index:2;
+  background:var(--ad-head-bg); color:var(--muted);
+  text-align:left; padding:10px 12px;
+  font-size:9.5px; font-weight:800; letter-spacing:.09em; text-transform:uppercase;
+  white-space:nowrap; border-bottom:1px solid var(--border-soft);
+}
+#addrModal table.ad-table thead th.num,
+#addrModal table.ad-table td.num{text-align:right; white-space:nowrap;}
+#addrModal table.ad-table th.ad-rank,
+#addrModal table.ad-table td.ad-rank{width:44px; text-align:center;}
+#addrModal table.ad-table th.ad-cust{width:64px;}
+#addrModal table.ad-table th:nth-child(4){width:66px;}
+#addrModal table.ad-table th:nth-child(5){width:138px;}
+#addrModal table.ad-table th:nth-child(6){width:112px;}
+#addrModal table.ad-table td{
+  padding:9px 12px; border-bottom:1px solid var(--row-line);
+  color:var(--text-2); vertical-align:middle;
+  font-variant-numeric:tabular-nums;
+  transition:background 120ms ease;
+}
+#addrModal table.ad-table tbody tr:nth-child(even) td{background:var(--ad-zebra);}
+#addrModal table.ad-table tbody tr:hover td{background:var(--row-hover);}
+#addrModal table.ad-table tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--accent-bar);}
+#addrModal table.ad-table tbody tr:last-child td{border-bottom:0;}
+#addrModal .rk{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:24px; height:24px; padding:0 5px; border-radius:7px;
+  color:var(--legend); font-size:11px; font-weight:800;
+  background:var(--surface-2);
+}
+#addrModal table.ad-table tbody tr:nth-child(1) .rk{background:var(--gold-bg); color:var(--gold);}
+#addrModal table.ad-table tbody tr:nth-child(2) .rk{background:rgba(90,100,112,.12); color:#5A6470;}
+#addrModal table.ad-table tbody tr:nth-child(3) .rk{background:rgba(138,90,43,.13); color:#8A5A2B;}
+#addrModal table.ad-table td.ad-addr{
+  color:var(--text); font-weight:600; line-height:1.45; overflow-wrap:anywhere;
+}
+#addrModal table.ad-table td.ad-sale{color:var(--text); font-weight:800; font-size:12.5px;}
+#addrModal .ad-share-pct{display:block; font-size:11px; font-weight:700; color:var(--muted);}
+#addrModal .ad-sharebar{
+  display:block; width:66px; height:5px; margin:5px 0 0 auto;
+  border-radius:99px; background:var(--ad-track); overflow:hidden;
+}
+#addrModal .ad-sharebar i{
+  display:block; height:100%; border-radius:99px;
+  background:linear-gradient(90deg, var(--accent-bar), var(--accent));
+}
+#addrModal table.ad-table tfoot{position:sticky; bottom:0; z-index:3;}
+#addrModal table.ad-table tfoot tr.ad-total td{
+  position:sticky; bottom:0; z-index:3;
+  background:var(--ad-total-bg); color:var(--text); font-weight:800;
+  border-top:1px solid var(--border); border-bottom:0;
+  padding-top:11px; padding-bottom:11px;
+  box-shadow:0 -8px 16px -14px rgba(6,37,16,.45);
+}
+#addrModal table.ad-table tfoot tr.ad-total td.ad-total-sale{color:var(--gold); font-size:13px;}
+#addrModal table.ad-table tr.ad-nores td{border-bottom:0; background:transparent;}
+#addrModal table.ad-table tr.ad-nores:hover td{background:transparent; box-shadow:none;}
+#addrModal .ad-empty{padding:44px 16px; text-align:center; color:var(--muted); font-size:12px; line-height:1.6;}
+#addrModal .ad-note{
+  flex:0 0 auto; margin:9px 2px 0; font-size:10.5px; color:var(--muted);
+  line-height:1.45;
+}
+@media (max-width:760px){
+  #addrModal{padding:0; align-items:stretch;}
+  #addrModal .ad-panel{
+    display:block; max-width:none; max-height:none; min-height:100%; margin:0;
+    border:0; border-radius:0; box-shadow:none; overflow:auto;
+    padding:calc(18px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(120% 70% at 6% 0%, var(--ad-tint-2), transparent 52%),
+      var(--surface);
+  }
+  #addrModal .ad-panel::before{left:14px; right:14px;}
+  #addrModal .ad-close{position:fixed; z-index:5; top:calc(12px + env(safe-area-inset-top)); right:12px; width:34px; height:34px; border-radius:10px; box-shadow:0 4px 14px -4px rgba(6,37,16,.25);}
+  #addrModal .ad-kicker{font-size:9.5px; letter-spacing:.14em; padding-right:42px;}
+  #addrModal .ad-title{font-size:21px; margin:7px 0 5px; padding-right:42px;}
+  #addrModal .ad-sub{font-size:11.5px; margin-bottom:13px;}
+  #addrModal .ad-kpis{grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:11px;}
+  #addrModal .ad-kpi{padding:9px 10px; border-radius:11px;}
+  #addrModal .ad-kpi .v{font-size:16px;}
+  #addrModal .ad-kpi .n{font-size:10px;}
+  #addrModal .ad-toolbar{gap:8px; margin-bottom:10px;}
+  #addrModal .ad-toolbar input{height:36px; padding-left:33px; font-size:12px;}
+  #addrModal .ad-count{padding:4px 8px; font-size:9.5px;}
+  #addrModal .ad-tablewrap{max-height:none; overflow:visible;}
+  #addrModal table.ad-table{font-size:11px; table-layout:auto;}
+  #addrModal table.ad-table thead th{position:static; padding:8px 6px; font-size:8.5px; letter-spacing:.04em; line-height:1.25; white-space:normal;}
+  #addrModal table.ad-table td{padding:9px 6px;}
+  #addrModal table.ad-table th.ad-cust, #addrModal table.ad-table td.ad-cust,
+  #addrModal table.ad-table th:nth-child(6), #addrModal table.ad-table td.ad-share-cell{display:none;}
+  #addrModal table.ad-table th.ad-rank, #addrModal table.ad-table td.ad-rank{width:26px;}
+  #addrModal table.ad-table tfoot{position:static;}
+  #addrModal table.ad-table tfoot tr.ad-total td{position:static; padding-top:10px; padding-bottom:10px; font-size:10.5px;}
+  #addrModal table.ad-table tfoot tr.ad-total td.ad-total-sale{font-size:11px;}
+  #addrModal .ad-note{font-size:10px;}
+}
+/* v20261202-addrmodal-css-end */
 /* v20261123-invoiceui-css-end */
 
 /* v20261122-invcal-css: o ngay/thang mo lich chon (native date/month picker) */
@@ -11477,7 +11716,33 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
       </div>
       <div class="cc-foot" id="ccFoot"></div>
     </div>
+  
   </div>
+  <!-- v20261202-addrmodal: modal danh sach dia chi giao hang (the KPI thu 5) -->
+  <div id="addrModal" role="dialog" aria-modal="true" aria-labelledby="adTitle">
+    <div class="ad-panel">
+      <button type="button" class="ad-close" id="adClose" aria-label="Đóng">&times;</button>
+      <div class="ad-kicker">DELIVERY ADDRESS · RPT18</div>
+      <div class="ad-title" id="adTitle">Địa chỉ giao hàng</div>
+      <div class="ad-sub" id="adSub">—</div>
+      <div class="ad-kpis" id="adKpis"></div>
+      <div class="ad-toolbar">
+        <input type="search" id="adSearch" placeholder="Tìm địa chỉ giao hàng…" autocomplete="off" aria-label="Tìm địa chỉ giao hàng">
+        <span class="ad-count" id="adCount"></span>
+      </div>
+      <div class="ad-card">
+        <div class="ad-tablewrap">
+          <table class="ad-table">
+            <thead id="adHead"></thead>
+            <tbody id="adBody"></tbody>
+            <tfoot id="adFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+      <div class="ad-note" id="adNote">Nguồn RPT18 · cột Delivery Address · sắp xếp theo doanh số giảm dần</div>
+    </div>
+  </div>
+  <!-- v20261202-addrmodal-end -->
 <script>
 /* v20261121-invoiceperiod-js: modal danh sach khach hang + chon ngay/thang
    - Bam the "Total Invoice" o tab TOP 50 -> modal khach hang.
@@ -11497,6 +11762,304 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
 (function(){
   'use strict';
   /* v20261201-delivaddr-js: the KPI thu 5 - Tong Delivery Address (cot 6 RPT18; cache 'da') */
+      /* v20261202-addrmodal-js: modal danh sach dia chi giao hang (the KPI thu 5)
+     - Bam the "Tong Delivery Address" -> fetch rpt18-addr-YYYYMM.json cua
+       thang dang xem (chi 1 file ~300-500 KB), hien tung dia chi + so KH +
+       so HD + doanh so.
+     - Ngay hien tai co fallback TOP50_DATA.invoices.deliv_rows neu file
+       thang chua kip cap nhat.
+     - Tim kiem theo dia chi; ◀ ▶ / o lich nam o modal khach hang ben duoi. */
+  var adState = {
+    open: false, loading: false, error: '', q: '', scope: 'day',
+    day: 0, month: '', files: {}, mobile: null
+  };
+
+  function adFmtRows(list){
+    var out = [];
+    (list || []).forEach(function(x){
+      if (!x) return;
+      var addr = String(x[0] === null || x[0] === undefined ? '' : x[0]).trim();
+      if (!addr) return;
+      out.push({ addr: addr, cust: invN(x[1]), inv: invN(x[2]), sale: invN(x[3]) });
+    });
+    out.sort(function(a, b){
+      return (b.sale - a.sale) || a.addr.localeCompare(b.addr, 'vi');
+    });
+    return out;
+  }
+  function adFallbackRows(){
+    var pay = invPayload();
+    if (adState.scope === 'day' && Number(adState.day) === invYmd(pay.date)
+        && Array.isArray(pay.deliv_rows)) return adFmtRows(pay.deliv_rows);
+    return null;
+  }
+  function adTargetMonth(){
+    if (adState.scope === 'month') return String(adState.month || '').slice(0, 6);
+    return String(adState.day || '').slice(0, 6);
+  }
+  function adFile(){
+    var ym = adTargetMonth();
+    return ym.length === 6 ? (adState.files[ym] || null) : null;
+  }
+  function adRows(){
+    var f = adFile();
+    if (f){
+      var raw = adState.scope === 'month' ? f.monthRows
+                                           : ((f.days || {})[String(adState.day)]);
+      if (raw) return adFmtRows(raw);
+    }
+    var fb = adFallbackRows();
+    if (fb) return fb;
+    return [];
+  }
+  function adLoad(ym){
+    if (!ym || ym.length !== 6) return Promise.resolve(null);
+    if (adState.files[ym]){
+      return Promise.resolve(adState.files[ym]);
+    }
+    var url = 'rpt18-addr-' + ym + '.json?t=' + Date.now();
+    return fetch(url, { cache: 'no-store' })
+      .then(function(r){
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function(j){
+        adState.files[ym] = j;
+        return j;
+      })
+      .catch(function(e){
+        adState.files[ym] = null;
+        throw e;
+      });
+  }
+  function adPeriodTotals(){
+    var pay = invPayload();
+    var h = invState.hist;
+    if (adState.scope === 'month'){
+      var rm = (h && h.m) ? h.m[String(adState.month)] : null;
+      return rm ? { inv: invN(rm.n), sale: invN(rm.s) } : { inv: 0, sale: 0 };
+    }
+    var rd = (h && h.d) ? h.d[String(adState.day)] : null;
+    if (rd) return { inv: invN(rd.n), sale: invN(rd.s) };
+    if (Number(adState.day) === invYmd(pay.date)){
+      return { inv: invN(pay.today), sale: invN(pay.cust_total) };
+    }
+    return { inv: 0, sale: 0 };
+  }
+  function adPeriodLabel(){
+    return adState.scope === 'month'
+      ? ('Tháng ' + invMonthLabel(adState.month))
+      : ('Ngày ' + invDay(adState.day));
+  }
+  function adKpi(k, v, n){
+    return '<div class="ad-kpi"><div class="k">' + invEsc(k) + '</div>' +
+      '<div class="v">' + invEsc(v) + '</div><div class="n">' + invEsc(n) + '</div></div>';
+  }
+  function adApplyFilter(){
+    var q = (adState.q || '').toLowerCase();
+    var tbody = document.getElementById('adBody');
+    if (!tbody) return;
+    var trs = tbody.querySelectorAll('tr[data-search]');
+    var shown = 0;
+    for (var i = 0; i < trs.length; i++){
+      var ok = !q || (trs[i].getAttribute('data-search') || '').indexOf(q) >= 0;
+      trs[i].style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    }
+    var nores = tbody.querySelector('tr.ad-nores');
+    var showNo = !!q && shown === 0 && trs.length > 0;
+    if (showNo){
+      if (!nores){
+        nores = document.createElement('tr');
+        nores.className = 'ad-nores';
+        nores.innerHTML = '<td colspan="' + (adState.mobile ? 4 : 6) + '">' +
+          '<div class="ad-empty">Không tìm thấy địa chỉ phù hợp.<br>' +
+          'Thử từ khóa khác hoặc xóa ô tìm kiếm.</div></td>';
+        tbody.appendChild(nores);
+      }
+      nores.style.display = '';
+    } else if (nores){
+      nores.style.display = 'none';
+    }
+    var tf = document.querySelector('#addrModal table.ad-table tfoot');
+    if (tf) tf.style.display = showNo ? 'none' : '';
+    var cnt = document.getElementById('adCount');
+    if (cnt){
+      cnt.textContent = q ? ('Hiển thị ' + shown + '/' + trs.length + ' địa chỉ')
+                          : (trs.length + ' địa chỉ');
+    }
+  }
+  function adRender(){
+    var modal = document.getElementById('addrModal');
+    if (!modal || !adState.open) return;
+    var rows = adRows();
+    var mobile = invIsMobile();
+    adState.mobile = mobile;
+    var tot = adPeriodTotals();
+    var sumSale = 0, sumInv = 0;
+    rows.forEach(function(r){ sumSale += r.sale; sumInv += r.inv; });
+
+    var sub = document.getElementById('adSub');
+    if (sub){
+      sub.textContent = adPeriodLabel() + ' · ' + invFmt(rows.length) +
+        ' địa chỉ giao hàng · nguồn RPT18 (cột Delivery Address)';
+    }
+    var kpis = document.getElementById('adKpis');
+    if (kpis){
+      kpis.innerHTML =
+        adKpi('Địa chỉ', invFmt(rows.length), 'distinct trong kỳ') +
+        adKpi('Hóa đơn', invFmt(tot.inv || sumInv), 'distinct Invoice No') +
+        adKpi('Doanh số (-VAT)', invVnd(sumSale), 'tổng theo địa chỉ') +
+        adKpi('Bình quân / địa chỉ', invVnd(rows.length ? sumSale / rows.length : 0),
+              'doanh số mỗi địa chỉ');
+    }
+    var thead = document.getElementById('adHead');
+    if (thead){
+      thead.innerHTML = mobile
+        ? '<tr><th class="ad-rank">#</th><th>ĐỊA CHỈ GIAO HÀNG</th>' +
+          '<th class="num">SỐ HĐ</th><th class="num">DOANH SỐ</th></tr>'
+        : '<tr><th class="ad-rank">#</th><th>ĐỊA CHỈ GIAO HÀNG</th>' +
+          '<th class="num ad-cust">SỐ KH</th><th class="num">SỐ HĐ</th>' +
+          '<th class="num">DOANH SỐ (-VAT)</th>' +
+          '<th class="num">TỶ TRỌNG</th></tr>';
+    }
+
+    var body = document.getElementById('adBody');
+    var foot = document.getElementById('adFoot');
+    if (!body) return;
+    if (!rows.length){
+      var msg = adState.loading
+        ? 'Đang tải danh sách địa chỉ…'
+        : (adState.error
+            ? 'Không tải được dữ liệu địa chỉ (' + adState.error + ').'
+            : 'Không có địa chỉ giao hàng trong kỳ này.');
+      body.innerHTML = '<tr><td colspan="' + (mobile ? 4 : 6) + '">' +
+        '<div class="ad-empty">' + invEsc(msg) + '</div></td></tr>';
+      if (foot) foot.innerHTML = '';
+      var cnt0 = document.getElementById('adCount');
+      if (cnt0) cnt0.textContent = '0 địa chỉ';
+      return;
+    }
+
+    var h = '';
+    rows.forEach(function(r, idx){
+      var share = sumSale ? r.sale / sumSale : 0;
+      var shareW = Math.max(0, Math.min(100, share * 100));
+      h += '<tr data-search="' + invEsc(r.addr.toLowerCase()) + '">' +
+        '<td class="ad-rank"><span class="rk">' + (idx + 1) + '</span></td>' +
+        '<td class="ad-addr">' + invEsc(r.addr) + '</td>';
+      if (mobile){
+        h += '<td class="num">' + invFmt(r.inv) + '</td>' +
+          '<td class="num ad-sale">' + invVnd(r.sale) + '</td></tr>';
+      } else {
+        h += '<td class="num ad-cust">' + invFmt(r.cust) + '</td>' +
+          '<td class="num">' + invFmt(r.inv) + '</td>' +
+          '<td class="num ad-sale">' + invVnd(r.sale) + '</td>' +
+          '<td class="num ad-share-cell">' +
+            '<span class="ad-share-pct">' + invPct(share) + '</span>' +
+            '<span class="ad-sharebar" aria-hidden="true"><i style="width:' +
+              shareW.toFixed(2) + '%"></i></span></td></tr>';
+      }
+    });
+    body.innerHTML = h;
+    if (foot){
+      var totalInv = tot.inv || sumInv;
+      foot.innerHTML = mobile
+        ? '<tr class="ad-total"><td></td>' +
+          '<td>Tổng cộng · ' + invFmt(rows.length) + ' địa chỉ</td>' +
+          '<td class="num">' + invFmt(totalInv) + '</td>' +
+          '<td class="num ad-total-sale">' + invVnd(sumSale) + '</td></tr>'
+        : '<tr class="ad-total"><td></td>' +
+          '<td>Tổng cộng · ' + invFmt(rows.length) + ' địa chỉ</td>' +
+          '<td class="num ad-cust"></td>' +
+          '<td class="num">' + invFmt(totalInv) + '</td>' +
+          '<td class="num ad-total-sale">' + invVnd(sumSale) + '</td>' +
+          '<td class="num ad-share-cell">100%</td></tr>';
+      foot.style.display = '';
+    }
+    adApplyFilter();
+  }
+  function adOpen(){
+    var modal = document.getElementById('addrModal');
+    if (!modal) return;
+    ccClose();
+    adState.open = true;
+    adState.scope = invState.scope;
+    adState.day = invState.day;
+    adState.month = String(invState.month || String(invState.day || '').slice(0, 6));
+    adState.q = '';
+    adState.error = '';
+    adState.loading = true;
+    var inp = document.getElementById('adSearch');
+    if (inp) inp.value = '';
+    modal.classList.add('open');
+    invSyncBody();
+    adRender();
+    try { modal.scrollTop = 0; } catch (e) { /* ignore */ }
+    setTimeout(function(){
+      var b = document.getElementById('adClose');
+      if (b){ try { b.focus(); } catch (e) { /* ignore */ } }
+    }, 40);
+    var ym = adTargetMonth();
+    adLoad(ym).then(function(){
+      if (!adState.open) return;
+      adState.loading = false;
+      adRender();
+    }).catch(function(e){
+      if (!adState.open) return;
+      adState.loading = false;
+      if (!adFallbackRows()){
+        adState.error = String(e && e.message ? e.message : e);
+      }
+      adRender();
+    });
+  }
+  function adClose(){
+    var modal = document.getElementById('addrModal');
+    if (modal) modal.classList.remove('open');
+    adState.open = false;
+    invSyncBody();
+  }
+  function adWire(){
+    var close = document.getElementById('adClose');
+    if (close && !close._adWired){
+      close._adWired = true;
+      close.addEventListener('click', adClose);
+    }
+    var modal = document.getElementById('addrModal');
+    if (modal && !modal._adWired){
+      modal._adWired = true;
+      modal.addEventListener('click', function(e){ if (e.target === modal) adClose(); });
+    }
+    var search = document.getElementById('adSearch');
+    if (search && !search._adWired){
+      search._adWired = true;
+      search.addEventListener('input', function(){
+        adState.q = this.value.trim();
+        adApplyFilter();
+      });
+    }
+    var kpis = document.getElementById('invKpis');
+    if (kpis && !kpis._adWired){
+      kpis._adWired = true;
+      kpis.addEventListener('click', function(e){
+        var card = e.target && e.target.closest ? e.target.closest('.inv-kpi.is-addr') : null;
+        if (!card) return;
+        e.preventDefault();
+        adOpen();
+      });
+      kpis.addEventListener('keydown', function(e){
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var card = e.target && e.target.closest ? e.target.closest('.inv-kpi.is-addr') : null;
+        if (!card) return;
+        e.preventDefault();
+        adOpen();
+      });
+    }
+  }
+  /* v20261202-addrmodal-js-end */
+
+
   var invState = {
     q: '', mobile: null, scope: 'day', day: 0, month: '',
     hist: null, histLoading: false, histError: ''
@@ -11981,12 +12544,15 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
   };
   function invKpi(k, v, n, kind){
     var ico = invIcons[kind] || '';
-    return '<div class="inv-kpi' + (kind ? ' is-' + kind : '') + '">' +
+    var clickable = kind === 'addr';
+    return '<div class="inv-kpi' + (kind ? ' is-' + kind : '') +
+      (clickable ? ' is-clickable' : '') + '"' +
+      (clickable ? ' role="button" tabindex="0" data-addr-open="1" aria-haspopup="dialog" title="Bấm để xem danh sách địa chỉ giao hàng"' : '') + '>' +
       '<div class="k"><span class="ico" aria-hidden="true">' + ico + '</span>' + invEsc(k) + '</div>' +
       '<div class="v">' + invEsc(v) + '</div><div class="n">' + invEsc(n) + '</div></div>';
   }
   function invSyncBody(){
-    var any = !!document.querySelector('#scDeptModal.open, #deptRankModal.open, #minusModal.open, #invoiceModal.open, #custCalModal.open');
+    var any = !!document.querySelector('#scDeptModal.open, #deptRankModal.open, #minusModal.open, #invoiceModal.open, #custCalModal.open, #addrModal.open');
     document.body.classList.toggle('modal-open', any);
     document.body.style.overflow = any ? 'hidden' : '';
   }
@@ -12161,7 +12727,7 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
         invKpi('Hóa đơn', invFmt(totalInv), 'distinct Invoice No', 'inv') +
         invKpi('Doanh số (-VAT)', invVnd(totalSale), p.scope === 'month' ? 'tổng tháng' : 'tổng ngày', 'sale') +
         invKpi('Bình quân / KH', invVnd(rows.length ? totalSale / rows.length : 0), 'doanh số mỗi khách', 'avg') +
-        invKpi('Tổng Delivery Address', p.addr === null || p.addr === undefined ? '—' : invFmt(p.addr), 'địa chỉ giao hàng distinct', 'addr');
+        invKpi('Tổng Delivery Address', p.addr === null || p.addr === undefined ? '—' : invFmt(p.addr), 'địa chỉ · bấm xem chi tiết', 'addr');
     }
 
     var title = document.getElementById('invTableTitle');
@@ -12358,6 +12924,7 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
     var modal = document.getElementById('invoiceModal');
     if (!modal) return;
     ccClose();
+    adClose();
     invState.q = '';
     var inp = document.getElementById('invSearch');
     if (inp) inp.value = '';
@@ -12383,6 +12950,7 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
   }
   function invClose(){
     ccClose();
+    adClose();
     var modal = document.getElementById('invoiceModal');
     if (modal) modal.classList.remove('open');
     invSyncBody();
@@ -12472,6 +13040,12 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
     // Lich khach hang dang mo -> Esc chi dong lich, giu modal danh sach ben duoi.
     // Dung capture + stopImmediatePropagation vi handler Esc cua trang (bubble)
     // se dong ca #invoiceModal ben duoi.
+    if (adState.open){
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      adClose();
+      return;
+    }
     if (ccState.open){
       e.preventDefault();
       e.stopImmediatePropagation();
@@ -12482,17 +13056,21 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
   }, true);
   invWirePeriod();
   ccWire();
+  adWire();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', invWire);
   else invWire();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ccWire);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', adWire);
   document.addEventListener('click', function(e){
     if (e.target && e.target.getAttribute && e.target.getAttribute('data-tab') === 'top50'){
       setTimeout(invWire, 200);
       setTimeout(ccWire, 200);
+      setTimeout(adWire, 200);
     }
   });
   function invRelayout(){
     if (ccState.open) ccRender();
+    if (adState.open) adRender();
     if (!document.querySelector('#invoiceModal.open')) return;
     if (invIsMobile() === invState.mobile) return;
     invRender();
@@ -12501,6 +13079,8 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
   else window.addEventListener('resize', invRelayout);
   window.openInvoiceModal = invOpen;
   window.closeInvoiceModal = invClose;
+  window.openAddrModal = adOpen;
+  window.closeAddrModal = adClose;
 })();
 </script>
 </body>
