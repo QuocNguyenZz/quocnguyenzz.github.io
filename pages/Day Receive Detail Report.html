@@ -2369,6 +2369,114 @@ html[data-theme="dark"] #custCalModal .cc-panel{
 /* v20261122-custcal-css-end */
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== v20261201-modal-download-css: nut tai CSV tren header 6 modal ===== */
+#scDeptModal .scm-close.scm-dl,
+#deptRankModal .scm-close.scm-dl,
+#minusModal .scm-close.scm-dl{
+  width:auto; min-width:34px; right:54px; padding:0 10px; gap:5px;
+  border-radius:10px; font-size:11px; font-weight:800; letter-spacing:.02em;
+  white-space:nowrap;
+}
+#scDeptModal .scm-close.scm-dl svg,
+#deptRankModal .scm-close.scm-dl svg,
+#minusModal .scm-close.scm-dl svg{width:13px; height:13px; flex:0 0 auto;}
+#scDeptModal .scm-close.scm-dl:hover,
+#deptRankModal .scm-close.scm-dl:hover,
+#minusModal .scm-close.scm-dl:hover{
+  background:var(--surface); color:var(--text); border-color:var(--legend);
+}
+#scDeptModal .scm-close.scm-dl:focus-visible,
+#deptRankModal .scm-close.scm-dl:focus-visible,
+#minusModal .scm-close.scm-dl:focus-visible{
+  outline:2px solid var(--focus); outline-offset:2px;
+}
+
+#invoiceModal .inv-dl,
+#addrModal .ad-dl,
+#custCalModal .cc-dl{
+  position:absolute; top:16px; right:62px; height:36px; padding:0 12px;
+  display:inline-flex; align-items:center; gap:6px; white-space:nowrap;
+  border:1px solid var(--border-soft); border-radius:12px;
+  background:var(--page); color:var(--muted); cursor:pointer;
+  font-family:inherit; font-size:11px; font-weight:800; letter-spacing:.02em;
+  transition:background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+#invoiceModal .inv-dl svg,
+#addrModal .ad-dl svg,
+#custCalModal .cc-dl svg{width:13px; height:13px; flex:0 0 auto;}
+#invoiceModal .inv-dl:hover,
+#addrModal .ad-dl:hover{
+  background:var(--surface-2); color:var(--text); border-color:var(--border);
+}
+#invoiceModal .inv-dl:focus-visible,
+#addrModal .ad-dl:focus-visible{
+  outline:2px solid var(--focus); outline-offset:2px;
+}
+#custCalModal .cc-dl{
+  right:60px; height:34px; padding:0 11px; border-radius:10px;
+  border-color:var(--cc-rule); background:transparent; color:var(--cc-muted);
+}
+#custCalModal .cc-dl:hover{
+  background:var(--cc-gold); border-color:var(--cc-gold); color:var(--cc-paper);
+}
+#custCalModal .cc-dl:focus-visible{outline:2px solid var(--cc-gold); outline-offset:2px;}
+
+@media (max-width:760px){
+  #deptRankModal .scm-close.scm-dl{right:52px;}
+  #invoiceModal .inv-dl,
+  #addrModal .ad-dl{
+    position:fixed; z-index:5; top:calc(12px + env(safe-area-inset-top));
+    right:52px; height:34px; padding:0 9px; font-size:10px; border-radius:10px;
+    box-shadow:0 4px 14px -4px rgba(6,37,16,.25);
+  }
+  #custCalModal .cc-dl{
+    position:fixed; z-index:5; top:calc(12px + env(safe-area-inset-top));
+    right:50px; height:32px; padding:0 9px; font-size:10px;
+    background:var(--cc-paper); box-shadow:0 4px 14px -6px rgba(6,37,16,.35);
+  }
+}
+/* ===== v20261201-modal-download-css-end ===== */
+</style>
+
+<script>
+/* ===== v20261201-modal-download-js: helper tai CSV dung chung ===== */
+(function(){
+  'use strict';
+  function cell(v){
+    var s = (v === null || v === undefined) ? '' : String(v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function csv(name, rows){
+    var body = (rows || []).map(function(r){ return r.map(cell).join(','); }).join('\r\n');
+    var blob = new Blob(['\uFEFF' + body], {type: 'text/csv;charset=utf-8;'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){
+      if (a.parentNode) a.parentNode.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 250);
+  }
+  function stamp(prefix){
+    var d = new Date(), p = function(n){ return String(n).padStart(2, '0'); };
+    return prefix + '_' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) +
+      '_' + p(d.getHours()) + p(d.getMinutes()) + '.csv';
+  }
+  function slug(s){
+    var out = String(s === null || s === undefined ? '' : s)
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/\u0111/g, 'd').replace(/\u0110/g, 'D')
+      .replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
+    return out || 'x';
+  }
+  window.ModalDL = { csv: csv, stamp: stamp, slug: slug };
+})();
+</script>
 </head>
 <body>
   <!-- Nhac Noel -->
@@ -3246,7 +3354,7 @@ function refreshAll(){
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function(res){
-      return fetch(host + 'sc-data.json').then(function(r){ return r.json(); }).then(function(sv){
+      return fetch(host + 'sc-data.json?t=' + Date.now()).then(function(r){ return r.json(); }).then(function(sv){
         if (sv && typeof sv === 'object' && Object.keys(sv).length){
           for (var j=0;j<LS_KEYS.length;j++){
             var k = LS_KEYS[j];
@@ -3335,7 +3443,7 @@ function bl_postDataToServer(){
     }
     if (!Object.keys(payload).length) return;
     var xhr = new XMLHttpRequest();
-    xhr.open('POST', 'sc-data.json', true);
+    xhr.open('POST', 'sc-data.json?t=' + Date.now(), true);
     xhr.setRequestHeader('Content-Type', 'application/json');
     xhr.send(JSON.stringify(payload));
   } catch(e){}
@@ -9668,7 +9776,7 @@ window.TOP50_DATA = {"dates":[20260901,20260902,20260903,20260904,20260905,20260
 <!-- v20260911-925 (modal codes 2/3/6/925: KPI+rows+subtotal+grand; click condition +925; 3 tables) -->
 <div id="scDeptModal" role="dialog" aria-modal="true" aria-label="Chi tiet nganh hang BY DAY">
   <div class="scm-panel">
-    <button class="scm-close" id="scmExport" aria-label="Xuat CSV" title="Xuất bảng chi tiết ra CSV" style="right:54px;font-size:13px;">⬇</button>
+    <button type="button" class="scm-close scm-dl" id="scmExport" aria-label="Tải CSV" title="Tải bảng chi tiết ngành hàng ra CSV"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.1v7.5"/><path d="M4.9 6.7 8 9.8l3.1-3.1"/><path d="M2.6 11.5v1.4c0 .5.4.9.9.9h9c.5 0 .9-.4.9-.9v-1.4"/></svg><span>CSV</span></button>
     <button class="scm-close" id="scmClose" aria-label="Dong">&times;</button>
     <div class="scm-kicker" id="scmKicker">DEPT №</div>
     <div class="scm-title" id="scmTitle">-</div>
@@ -9706,6 +9814,7 @@ window.TOP50_DATA = {"dates":[20260901,20260902,20260903,20260904,20260905,20260
 <!-- Dept Ranking calendar modal -->
 <div id="deptRankModal" role="dialog" aria-modal="true" aria-label="Doanh so theo ngay - phong ban">
   <div class="scm-panel">
+    <button type="button" class="scm-close scm-dl" id="drmExport" aria-label="Tải CSV" title="Tải doanh số từng ngày trong tháng ra CSV"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.1v7.5"/><path d="M4.9 6.7 8 9.8l3.1-3.1"/><path d="M2.6 11.5v1.4c0 .5.4.9.9.9h9c.5 0 .9-.4.9-.9v-1.4"/></svg><span>CSV</span></button>
     <button class="scm-close" id="drmClose" aria-label="Dong">&times;</button>
     <div class="scm-kicker" id="drmKicker">DEPT RANKING</div>
     <div class="scm-title" id="drmTitle">-</div>
@@ -9721,6 +9830,7 @@ window.TOP50_DATA = {"dates":[20260901,20260902,20260903,20260904,20260905,20260
 /* Dept Ranking calendar modal */
 (function(){
   var drmState = null;
+  var drmDayRowsCache = null, drmDayYmd = 0, drmDayName = '';
   function drmFmt(n){ if (n===null||n===undefined||isNaN(Number(n))) return '—'; return Number(n).toLocaleString('vi-VN'); }
   function drmQty(n){ var v = Number(n); if (!isFinite(v)) return '—'; return (Math.round(v*1000)/1000).toLocaleString('vi-VN', {maximumFractionDigits:3}); }
   function drmYMDLabel(ymd){ var s = String(ymd); return s.slice(6,8) + '/' + s.slice(4,6) + '/' + s.slice(0,4); }
@@ -9809,6 +9919,10 @@ window.TOP50_DATA = {"dates":[20260901,20260902,20260903,20260904,20260905,20260
     if (box) box.innerHTML = '';
     var cal = document.getElementById('drmCal');
     if (cal) cal.querySelectorAll('td.drm-cell.is-sel').forEach(function(td){ td.classList.remove('is-sel'); });
+    drmDayRowsCache = null;
+    drmDayYmd = 0;
+    drmDayName = '';
+    drmSetExportMode(false);
   }
   function renderDrmDay(ymd){
     var box = document.getElementById('drmDayDetail');
@@ -9864,6 +9978,10 @@ window.TOP50_DATA = {"dates":[20260901,20260902,20260903,20260904,20260905,20260
     }
     html += '</div>';
     box.innerHTML = html;
+    drmDayRowsCache = rows;
+    drmDayYmd = Number(ymd);
+    drmDayName = deptName;
+    drmSetExportMode(true);
     try { box.scrollIntoView({block:'nearest', behavior:'smooth'}); } catch(e){}
   }
   function wireDeptRankModal(){
@@ -9988,6 +10106,60 @@ window.TOP50_DATA = {"dates":[20260901,20260902,20260903,20260904,20260905,20260
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
+
+  /* ===== v20261201-modal-download-js: CSV lich doanh so / chi tiet ngay ===== */
+  function drmSlugDept(){
+    var s = (drmState && drmState.deptNo) ? String(drmState.deptNo) : 'all';
+    return (s.toUpperCase() === 'ALL') ? 'tong-cong-ty' : ('dept-' + ModalDL.slug(s));
+  }
+  function drmSetExportMode(isDay){
+    var b = document.getElementById('drmExport');
+    if (!b) return;
+    var sp = b.querySelector('span');
+    if (sp) sp.textContent = isDay ? 'CSV ng\u00e0y' : 'CSV th\u00e1ng';
+    b.title = isDay
+      ? 'T\u1ea3i chi ti\u1ebft m\u00e3 h\u00e0ng c\u1ee7a ng\u00e0y \u0111ang ch\u1ecdn ra CSV'
+      : 'T\u1ea3i doanh s\u1ed1 t\u1eebng ng\u00e0y trong th\u00e1ng ra CSV';
+  }
+  function drmExportCsv(){
+    if (!window.ModalDL || !drmCalMonth) return;
+    var rows, name;
+    if (drmDayRowsCache && drmDayYmd){
+      var items = drmDayRowsCache;
+      var names = (window.TOP50_DATA && window.TOP50_DATA.artNames) || {};
+      var totalQty = 0, totalAmt = 0;
+      rows = [['M\u00e3 h\u00e0ng', 'T\u00ean h\u00e0ng', 'SL', 'Amount (-VAT)']];
+      items.forEach(function(r){
+        var q = Number(r.qty) || 0, a = Number(r.amt) || 0;
+        totalQty += q; totalAmt += a;
+        rows.push([r.art, names[String(r.art)] || '',
+                   Math.round(q * 1000) / 1000, Math.round(a)]);
+      });
+      rows.push(['T\u1ed5ng (' + items.length + ' m\u00e3)', '',
+                 Math.round(totalQty * 1000) / 1000, Math.round(totalAmt)]);
+      name = ModalDL.stamp('dept-ranking-' + drmSlugDept() + '-ngay-' + drmDayYmd);
+    } else {
+      var y = drmCalMonth.y, mo = drmCalMonth.m;
+      var dim = new Date(y, mo, 0).getDate();
+      var total = 0;
+      var nowD = new Date();
+      var todayYmd = nowD.getFullYear() * 10000 + (nowD.getMonth() + 1) * 100 + nowD.getDate();
+      rows = [['Ng\u00e0y', 'Doanh s\u1ed1 (-VAT)']];
+      for (var d = 1; d <= dim; d++){
+        var ymd = y * 10000 + mo * 100 + d;
+        if (ymd > todayYmd) continue;
+        var v = Number(drmCalDaily[ymd]) || 0;
+        total += v;
+        rows.push([drmYMDLabel(ymd), Math.round(v)]);
+      }
+      rows.push(['T\u1ed5ng th\u00e1ng ' + String(mo).padStart(2, '0') + '/' + y,
+                 Math.round(total)]);
+      name = ModalDL.stamp('dept-ranking-' + drmSlugDept() + '-' + y + String(mo).padStart(2, '0'));
+    }
+    ModalDL.csv(name, rows);
+  }
+  var drmExportBtn = document.getElementById('drmExport');
+  if (drmExportBtn) drmExportBtn.addEventListener('click', drmExportCsv);
   window.openDeptRankModal = openDeptRankModal;
   window.closeDeptRankModal = closeDeptRankModal;
   window.wireDeptRankModal = wireDeptRankModal;
@@ -10301,6 +10473,26 @@ window.TOP50_DATA = {"dates":[20260901,20260902,20260903,20260904,20260905,20260
       }
     });
   }
+
+  /* ===== v20261201-modal-download-js: CSV sach cho chi tiet nganh hang ===== */
+  window.__scmDownloadCsv = function(){
+    if (!window.ModalDL || !scmLastRender) return false;
+    var d = scmLastRender.d;
+    var rows = [['REASON_CODE', 'REASON_DESC', 'ARTICLE', 'ARTDESC',
+                 'QTY', 'AMOUNT (-VAT)']];
+    (scmLastList || []).forEach(function(r){
+      var desc = (r.reason_desc === null || r.reason_desc === undefined || String(r.reason_desc).trim() === '')
+        ? scmReasonName(r.reason_code, d) : r.reason_desc;
+      rows.push([r.reason_code, desc, r.root_code, r.artdesc || '',
+                 Math.round((Number(r.qty) || 0) * 1000) / 1000,
+                 Math.round(Number(r.amount) || 0)]);
+    });
+    rows.push(['', '', '', '', 'T\u1ed5ng c\u1ed9ng',
+               Math.round(Number(scmLastRender.total) || 0)]);
+    var title = (document.getElementById('scmTitle') || {}).textContent || 'sc-dept';
+    ModalDL.csv(ModalDL.stamp('sc-dept-' + ModalDL.slug(title)), rows);
+    return true;
+  };
   window.openScDeptModal = openScDeptModal;
   window.closeScDeptModal = closeScDeptModal;
   window.scmApplyFilter = scmApplyFilter;
@@ -10310,7 +10502,7 @@ window.TOP50_DATA = {"dates":[20260901,20260902,20260903,20260904,20260905,20260
 <!-- PAGE v20260922-minusmodal (additive modal only; table structure unchanged) -->
 <div id="minusModal" role="dialog" aria-modal="true" aria-label="Chi tiet Minus Stock">
   <div class="scm-panel">
-    <button class="scm-close" id="mmExport" aria-label="Xuat CSV" title="Xuất bảng chi tiết ra CSV" style="right:54px;font-size:13px;">⬇</button>
+    <button type="button" class="scm-close scm-dl" id="mmExport" aria-label="Tải CSV" title="Tải bảng chi tiết Minus Stock ra CSV"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.1v7.5"/><path d="M4.9 6.7 8 9.8l3.1-3.1"/><path d="M2.6 11.5v1.4c0 .5.4.9.9.9h9c.5 0 .9-.4.9-.9v-1.4"/></svg><span>CSV</span></button>
     <button class="scm-close" id="mmClose" aria-label="Dong">&times;</button>
     <div class="scm-kicker" id="mmKicker">DEPT №</div>
     <div class="scm-title" id="mmTitle">-</div>
@@ -10342,6 +10534,8 @@ window.TOP50_DATA = {"dates":[20260901,20260902,20260903,20260904,20260905,20260
     var d = window.MINUS_DATA;
     var all = (d && d.minusDetail) ? d.minusDetail : [];
     var list = all.filter(function(r){ return Number(r.dept_no) === Number(deptNo); });
+    window.__mmLastRows = list;
+    window.__mmLastTitle = String(deptName || '');
     document.getElementById('mmKicker').textContent = 'DEPT № ' + deptNo;
     document.getElementById('mmTitle').textContent = String(deptName || '');
     var tSto = 0, tAmt = 0;
@@ -10412,6 +10606,25 @@ window.TOP50_DATA = {"dates":[20260901,20260902,20260903,20260904,20260905,20260
   }
   wireMinusTable('minusDailyTable', 0);
   wireMinusTable('minusDeptTable', 1);
+
+  /* ===== v20261201-modal-download-js: CSV sach cho bang Minus Stock ===== */
+  window.__mmDownloadCsv = function(){
+    if (!window.ModalDL) return false;
+    var list = window.__mmLastRows || [];
+    var rows = [['DEPT_NAME', 'ART_NO', 'ART_SV_NAME', 'STO', 'AMT']];
+    var totalSto = 0, totalAmt = 0;
+    list.forEach(function(r){
+      var sto = Number(r.sto) || 0, amt = Number(r.amt) || 0;
+      totalSto += sto; totalAmt += amt;
+      rows.push([r.dept_name || '', r.art_no || '', r.art_name || '',
+                 Math.round(sto * 1000) / 1000, Math.round(amt)]);
+    });
+    rows.push(['T\u1ed5ng c\u1ed9ng', '', '',
+               Math.round(totalSto * 1000) / 1000, Math.round(totalAmt)]);
+    var title = window.__mmLastTitle || 'minus-dept';
+    ModalDL.csv(ModalDL.stamp('minus-dept-' + ModalDL.slug(title)), rows);
+    return true;
+  };
   window.openMinusModal = openMinusModal;
   window.closeMinusModal = closeMinusModal;
 })();
@@ -11460,6 +11673,14 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
   })();
 
   /* ---------- 1. CSV export for modals ---------- */
+  /* v20261201: slug ten file co dau tieng Viet -> ASCII, khong mat chu */
+  function dlSlug(s){
+    var out = String(s === null || s === undefined ? '' : s)
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/\u0111/g, 'd').replace(/\u0110/g, 'D')
+      .replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
+    return out || 'x';
+  }
   function tableToCsv(table){
     if (!table) return '';
     var rows = [];
@@ -11470,6 +11691,7 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
       rows.push(hdr.join(','));
     }
     table.querySelectorAll('tbody tr').forEach(function(tr){
+      if (tr.classList.contains('scm-detail') || tr.classList.contains('scm-hidden')) return;
       var cells = [];
       tr.querySelectorAll('td').forEach(function(td){
         // skip detail rows that are nested grids
@@ -11490,15 +11712,17 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
   }
   var scmExport = document.getElementById('scmExport');
   if (scmExport) scmExport.addEventListener('click', function(){
+    if (window.__scmDownloadCsv && window.__scmDownloadCsv()) return;
     var tbl = document.querySelector('#scDeptModal table.scm-table');
     var title = (document.getElementById('scmTitle')||{}).textContent || 'sc-dept';
-    downloadCsv('sc-dept-' + title.replace(/[^a-zA-Z0-9]/g,'_') + '.csv', tableToCsv(tbl));
+    downloadCsv('sc-dept-' + dlSlug(title) + '.csv', tableToCsv(tbl));
   });
   var mmExport = document.getElementById('mmExport');
   if (mmExport) mmExport.addEventListener('click', function(){
+    if (window.__mmDownloadCsv && window.__mmDownloadCsv()) return;
     var tbl = document.querySelector('#minusModal table.scm-table');
     var title = (document.getElementById('mmTitle')||{}).textContent || 'minus-dept';
-    downloadCsv('minus-dept-' + title.replace(/[^a-zA-Z0-9]/g,'_') + '.csv', tableToCsv(tbl));
+    downloadCsv('minus-dept-' + dlSlug(title) + '.csv', tableToCsv(tbl));
   });
 
   /* ---------- 3. Keyboard shortcuts ---------- */
@@ -11646,6 +11870,7 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
   <!-- v20261121-invoicecustomers: modal danh sach khach hang (KPI Total Invoice) -->
   <div id="invoiceModal" role="dialog" aria-modal="true" aria-labelledby="invTitle">
     <div class="inv-panel">
+      <button type="button" class="inv-dl" id="invExport" aria-label="Tải CSV" title="Tải danh sách khách hàng của kỳ đang xem ra CSV"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.1v7.5"/><path d="M4.9 6.7 8 9.8l3.1-3.1"/><path d="M2.6 11.5v1.4c0 .5.4.9.9.9h9c.5 0 .9-.4.9-.9v-1.4"/></svg><span>CSV</span></button>
       <button type="button" class="inv-close" id="invClose" aria-label="Đóng">&times;</button>
       <div class="inv-kicker">TOTAL INVOICE · RPT18</div>
       <div class="inv-title" id="invTitle">Danh sách khách hàng</div>
@@ -11700,6 +11925,7 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
   <!-- v20261122-custcal: lich doanh so theo ngay cua 1 khach hang -->
   <div id="custCalModal" role="dialog" aria-modal="true" aria-labelledby="ccTitle">
     <div class="cc-panel">
+      <button type="button" class="cc-dl" id="ccExport" aria-label="Tải CSV" title="Tải doanh số từng ngày của khách hàng trong tháng ra CSV"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.1v7.5"/><path d="M4.9 6.7 8 9.8l3.1-3.1"/><path d="M2.6 11.5v1.4c0 .5.4.9.9.9h9c.5 0 .9-.4.9-.9v-1.4"/></svg><span>CSV</span></button>
       <button type="button" class="cc-close" id="ccClose" aria-label="Đóng">&times;</button>
       <div class="cc-kicker">KHÁCH HÀNG · DOANH SỐ THEO NGÀY</div>
       <div class="cc-title" id="ccTitle">—</div>
@@ -11725,6 +11951,7 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
   <!-- v20261202-addrmodal: modal danh sach dia chi giao hang (the KPI thu 5) -->
   <div id="addrModal" role="dialog" aria-modal="true" aria-labelledby="adTitle">
     <div class="ad-panel">
+      <button type="button" class="ad-dl" id="adExport" aria-label="Tải CSV" title="Tải danh sách địa chỉ giao hàng của kỳ đang xem ra CSV"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.1v7.5"/><path d="M4.9 6.7 8 9.8l3.1-3.1"/><path d="M2.6 11.5v1.4c0 .5.4.9.9.9h9c.5 0 .9-.4.9-.9v-1.4"/></svg><span>CSV</span></button>
       <button type="button" class="ad-close" id="adClose" aria-label="Đóng">&times;</button>
       <div class="ad-kicker">DELIVERY ADDRESS · RPT18</div>
       <div class="ad-title" id="adTitle">Địa chỉ giao hàng</div>
@@ -13079,6 +13306,76 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
   }
   if (invMQ && invMQ.addEventListener) invMQ.addEventListener('change', invRelayout);
   else window.addEventListener('resize', invRelayout);
+
+  /* ===== v20261201-modal-download-js: CSV khach hang / lich KH / dia chi ===== */
+  function invDlPeriodToken(){
+    if (invState.scope === 'month') return 'thang-' + String(invState.month || '');
+    return 'ngay-' + String(invState.day || '');
+  }
+  function invDownloadCsv(){
+    if (!window.ModalDL) return;
+    var p = invPeriod();
+    if (!p || !p.rows || !p.rows.length) return;
+    var totalSale = Number(p.totalSale) || 0;
+    var rows = [['M\u00e3 KH', 'T\u00ean kh\u00e1ch h\u00e0ng', 'Lo\u1ea1i KH',
+                 'S\u1ed1 h\u00f3a \u0111\u01a1n', 'Doanh s\u1ed1 (-VAT)',
+                 'T\u1ef7 tr\u1ecdng (%)']];
+    p.rows.forEach(function(r){
+      var sale = Number(r.sale) || 0;
+      var share = totalSale ? (sale / totalSale * 100) : 0;
+      rows.push([r.cust, r.name, r.type, Number(r.inv) || 0,
+                 Math.round(sale), Math.round(share * 10) / 10]);
+    });
+    rows.push(['', 'T\u1ed5ng c\u1ed9ng \u00b7 ' + p.rows.length + ' kh\u00e1ch h\u00e0ng',
+               '', Number(p.totalInv) || 0, Math.round(totalSale), 100]);
+    ModalDL.csv(ModalDL.stamp('khach-hang-' + invDlPeriodToken()), rows);
+  }
+  function ccDownloadCsv(){
+    if (!window.ModalDL || !ccState.open) return;
+    var st = ccCollect(ccState.month);
+    if (!st || !st.days) return;
+    var rows = [['Ng\u00e0y', 'Doanh s\u1ed1 (-VAT)', 'S\u1ed1 h\u00f3a \u0111\u01a1n']];
+    var nowD = new Date();
+    var todayYmd = nowD.getFullYear() * 10000 + (nowD.getMonth() + 1) * 100 + nowD.getDate();
+    st.days.forEach(function(x){
+      if (x.ymd > todayYmd) return;
+      rows.push([invDay(x.ymd), Math.round(Number(x.sale) || 0),
+                 Number(x.inv) || 0]);
+    });
+    rows.push(['T\u1ed5ng th\u00e1ng ' + invMonthLabel(ccState.month),
+               Math.round(st.totalSale), Number(st.totalInv) || 0]);
+    var who = ModalDL.slug(ccState.cust || ccState.name || 'khach-hang');
+    ModalDL.csv(ModalDL.stamp('lich-khach-hang-' + who + '-' + ccState.month), rows);
+  }
+  function adDownloadCsv(){
+    if (!window.ModalDL) return;
+    var list = adRows();
+    if (!list || !list.length) return;
+    var tot = adPeriodTotals() || {};
+    var sumSale = 0, sumInv = 0;
+    list.forEach(function(r){
+      sumSale += Number(r.sale) || 0;
+      sumInv += Number(r.inv) || 0;
+    });
+    var rows = [['#', '\u0110\u1ecba ch\u1ec9 giao h\u00e0ng', 'S\u1ed1 kh\u00e1ch h\u00e0ng',
+                 'S\u1ed1 h\u00f3a \u0111\u01a1n', 'Doanh s\u1ed1 (-VAT)',
+                 'T\u1ef7 tr\u1ecdng (%)']];
+    list.forEach(function(r, i){
+      var sale = Number(r.sale) || 0;
+      var share = sumSale ? (sale / sumSale * 100) : 0;
+      rows.push([i + 1, r.addr, Number(r.cust) || 0, Number(r.inv) || 0,
+                 Math.round(sale), Math.round(share * 10) / 10]);
+    });
+    rows.push(['', 'T\u1ed5ng c\u1ed9ng \u00b7 ' + list.length + ' \u0111\u1ecba ch\u1ec9',
+               '', Number(tot.inv) || sumInv, Math.round(sumSale), 100]);
+    ModalDL.csv(ModalDL.stamp('dia-chi-giao-hang-' + invDlPeriodToken()), rows);
+  }
+  var invExportBtn = document.getElementById('invExport');
+  if (invExportBtn) invExportBtn.addEventListener('click', invDownloadCsv);
+  var ccExportBtn = document.getElementById('ccExport');
+  if (ccExportBtn) ccExportBtn.addEventListener('click', ccDownloadCsv);
+  var adExportBtn = document.getElementById('adExport');
+  if (adExportBtn) adExportBtn.addEventListener('click', adDownloadCsv);
   window.openInvoiceModal = invOpen;
   window.closeInvoiceModal = invClose;
   window.openAddrModal = adOpen;
