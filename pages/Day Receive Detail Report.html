@@ -1841,6 +1841,20 @@ html[data-theme="dark"] #invoiceModal{
   #invoiceModal table.inv-table thead th{padding:8px 14px;}
   #invoiceModal table.inv-table td{padding:7px 14px;}
 }
+/* v20261201-delivaddr-css: the KPI thu 5 - tong Delivery Address */
+#invoiceModal .inv-kpis{grid-template-columns:1fr 1fr 1.3fr 1fr 1.2fr;}
+#invoiceModal .inv-kpi .v{font-size:clamp(17px,1.6vw,22px);}
+#invoiceModal .inv-kpi .k{font-size:9.5px; letter-spacing:.08em;}
+@media (min-width:761px) and (max-width:1100px){
+  #invoiceModal .inv-kpis{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #invoiceModal .inv-kpi:last-child{grid-column:span 2;}
+}
+@media (max-width:760px){
+  #invoiceModal .inv-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #invoiceModal .inv-kpi:last-child{grid-column:1 / -1;}
+  #invoiceModal .inv-kpi .k{font-size:9px; letter-spacing:.06em;}
+}
+/* v20261201-delivaddr-css-end */
 /* v20261123-invoiceui-css-end */
 
 /* v20261122-invcal-css: o ngay/thang mo lich chon (native date/month picker) */
@@ -2993,7 +3007,7 @@ function refreshAll(){
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function(res){
-      return fetch(host + 'sc-data.json').then(function(r){ return r.json(); }).then(function(sv){
+      return fetch(host + 'sc-data.json?t=' + Date.now()).then(function(r){ return r.json(); }).then(function(sv){
         if (sv && typeof sv === 'object' && Object.keys(sv).length){
           for (var j=0;j<LS_KEYS.length;j++){
             var k = LS_KEYS[j];
@@ -3082,7 +3096,7 @@ function bl_postDataToServer(){
     }
     if (!Object.keys(payload).length) return;
     var xhr = new XMLHttpRequest();
-    xhr.open('POST', 'sc-data.json', true);
+    xhr.open('POST', 'sc-data.json?t=' + Date.now(), true);
     xhr.setRequestHeader('Content-Type', 'application/json');
     xhr.send(JSON.stringify(payload));
   } catch(e){}
@@ -11481,6 +11495,7 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
      tren dien thoai hien kem ma KH. */
 (function(){
   'use strict';
+  /* v20261201-delivaddr-js: the KPI thu 5 - Tong Delivery Address (cot 6 RPT18; cache 'da') */
   var invState = {
     q: '', mobile: null, scope: 'day', day: 0, month: '',
     hist: null, histLoading: false, histError: ''
@@ -11497,6 +11512,10 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
   function invN(v){ var n = Number(v); return isFinite(n) ? n : 0; }
   function invFmt(v){ return Math.round(invN(v)).toLocaleString('en-US'); }
   function invVnd(v){ return invFmt(v) + ' đ'; }
+  /* Dia chi giao hang distinct: null = khong co du lieu (hien "—"). */
+  function invAddr(v){
+    return (v === null || v === undefined || v === '') ? null : invN(v);
+  }
   function invPct(v){
     var s = (Math.round(invN(v) * 1000) / 10).toLocaleString('en-US', { maximumFractionDigits: 1 });
     return s + '%';
@@ -11654,6 +11673,7 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
       rows0.forEach(function(r){ s0 += r.sale; n0 += r.inv; });
       return {
         rows: rows0, totalInv: n0, totalSale: s0, scope: 'day',
+        addr: invAddr(pay.deliv),
         note: 'Chưa tải được lịch sử ngày/tháng.',
         sub: (pay.date ? 'Ngày ' + invDay(pay.date) + ' · ' : '')
       };
@@ -11667,6 +11687,7 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
         rows: rowsM,
         totalInv: recM ? invN(recM.n) : 0,
         totalSale: recM ? invN(recM.s) : sm,
+        addr: recM ? invAddr(recM.da) : null,
         scope: 'month',
         note: recM ? ((recM.nd || 0) + ' ngày có dữ liệu') : 'Không có dữ liệu tháng này',
         sub: 'Tháng ' + invMonthLabel(invState.month) + ' · '
@@ -11685,6 +11706,7 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
           rows: baseD,
           totalInv: invN(pay.today) || nB,
           totalSale: invN(pay.cust_total) || sB,
+          addr: invAddr(pay.deliv),
           scope: 'day',
           note: 'Dữ liệu ngày hiện tại (lịch sử chưa cập nhật)',
           sub: 'Ngày ' + invDay(invState.day) + ' · '
@@ -11697,6 +11719,9 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
       rows: rowsD,
       totalInv: recD ? invN(recD.n) : 0,
       totalSale: recD ? invN(recD.s) : sd,
+      addr: recD ? (recD.da !== undefined ? invAddr(recD.da)
+                    : (invState.day === invYmd(pay.date) ? invAddr(pay.deliv) : null))
+                 : null,
       scope: 'day',
       note: recD ? ((recD.rows || rowsD.length) + ' dòng item-line') : 'Không có dữ liệu ngày này',
       sub: 'Ngày ' + invDay(invState.day) + ' · '
@@ -11950,7 +11975,8 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
     cust: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="2.6"></circle><path d="M3.4 16.2c0-2.5 2.1-4.2 4.6-4.2s4.6 1.7 4.6 4.2"></path><path d="M13.2 5.1a2.4 2.4 0 0 1 0 4.6M14.6 12.4c1.6.5 2.7 1.9 2.7 3.8"></path></svg>',
     inv: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.7h7.1L15 5.6v11.7l-2.5-1.2-2.5 1.2-2.5-1.2L5 16.1z"></path><path d="M7.3 6.6h5.4M7.3 9.6h5.4M7.3 12.6h3.2"></path></svg>',
     sale: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4.6" width="14.4" height="11" rx="2.2"></rect><path d="M2.8 8.4h14.4M13.8 12.4h1.3"></path></svg>',
-    avg: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 16.4V9.8M8 16.4V4.6M12.6 16.4v-4.4M17.2 16.4V7.4"></path></svg>'
+    avg: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 16.4V9.8M8 16.4V4.6M12.6 16.4v-4.4M17.2 16.4V7.4"></path></svg>',
+    addr: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17.1s5.2-4.3 5.2-8.2a5.2 5.2 0 1 0-10.4 0c0 3.9 5.2 8.2 5.2 8.2z"></path><circle cx="10" cy="8.6" r="1.9"></circle></svg>'
   };
   function invKpi(k, v, n, kind){
     var ico = invIcons[kind] || '';
@@ -12133,7 +12159,8 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
         invKpi('Khách hàng', invFmt(rows.length), per, 'cust') +
         invKpi('Hóa đơn', invFmt(totalInv), 'distinct Invoice No', 'inv') +
         invKpi('Doanh số (-VAT)', invVnd(totalSale), p.scope === 'month' ? 'tổng tháng' : 'tổng ngày', 'sale') +
-        invKpi('Bình quân / KH', invVnd(rows.length ? totalSale / rows.length : 0), 'doanh số mỗi khách', 'avg');
+        invKpi('Bình quân / KH', invVnd(rows.length ? totalSale / rows.length : 0), 'doanh số mỗi khách', 'avg') +
+        invKpi('Tổng Delivery Address', p.addr === null || p.addr === undefined ? '—' : invFmt(p.addr), 'địa chỉ giao hàng distinct', 'addr');
     }
 
     var title = document.getElementById('invTableTitle');
