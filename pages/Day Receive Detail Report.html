@@ -2520,6 +2520,92 @@ html[data-theme="dark"] #custCalModal .cc-panel{
 }
 /* ===== v20261202-addrmobile-css-end ===== */
 </style>
+<style>
+/* ===== v20261201-mobilemodal-ios: modal tren dien thoai (iOS/WKWebView) ===== */
+@media (max-width:760px){
+  /* 1. Bo backdrop-filter: fixed + blur + layer lon lam iOS khong paint/cuon. */
+  #scDeptModal,
+  #deptRankModal,
+  #minusModal,
+  #invoiceModal,
+  #custCalModal,
+  #addrModal{
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+    -webkit-overflow-scrolling:touch;
+  }
+
+  /* 2. Bo blur => phai nap nen dac, neu khong panel trong suot (--surface 84%)
+        va noi dung trang phia sau lo xuyen qua. */
+  #invoiceModal .inv-panel,
+  #scDeptModal .scm-panel,
+  #deptRankModal .scm-panel,
+  #minusModal .scm-panel{
+    background-color:var(--page);
+  }
+
+  /* 3. Modal danh sach khach hang: sheet cao dung viewport, bang tu cuon. */
+  #invoiceModal{padding:0; align-items:stretch; overflow:hidden;}
+  #invoiceModal .inv-panel{
+    display:flex; flex-direction:column;
+    height:100vh; height:100dvh;
+    min-height:0; max-height:none;
+    overflow:hidden;
+  }
+  #invoiceModal .inv-kicker,
+  #invoiceModal .inv-title,
+  #invoiceModal .inv-sub,
+  #invoiceModal .inv-kpis,
+  #invoiceModal .inv-period,
+  #invoiceModal .inv-filter{flex:0 0 auto;}
+  #invoiceModal .inv-card{
+    flex:1 1 auto; min-height:0;
+    display:flex; flex-direction:column;
+    overflow:hidden;
+  }
+  #invoiceModal .inv-card h4{flex:0 0 auto;}
+  #invoiceModal .inv-tablewrap{
+    flex:1 1 auto; min-height:0; max-height:none;
+    overflow:auto;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+  }
+
+  /* 4. Cac modal khac: cuon mem, khong keo ca trang phia sau. */
+  #scDeptModal .scm-panel,
+  #deptRankModal .scm-panel,
+  #minusModal .scm-panel,
+  #custCalModal .cc-panel{
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+  }
+}
+
+/* May thap (<=700px): nen header de bang con cho cuon. */
+@media (max-width:760px) and (max-height:700px){
+  #invoiceModal .inv-sub{display:none;}
+  #invoiceModal .inv-kpi .n{display:none;}
+  #invoiceModal .inv-kpi{padding:7px 9px; border-radius:10px;}
+  #invoiceModal .inv-kpi .v{font-size:15px; margin-top:2px;}
+  #invoiceModal .inv-kpis{gap:6px; margin-bottom:8px;}
+  #invoiceModal .inv-period{padding:5px; margin-bottom:8px;}
+  #invoiceModal .inv-nav{height:28px;}
+  #invoiceModal .inv-nav button{height:26px;}
+  #invoiceModal .inv-scope{height:28px;}
+  #invoiceModal .inv-filter{margin-bottom:8px;}
+  #invoiceModal .inv-filter input{height:32px;}
+  #invoiceModal .inv-card h4{display:none;}
+
+  /* Modal dia chi: bot phan mo ta/KPI de danh sach con cho cuon. */
+  #addrModal .ad-sub{display:none;}
+  #addrModal .ad-kpis{gap:6px; margin-bottom:8px;}
+  #addrModal .ad-kpi{padding:8px 9px;}
+  #addrModal .ad-kpi .v{font-size:15px;}
+  #addrModal .ad-kpi .n{display:none;}
+  #addrModal .ad-toolbar{margin-bottom:8px;}
+  #addrModal .ad-toolbar input{height:32px;}
+}
+</style>
 </head>
 <body>
   <!-- Nhac Noel -->
