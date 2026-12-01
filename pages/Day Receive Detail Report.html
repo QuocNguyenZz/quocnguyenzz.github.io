@@ -2477,6 +2477,49 @@ html[data-theme="dark"] #custCalModal .cc-panel{
   window.ModalDL = { csv: csv, stamp: stamp, slug: slug };
 })();
 </script>
+<style>
+/* ===== v20261202-addrmobile-css: sheet toan man hinh, bang tu cuon (fix iOS Safari) ===== */
+@media (max-width:760px){
+  /* Overlay khong cuon, khong backdrop-filter (iOS hay chan scroll layer lon). */
+  #addrModal{
+    padding:0; align-items:stretch; overflow:hidden;
+    -webkit-backdrop-filter:none; backdrop-filter:none;
+  }
+  /* Panel = sheet cao dung bang viewport; header dung yen, chi bang cuon. */
+  #addrModal .ad-panel{
+    display:flex; flex-direction:column;
+    width:100%; max-width:none; margin:0;
+    height:100vh; height:100dvh;
+    min-height:0; max-height:none;
+    border:0; border-radius:0; box-shadow:none;
+    overflow:hidden;
+    padding:calc(14px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(120% 70% at 6% 0%, var(--ad-tint-2), transparent 52%),
+      var(--page);
+  }
+  #addrModal .ad-panel::before{left:12px; right:12px;}
+  #addrModal .ad-kicker{padding-right:92px;}
+  #addrModal .ad-title{padding-right:92px;}
+  #addrModal .ad-sub{margin-bottom:10px;}
+  #addrModal .ad-kpis{margin-bottom:10px;}
+  #addrModal .ad-toolbar{margin-bottom:8px;}
+  #addrModal .ad-card{
+    display:flex; flex-direction:column;
+    flex:1 1 auto; min-height:0;
+    overflow:hidden;
+  }
+  #addrModal .ad-tablewrap{
+    flex:1 1 auto; min-height:0; max-height:none;
+    overflow:auto; overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+  }
+  #addrModal table.ad-table thead th{position:sticky; top:0; z-index:3;}
+  #addrModal .ad-note{flex:0 0 auto; margin-top:6px;}
+}
+/* ===== v20261202-addrmobile-css-end ===== */
+</style>
 </head>
 <body>
   <!-- Nhac Noel -->
