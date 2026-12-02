@@ -2606,6 +2606,102 @@ html[data-theme="dark"] #custCalModal .cc-panel{
   #addrModal .ad-toolbar input{height:32px;}
 }
 </style>
+<style>
+/* ===== v20261203-addrmobile-sheet: sheet mobile do JS do chieu cao (fix iOS/WKWebView) ===== */
+@media (max-width:760px){
+  #invoiceModal .inv-kpi.is-addr{
+    cursor:pointer; touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  /* Overlay: khong tu cuon, khong backdrop-filter, khong -webkit-overflow-scrolling
+     (property nay tren overlay overflow:hidden lam iOS nuot gesture cua bang con). */
+  #addrModal{
+    z-index:3000 !important;
+    isolation:isolate;
+    overflow:hidden !important;
+    align-items:stretch !important;
+    padding:0 !important;
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+    -webkit-overflow-scrolling:auto !important;
+  }
+  #addrModal.open{display:flex !important;}
+
+  /* Panel: cao 100% cua overlay (JS dat overlay height = visualViewport). */
+  #addrModal .ad-panel{
+    display:flex !important;
+    flex-direction:column !important;
+    width:100% !important;
+    max-width:none !important;
+    height:100% !important;
+    min-height:0 !important;
+    max-height:100% !important;
+    margin:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    overflow:hidden !important;
+    padding:calc(12px + env(safe-area-inset-top)) 12px calc(8px + env(safe-area-inset-bottom)) !important;
+    background:var(--page) !important;
+  }
+  #addrModal .ad-kicker,
+  #addrModal .ad-title,
+  #addrModal .ad-sub,
+  #addrModal .ad-kpis,
+  #addrModal .ad-toolbar,
+  #addrModal .ad-note{flex:0 0 auto !important;}
+
+  /* Card: khung chua bang; chieu cao do JS dat px. */
+  #addrModal .ad-card{
+    display:flex !important;
+    flex-direction:column !important;
+    flex:1 1 auto !important;
+    min-height:0 !important;
+    overflow:hidden !important;
+  }
+  /* Chi bang cuon doc; bo sticky (sticky + overflow la combo hay loi tren iOS). */
+  #addrModal .ad-tablewrap{
+    flex:1 1 auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    -webkit-overflow-scrolling:auto !important;
+    touch-action:pan-y;
+    overscroll-behavior:contain;
+  }
+  #addrModal table.ad-table thead th{position:static !important;}
+  #addrModal table.ad-table tfoot,
+  #addrModal table.ad-table tfoot tr,
+  #addrModal table.ad-table tfoot td{position:static !important;}
+  #addrModal .ad-close{position:fixed !important; z-index:20 !important;}
+
+  /* Fallback cuoi cung: khong du cho bang -> cho ca panel cuon. */
+  #addrModal.ad-whole-scroll{overflow-y:auto !important; -webkit-overflow-scrolling:auto !important;}
+  #addrModal.ad-whole-scroll .ad-panel{
+    height:auto !important; min-height:100% !important; max-height:none !important;
+    overflow:visible !important;
+  }
+  #addrModal.ad-whole-scroll .ad-card{
+    height:auto !important; max-height:none !important;
+    flex:0 0 auto !important; overflow:visible !important;
+  }
+  #addrModal.ad-whole-scroll .ad-tablewrap{
+    height:auto !important; max-height:none !important; overflow:visible !important;
+  }
+
+  #addrModal .ad-retry{
+    margin-top:10px; padding:8px 14px; border-radius:9px;
+    border:1px solid var(--accent-bar); background:var(--page); color:var(--accent);
+    font:inherit; font-size:12px; font-weight:800; cursor:pointer;
+  }
+}
+/* ===== v20261203-addrmobile-sheet-end ===== */
+</style>
+
+
+
 </head>
 <body>
   <!-- Nhac Noel -->
@@ -12114,7 +12210,7 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
           </table>
         </div>
       </div>
-      <div class="ad-note" id="adNote">Nguồn RPT18 · cột Delivery Address · sắp xếp theo doanh số giảm dần</div>
+      <div class="ad-note" id="adNote">Nguồn RPT18 · cột Delivery Address · sắp xếp theo doanh số giảm dần · vuốt bảng để xem thêm</div>
     </div>
   </div>
   <!-- v20261202-addrmodal-end -->
@@ -12192,20 +12288,42 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
     if (adState.files[ym]){
       return Promise.resolve(adState.files[ym]);
     }
-    var url = 'rpt18-addr-' + ym + '.json?t=' + Date.now();
-    return fetch(url, { cache: 'no-store' })
-      .then(function(r){
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      })
-      .then(function(j){
-        adState.files[ym] = j;
-        return j;
-      })
-      .catch(function(e){
-        adState.files[ym] = null;
-        throw e;
-      });
+    /* 02/12/2026: thu nhieu URL (tuong doi -> /pages/ -> /), timeout 15s.
+       Khong set files[ym]=null khi loi de lan mo sau con thu lai duoc. */
+    var name = 'rpt18-addr-' + ym + '.json';
+    var cands = [];
+    try { cands.push(new URL(name, document.baseURI || location.href).href); } catch (e) {}
+    try { cands.push(new URL(name, location.origin + '/pages/').href); } catch (e) {}
+    try { cands.push(new URL(name, location.origin + '/').href); } catch (e) {}
+    cands = cands.filter(function(u, i, a){ return a.indexOf(u) === i; });
+
+    function tryAt(i){
+      if (i >= cands.length) return Promise.reject(new Error('HTTP 404'));
+      var ctrl = null, timer = null;
+      var opts = { cache: 'no-store', credentials: 'same-origin' };
+      if (window.AbortController){
+        ctrl = new AbortController();
+        opts.signal = ctrl.signal;
+        timer = setTimeout(function(){ try { ctrl.abort(); } catch (e) {} }, 15000);
+      }
+      return fetch(cands[i] + (cands[i].indexOf('?') < 0 ? '?t=' + Date.now() : ''), opts)
+        .then(function(r){
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function(j){
+          if (timer) clearTimeout(timer);
+          if (!j || !j.days) throw new Error('JSON rỗng');
+          adState.files[ym] = j;
+          return j;
+        })
+        .catch(function(e){
+          if (timer) clearTimeout(timer);
+          if (i + 1 < cands.length) return tryAt(i + 1);
+          throw e;
+        });
+    }
+    return tryAt(0);
   }
   function adPeriodTotals(){
     var pay = invPayload();
@@ -12309,7 +12427,9 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
             ? 'Không tải được dữ liệu địa chỉ (' + adState.error + ').'
             : 'Không có địa chỉ giao hàng trong kỳ này.');
       body.innerHTML = '<tr><td colspan="' + (mobile ? 4 : 6) + '">' +
-        '<div class="ad-empty">' + invEsc(msg) + '</div></td></tr>';
+        '<div class="ad-empty">' + invEsc(msg) +
+        (adState.error ? '<br><button type="button" class="ad-retry">Thử lại</button>' : '') +
+        '</div></td></tr>';
       if (foot) foot.innerHTML = '';
       var cnt0 = document.getElementById('adCount');
       if (cnt0) cnt0.textContent = '0 địa chỉ';
@@ -13526,5 +13646,164 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
   window.closeAddrModal = adClose;
 })();
 </script>
+<script>
+/* ===== v20261203-addrmobile-sheet-js: do chieu cao sheet + dua modal ra body + fetch retry ===== */
+(function(){
+  'use strict';
+  var MQ = window.matchMedia ? window.matchMedia('(max-width:760px)') : null;
+  var raf = 0;
+
+  function isMobile(){ return MQ ? MQ.matches : (window.innerWidth <= 760); }
+  function modalEl(){ return document.getElementById('addrModal'); }
+
+  /* Neu modal bi long trong modal khac (H:\html mot so ban), dua ra body de
+     khong bi clip boi overflow/stacking context cua modal cha. */
+  function promote(){
+    ['invoiceModal','custCalModal','addrModal'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el && el.parentNode && el.parentNode !== document.body){
+        try { document.body.appendChild(el); } catch (e) { /* ignore */ }
+      }
+    });
+  }
+
+  function clearFit(m){
+    m.classList.remove('ad-whole-scroll');
+    var p = m.querySelector('.ad-panel');
+    var c = m.querySelector('.ad-card');
+    var w = m.querySelector('.ad-tablewrap');
+    if (p) p.style.height = '';
+    if (c){
+      c.style.height = ''; c.style.maxHeight = ''; c.style.minHeight = '';
+      c.style.flex = '';
+    }
+    if (w){
+      w.style.height = ''; w.style.maxHeight = ''; w.style.overflowY = '';
+    }
+    m.style.height = ''; m.style.top = ''; m.style.bottom = '';
+  }
+
+  function fit(){
+    var m = modalEl();
+    if (!m) return;
+    if (!m.classList.contains('open')){ clearFit(m); return; }
+    if (!isMobile()){ clearFit(m); return; }
+    /* Da bat fallback ca-panel-cuon: khong do lai de tranh vong lap
+       (panel height:auto -> avail lon -> bo class -> nho lai -> ...). */
+    if (m.classList.contains('ad-whole-scroll')) return;
+
+    var vv = window.visualViewport;
+    var h = Math.round((vv && vv.height) || window.innerHeight ||
+                       document.documentElement.clientHeight || 0);
+    if (!h || h < 220) return;
+    var top = Math.round((vv && vv.offsetTop) || 0);
+    m.style.top = top + 'px';
+    m.style.bottom = 'auto';
+    m.style.height = h + 'px';
+
+    var panel = m.querySelector('.ad-panel');
+    if (!panel) return;
+    panel.style.height = h + 'px';
+
+    var card = m.querySelector('.ad-card');
+    var wrap = m.querySelector('.ad-tablewrap');
+    var note = m.querySelector('.ad-note');
+    if (!card || !wrap) return;
+
+    var pr = panel.getBoundingClientRect();
+    var cr = card.getBoundingClientRect();
+    var noteH = note ? (note.getBoundingClientRect().height + 6) : 0;
+    var padB = parseFloat(getComputedStyle(panel).paddingBottom) || 0;
+    var avail = Math.floor(pr.bottom - padB - cr.top - noteH);
+
+    if (!(avail > 150)){
+      /* Man hinh qua thap / header chiem het cho -> ca panel cuon. */
+      m.classList.add('ad-whole-scroll');
+      card.style.flex = '0 0 auto';
+      card.style.height = ''; card.style.maxHeight = ''; card.style.minHeight = '';
+      wrap.style.height = ''; wrap.style.maxHeight = ''; wrap.style.overflowY = 'visible';
+      return;
+    }
+
+    /* important: thang cac rule @media ... !important o tren. */
+    card.style.setProperty('flex', '0 0 auto', 'important');
+    card.style.setProperty('height', avail + 'px', 'important');
+    card.style.setProperty('max-height', avail + 'px', 'important');
+    card.style.setProperty('min-height', '150px', 'important');
+    var ccs = getComputedStyle(card);
+    var borders = (parseFloat(ccs.borderTopWidth) || 0) +
+                  (parseFloat(ccs.borderBottomWidth) || 0);
+    var wh = Math.max(120, Math.round(avail - borders));
+    wrap.style.setProperty('height', wh + 'px', 'important');
+    wrap.style.setProperty('max-height', wh + 'px', 'important');
+    wrap.style.setProperty('overflow-y', 'auto', 'important');
+  }
+
+  function schedule(){
+    if (raf) return;
+    raf = window.requestAnimationFrame ? requestAnimationFrame(function(){
+      raf = 0; fit();
+    }) : setTimeout(function(){ raf = 0; fit(); }, 16);
+  }
+  function retryFit(){
+    var m = modalEl();
+    if (m) m.classList.remove('ad-whole-scroll');
+    schedule();
+  }
+
+  function boot(){
+    promote();
+    var m = modalEl();
+    if (m && window.MutationObserver){
+      /* adOpen them class .open; adRender thay thead/tbody/tfoot -> do lai. */
+      var obs = new MutationObserver(schedule);
+      obs.observe(m, {attributes:true, attributeFilter:['class'], childList:true, subtree:true});
+    }
+    window.addEventListener('resize', retryFit);
+    window.addEventListener('orientationchange', function(){ setTimeout(retryFit, 150); });
+    document.addEventListener('focusin', function(e){
+      if (m && m.contains(e.target)) setTimeout(retryFit, 260);
+    });
+    document.addEventListener('focusout', function(e){
+      if (m && m.contains(e.target)) setTimeout(retryFit, 260);
+    });
+    if (window.visualViewport){
+      window.visualViewport.addEventListener('resize', retryFit);
+      window.visualViewport.addEventListener('scroll', schedule);
+    }
+    if (MQ && MQ.addEventListener) MQ.addEventListener('change', retryFit);
+
+    /* Fallback mo modal: neu click khong toi handler (element KPI bi render lai
+       giua touchstart/touchend tren iOS) thi mo sau 0ms. */
+    document.addEventListener('click', function(e){
+      var card = e.target && e.target.closest ? e.target.closest('.inv-kpi.is-addr') : null;
+      if (!card) return;
+      setTimeout(function(){
+        var mm = modalEl();
+        if (mm && !mm.classList.contains('open') && typeof window.openAddrModal === 'function'){
+          try { window.openAddrModal(); } catch (err) { /* ignore */ }
+        }
+      }, 0);
+    }, true);
+
+    /* Nut "Thu lai" trong trang thai loi fetch. */
+    document.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('.ad-retry') : null;
+      if (!b) return;
+      e.preventDefault();
+      if (typeof window.openAddrModal === 'function') window.openAddrModal();
+    });
+
+    schedule();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+/* ===== v20261203-addrmobile-sheet-js-end ===== */
+</script>
+
+
+
 </body>
 </html>
