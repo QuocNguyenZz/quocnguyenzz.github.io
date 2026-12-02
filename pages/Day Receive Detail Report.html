@@ -14006,7 +14006,7 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
    - Tim kiem ten KH / ma KH / dia chi; thu gon-mo rong tung khach. */
 (function(){
   'use strict';
-  window.__CA_VER = 'v20261204-custaddr-period';
+  window.__CA_VER = 'v20261204-custaddr-period-r2';
   var CA = {
     q: '', open: {}, defExpanded: null, mobile: null,
     scope: 'day', day: 0, month: '',
@@ -14628,6 +14628,29 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
   }
 
   /* ---------- nap du lieu lich su khi can ---------- */
+  /* v20261204-custaddr-period-r2: chi tai rpt18-customer-history.json khi the
+     bang thuc su vao vung nhin (IntersectionObserver) -> khong tai 945 KB luc
+     mo dashboard neu nguoi dung khong xem bang nay. */
+  var io = null;
+  function lazyEnsure(){
+    var card = el('custAddrCard');
+    if (!card || !window.IntersectionObserver){
+      ensureData();
+      return;
+    }
+    if (io) return;
+    try {
+      io = new IntersectionObserver(function(entries){
+        for (var i = 0; i < entries.length; i++){
+          if (entries[i].isIntersecting){ ensureData(); return; }
+        }
+      }, { rootMargin: '320px 0px' });
+      io.observe(card);
+    } catch (e) {
+      io = null;
+      ensureData();
+    }
+  }
   var ensureRunning = false;
   function ensureData(force){
     if (ensureRunning && !force) return;
@@ -14655,7 +14678,7 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
   function renderAll(){
     wire();
     render();
-    ensureData();
+    lazyEnsure();
   }
 
   try {
