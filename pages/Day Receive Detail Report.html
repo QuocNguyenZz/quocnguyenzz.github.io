@@ -2608,7 +2608,9 @@ html[data-theme="dark"] #custCalModal .cc-panel{
 </style>
 <style>
 /* ===== v20261203-addrmobile-sheet: sheet mobile do JS do chieu cao (fix iOS/WKWebView) ===== */
-@media (max-width:760px){
+/* Ap dung ca landscape iPhone (cao <=520px, pointer coarse) de bang khong bi
+   ep con 1-2 dong tren man hinh 844x390. */
+@media (max-width:760px), (max-height:520px) and (pointer:coarse){
   #invoiceModal .inv-kpi.is-addr{
     cursor:pointer; touch-action:manipulation;
     -webkit-tap-highlight-color:transparent;
@@ -13645,12 +13647,19 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
 </script>
 <script>
 /* ===== v20261203-addrmobile-sheet-js: do chieu cao sheet + dua modal ra body + fetch retry ===== */
+/* v20261203-addrmobile-sheet-r2: promote modal ra body truoc ca khi mo */
 (function(){
   'use strict';
   var MQ = window.matchMedia ? window.matchMedia('(max-width:760px)') : null;
   var raf = 0;
 
-  function isMobile(){ return MQ ? MQ.matches : (window.innerWidth <= 760); }
+  function isMobile(){
+    if (MQ ? MQ.matches : (window.innerWidth <= 760)) return true;
+    try {
+      return !!(window.matchMedia &&
+        window.matchMedia('(max-height:520px) and (pointer:coarse)').matches);
+    } catch (e) { return false; }
+  }
   function modalEl(){ return document.getElementById('addrModal'); }
 
   /* Neu modal bi long trong modal khac (H:\html mot so ban), dua ra body de
@@ -13775,6 +13784,8 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
     document.addEventListener('click', function(e){
       var card = e.target && e.target.closest ? e.target.closest('.inv-kpi.is-addr') : null;
       if (!card) return;
+      /* Neu modal bi long lai sau boot, dua ra body truoc khi adOpen chay. */
+      promote();
       setTimeout(function(){
         var mm = modalEl();
         if (mm && !mm.classList.contains('open') && typeof window.openAddrModal === 'function'){
