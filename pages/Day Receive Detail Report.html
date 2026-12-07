@@ -13277,6 +13277,25 @@ window.renderThietBi = function(){ try { render(); } catch(e){} };
     }
     var recD = (h.d || {})[String(invState.day)] || null;
     var rowsD = invHistRows(recD);
+    /* v20261207-inv-live: ngay hien tai -> payload moi hon cache thi dung payload */
+    var _liveDay = invYmd(pay.date);
+    if (recD && invState.day === _liveDay && Array.isArray(pay.customers) && pay.customers.length
+        && invN(pay.today) > invN(recD.n)){
+      var baseL = invBaseRows();
+      if (baseL.length){
+        var sL = 0, nL = 0;
+        baseL.forEach(function(r){ sL += r.sale; nL += r.inv; });
+        return {
+          rows: baseL,
+          totalInv: invN(pay.today) || nL,
+          totalSale: invN(pay.cust_total) || sL,
+          addr: invAddr(pay.deliv),
+          scope: 'day',
+          note: 'D\u1eef li\u1ec7u ng\u00e0y hi\u1ec7n t\u1ea1i (c\u1eadp nh\u1eadt theo file RPT18 m\u1edbi nh\u1ea5t)',
+          sub: 'Ng\u00e0y ' + invDay(invState.day) + ' \u00b7 '
+        };
+      }
+    }
     // Cache lich su co the cham 1 nhip so voi file RPT18 ngay: van hien
     // danh sach khach hang cua ngay hien tai da nhung trong TOP50_DATA.
     if (!recD && invState.day === invYmd(pay.date)){
