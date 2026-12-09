@@ -2904,7 +2904,28 @@ html[data-theme="dark"] #custCalModal .cc-panel{
   #dayOrdFoot td{font-size:10px; padding:4px 3px;}
 }
 </style>
-</head>
+<style id="dayOrdersCss8">
+/* ===== v20261209-dayorders8: mobile - can lai be rong cot, khong be chu tung ky tu ===== */
+@media (max-width:760px){
+  #dayOrdersTable thead th:nth-child(1), #dayOrdersTable tbody td:nth-child(1){width:70px;}
+  #dayOrdersTable thead th:nth-child(2), #dayOrdersTable tbody td:nth-child(2){width:56px;}
+  #dayOrdersTable thead th:nth-child(7), #dayOrdersTable tbody td:nth-child(7){width:66px;}
+  #dayOrdersTable thead th:nth-child(8), #dayOrdersTable tbody td:nth-child(8){width:54px;}
+  #dayOrdersTable th, #dayOrdersTable td{overflow-wrap:break-word; word-break:normal;}
+}
+</style>
+<style id="dayOrdersCss9">
+/* ===== v20261209-dayorders9: mobile - bo fixed layout, de trinh duyet tu chia cot ===== */
+@media (max-width:760px){
+  #dayOrdersTable{table-layout:auto; width:100%;}
+  #dayOrdersTable thead th, #dayOrdersTable tbody td{width:auto; white-space:normal;}
+  #dayOrdersTable thead th:nth-child(1), #dayOrdersTable tbody td:nth-child(1),
+  #dayOrdersTable thead th:nth-child(2), #dayOrdersTable tbody td:nth-child(2),
+  #dayOrdersTable thead th:nth-child(7), #dayOrdersTable tbody td:nth-child(7),
+  #dayOrdersTable thead th:nth-child(8), #dayOrdersTable tbody td:nth-child(8){white-space:nowrap;}
+}
+</style>
+<!-- v20261209-dayorders10 --></head>
 <body>
   <!-- Nhac Noel -->
   <button class="music-toggle" id="musicToggle" aria-pressed="false" title="Bật/tắt nhạc Noel">
@@ -5293,6 +5314,11 @@ function dayFmtYmd(n){
 }
 
 /* ===== v20261209-dayorders: bang Don hang nhap hom truoc ===== */
+function doShortDate(v){
+  v = String(v || '');
+  try { if (window.matchMedia && window.matchMedia('(max-width:760px)').matches) return v.slice(0, 5); } catch(e){}
+  return v;
+}
 function renderDayOrders(meta){
   window.__dayOrdMeta = meta || null;
   var body = document.getElementById('dayOrdBody');
@@ -5350,7 +5376,7 @@ function renderDayOrders(meta){
     tLines += Number(r.lines) || 0;
     html += '<tr>'
       + '<td>' + (r.ord_no || '') + '</td>'
-      + '<td>' + (r.date_order || r.date_rcv || '') + '</td>'
+      + '<td>' + doShortDate(r.date_order || r.date_rcv || '') + '</td>'
       + '<td>' + (r.dept || '') + '</td>'
       + '<td>' + (r.supplier || '') + '</td>'
       + '<td class="num">' + (r.lines || 0) + '</td>'
