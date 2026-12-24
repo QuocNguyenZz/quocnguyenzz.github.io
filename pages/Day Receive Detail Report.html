@@ -11865,6 +11865,9 @@ window.TOP50_DATA = {"dates":[20261001,20261002,20261003,20261004,20261005,20261
     var rows = (isAll3 ? items : items.filter(function(it){ return String(it[1]) === String(deptNo); }))
       .map(function(it){ return {art: it[0], qty: it[2], amt: it[3]}; })
       .sort(function(a,b){ return b.amt - a.amt; });
+    /* v20261224-drmtoday: ngay hom nay chi co RPT18 Invoice Amount, chua co chi tiet TOP50 */
+    var _drmDayInv = d.invoices || {};
+    var _drmDayInvAmt = (!meta && String(ymd) === String(_drmDayInv.date)) ? (Number(_drmDayInv.cust_total) || 0) : 0;
     // mark selected cell
     var cal = document.getElementById('drmCal');
     if (cal){
@@ -11877,10 +11880,15 @@ window.TOP50_DATA = {"dates":[20261001,20261002,20261003,20261004,20261005,20261
     var html = '<div class="drm-day">';
     html += '<div class="drm-day-h">';
     html += '<div><b>Chi tiết ' + drmYMDLabel(ymd) + ' · ' + escHtml(deptName) + '</b>';
-    html += '<small>' + rows.length + ' mã hàng · Tổng ' + drmFmt(totalAmt) + ' đ' + (totalQty ? ' · SL ' + drmQty(totalQty) : '') + '</small></div>';
+    var _drmDaySummary = (!rows.length && _drmDayInvAmt)
+      ? ('Chưa có chi tiết mã hàng TOP 50 · Tổng Invoice Amount (-VAT) RPT18: ' + drmFmt(_drmDayInvAmt) + ' đ')
+      : (rows.length + ' mã hàng · Tổng ' + drmFmt(totalAmt) + ' đ' + (totalQty ? ' · SL ' + drmQty(totalQty) : ''));
+    html += '<small>' + _drmDaySummary + '</small></div>';
     html += '<button class="drm-day-x" data-action="close-drm-day" aria-label="Đóng">×</button>';
     html += '</div>';
-    if (!rows.length){
+    if (!rows.length && _drmDayInvAmt){
+      html += '<div style="padding:12px 4px; color:var(--muted); font-size:12px; text-align:center; line-height:1.7;">Hôm nay chưa có chi tiết mã hàng TOP 50 (dữ liệu cập nhật T-1).<br>Tổng Invoice Amount (-VAT) theo RPT18: <b style="color:var(--text)">' + drmFmt(_drmDayInvAmt) + ' đ</b><br><small>Khách hàng chi tiết xem ở thẻ Total Invoice.</small></div>';
+    } else if (!rows.length){
       html += '<div style="padding:10px 4px; color:var(--muted); font-size:12px; text-align:center;">Không có mã hàng nào phát sinh trong ngày này.</div>';
     } else {
       html += '<div class="drm-day-wrap"><table class="drm-day-t">';
@@ -11990,7 +11998,7 @@ window.TOP50_DATA = {"dates":[20261001,20261002,20261003,20261004,20261005,20261
     closeDrmDayDetail();
     // collect daily sales for this dept (hoac TONG cong ty neu deptNo === 'ALL')
     var daily = {}; // ymd -> sales_vat
-    var dates = d.dates || [];
+    var dates = (d.dates || []).slice();
     var isAll = (deptNo === 'ALL' || deptNo === null || deptNo === undefined || String(deptNo).toUpperCase() === 'ALL');
     dates.forEach(function(ymd){
       var meta = d.dateMeta[String(ymd)] || d.dateMeta[ymd];
@@ -12003,6 +12011,20 @@ window.TOP50_DATA = {"dates":[20261001,20261002,20261003,20261004,20261005,20261
         daily[ymd] = row ? (row.sales_vat || 0) : 0;
       }
     });
+    /* v20261224-drmtoday: hom nay chua co trong TOP50 (T-1) -> lay Tong Invoice Amount (-VAT) RPT18
+       (TOP50_DATA.invoices.date / cust_total) vao lich + tinh vao tong sale thang (ALL). */
+    var _drmInv = d.invoices || {};
+    var _drmInvYmd = Number(_drmInv.date);
+    var _drmInvSale = Number(_drmInv.cust_total);
+    var _drmInvMeta = _drmInvYmd ? (d.dateMeta && (d.dateMeta[String(_drmInvYmd)] || d.dateMeta[_drmInvYmd])) : null;
+    var _drmInvApplied = false;
+    if (isAll && _drmInvYmd && isFinite(_drmInvSale) && _drmInvSale !== 0 && !_drmInvMeta){
+      if (daily[_drmInvYmd] === undefined || daily[_drmInvYmd] === null || daily[_drmInvYmd] === 0){
+        daily[_drmInvYmd] = _drmInvSale; _drmInvApplied = true;
+      }
+      if (dates.indexOf(_drmInvYmd) < 0) dates.push(_drmInvYmd);
+      dates.sort(function(a,b){ return a - b; });
+    }
     var total = Object.keys(daily).reduce(function(s,k){ return s + (daily[k]||0); }, 0);
     var daysWithData = Object.keys(daily).filter(function(k){ return daily[k] !== 0; }).length;
     var avg = daysWithData ? (total / daysWithData) : 0;
@@ -12030,7 +12052,7 @@ window.TOP50_DATA = {"dates":[20261001,20261002,20261003,20261004,20261005,20261
     }
     renderDrmCalendar();
     renderDrmKpis();
-    document.getElementById('drmLegend').textContent = 'Xanh đậm = doanh số cao. Chỉ ' + daysWithData + ' ngày có dữ liệu trong khoảng ' + dayFmtYmd(dates[0]) + ' – ' + dayFmtYmd(dates[dates.length-1]) + '. Bấm vào ngày có số để xem chi tiết mã hàng. Dùng ◀ ▶ để xem tháng khác.';
+    document.getElementById('drmLegend').textContent = 'Xanh đậm = doanh số cao. Chỉ ' + daysWithData + ' ngày có dữ liệu trong khoảng ' + dayFmtYmd(dates[0]) + ' – ' + dayFmtYmd(dates[dates.length-1]) + '.' + (_drmInvApplied ? (' Riêng hôm nay ' + drmYMDLabel(_drmInvYmd) + ' lấy từ RPT18 Tổng Invoice Amount (-VAT).') : '') + ' Bấm vào ngày có số để xem chi tiết mã hàng. Dùng ◀ ▶ để xem tháng khác.';
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
@@ -12054,6 +12076,14 @@ window.TOP50_DATA = {"dates":[20261001,20261002,20261003,20261004,20261005,20261
     var rows, name;
     if (drmDayRowsCache && drmDayYmd){
       var items = drmDayRowsCache;
+      var _drmExpInv = (window.TOP50_DATA && window.TOP50_DATA.invoices) || {};
+      if (!items.length && String(drmDayYmd) === String(_drmExpInv.date) && Number(_drmExpInv.cust_total)){
+        rows = [['Mã hàng', 'Tên hàng', 'SL', 'Amount (-VAT)'],
+                ['RPT18', 'Tổng Invoice Amount (-VAT) hôm nay (chưa có chi tiết TOP 50)', '', Math.round(Number(_drmExpInv.cust_total))]];
+        name = ModalDL.stamp('dept-ranking-' + drmSlugDept() + '-ngay-' + drmDayYmd);
+        ModalDL.csv(name, rows);
+        return;
+      }
       var names = (window.TOP50_DATA && window.TOP50_DATA.artNames) || {};
       var totalQty = 0, totalAmt = 0;
       rows = [['M\u00e3 h\u00e0ng', 'T\u00ean h\u00e0ng', 'SL', 'Amount (-VAT)']];
