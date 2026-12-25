@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="vi" data-dz-theme="dark">
 <head>
+<script>
+/* Fix cache: neu di tu root quocnguyenzz.github.io (ban index cu tu redirect sang dossier)
+   thi dua ve landing Tet Dinh Mui 2027 thay vi dung o Dossier. */
+(function () {
+  try {
+    var ref = document.referrer || '';
+    if (/^https?:\/\/(?:www\.)?quocnguyenzz\.github\.io\/(?:index\.html)?$/i.test(ref) &&
+        !/^#share=/.test(location.hash || '')) {
+      location.replace('Day%20Receive%20Detail%20Report.html?tet=1');
+    }
+  } catch (e) {}
+})();
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dossier · FSD50 Report Workspace</title>
