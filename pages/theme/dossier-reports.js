@@ -213,69 +213,46 @@
 
   /* ---------- nhạc Tết cho các trang chưa có nút nhạc (Fillrate, RPT18-dashboard, SOP) ---------- */
   function ensureMusicForPagesWithout() {
-    if (document.getElementById('xmasMusic')) return; // main/RPT18/IT/Tu đã có sẵn player
-    var audio = document.createElement('audio');
-    audio.id = 'xmasMusic';
-    audio.loop = true;
-    audio.preload = 'none';
-    audio.src = 'audio/nhac-tet-2027.mp3';
-    audio.volume = 0.5;
-    document.body.appendChild(audio);
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'dzr-chip dzr-music-btn';
-    btn.title = 'Bật nhạc Tết 2027';
-    btn.setAttribute('aria-label', 'Bật/tắt nhạc Tết 2027');
-    btn.setAttribute('aria-pressed', 'false');
-    btn.textContent = '🎵 Nhạc Tết';
-    var dock = document.querySelector('.dzr-dock');
-    if (dock) dock.appendChild(btn);
-    else {
-      var wrap = document.createElement('div');
-      wrap.className = 'dzr-dock dzr-dock-fixed dzr-dock-music';
-      wrap.appendChild(btn);
-      document.body.appendChild(wrap);
-    }
-    function render(on) {
-      btn.classList.toggle('is-playing', on);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      btn.textContent = on ? '⏸ Tắt nhạc Tết' : '🎵 Nhạc Tết';
-      btn.title = on ? 'Tạm dừng nhạc Tết 2027' : 'Bật nhạc Tết 2027';
-    }
-    function savePos() {
-      try { if (!audio.paused && audio.currentTime > 0) localStorage.setItem('fsd50_music_pos', String(audio.currentTime)); } catch (e) {}
-    }
-    function play() {
-      return audio.play().then(function () { render(true); try { localStorage.setItem('fsd50_music', 'on'); } catch (e) {} return true; })
-        .catch(function () { render(false); return false; });
-    }
-    function stop() { audio.pause(); render(false); try { localStorage.setItem('fsd50_music', 'off'); } catch (e) {} savePos(); }
-    try {
-      var p = parseFloat(localStorage.getItem('fsd50_music_pos'));
-      if (!isNaN(p) && p > 0) {
-        if (audio.readyState >= 1) audio.currentTime = p;
-        else audio.addEventListener('loadedmetadata', function () { try { audio.currentTime = p; } catch (e) {} }, { once: true });
+    if (document.getElementById('xmasMusic') || document.getElementById('musicToggle') || document.getElementById('dzMusicBtn')) return;
+    function boot() {
+      if (!window.FSDMusic) return;
+      if (document.querySelector('.dzr-music-btn')) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dzr-chip dzr-music-btn';
+      btn.title = 'Bật nhạc Tết · Long Phụng Sum Vầy';
+      btn.setAttribute('aria-label', 'Bật/tắt nhạc Tết · Long Phụng Sum Vầy');
+      btn.setAttribute('aria-pressed', 'false');
+      btn.textContent = '🎵 Nhạc Tết';
+      var dock = document.querySelector('.dzr-dock');
+      if (dock) dock.appendChild(btn);
+      else {
+        var wrap = document.createElement('div');
+        wrap.className = 'dzr-dock dzr-dock-fixed dzr-dock-music';
+        wrap.appendChild(btn);
+        document.body.appendChild(wrap);
       }
-    } catch (e) {}
-    btn.addEventListener('click', function () { if (audio.paused) play(); else stop(); });
-    setInterval(savePos, 1000);
-    window.addEventListener('pagehide', savePos);
-    window.addEventListener('beforeunload', savePos);
-    render(false);
-    var wantOn = false;
-    try { wantOn = localStorage.getItem('fsd50_music') === 'on'; } catch (e) {}
-    if (wantOn) {
-      play().then(function (ok) {
-        if (ok) return;
-        var once = function () {
-          document.removeEventListener('pointerdown', once, true);
-          document.removeEventListener('keydown', once, true);
-          if (audio.paused) play();
-        };
-        document.addEventListener('pointerdown', once, true);
-        document.addEventListener('keydown', once, true);
-      });
+      function render(on) {
+        btn.classList.toggle('is-playing', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.textContent = on ? '⏸ Tắt nhạc Tết' : '🎵 Nhạc Tết';
+        btn.title = on ? 'Tạm dừng nhạc Tết · Long Phụng Sum Vầy' : 'Bật nhạc Tết · Long Phụng Sum Vầy';
+      }
+      btn.addEventListener('click', function () { window.FSDMusic.toggle(); });
+      window.FSDMusic.onChange(render);
+      window.FSDMusic.init();
     }
+    if (window.FSDMusic) { boot(); return; }
+    var existing = document.querySelector('script[src*="tet-music.js"]');
+    if (existing) {
+      if (existing.__fsdBoot) existing.__fsdBoot.push(boot);
+      else existing.addEventListener('load', boot, { once: true });
+      return;
+    }
+    var sc = document.createElement('script');
+    sc.src = 'theme/tet-music.js';
+    sc.onload = boot;
+    document.body.appendChild(sc);
   }
 
   /* ---------- áp giao diện Dossier cho trang báo cáo ---------- */

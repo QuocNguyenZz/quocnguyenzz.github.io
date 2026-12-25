@@ -494,7 +494,6 @@ header{height:auto !important; min-height:64px; padding-top:6px !important; padd
     <span class="music-bars" aria-hidden="true"><span></span><span></span><span></span></span>
     <span class="music-label">🎵 Nhạc Tết</span>
   </button>
-  <audio id="xmasMusic" loop preload="auto" src="audio/nhac-tet-2027.mp3"></audio>
 
 
 <div class="tree-layer" aria-hidden="true">
@@ -1203,55 +1202,22 @@ function r18BackGo(){
   document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeSb(); });
 })();
 </script>
-<script>    // Nhac Tet 2027: tu phat khi vao trang; neu trinh duyet chan -> phat o thao tac dau tien.
-    (function () {
-      const btn = document.getElementById('musicToggle');
-      const audio = document.getElementById('xmasMusic');
-      const label = btn.querySelector('.music-label');
-      const key = 'fsd50_music';
-      audio.volume = 0.5;
-      function render(on) {
-        btn.classList.toggle('playing', on);
-        btn.setAttribute('aria-pressed', String(on));
-        label.textContent = on ? '⏸ Tắt nhạc Tết' : '🎵 Nhạc Tết';
-      }
-      const posKey = 'fsd50_music_pos';
-      function restorePos() {
-        try {
-          var sp = parseFloat(localStorage.getItem(posKey));
-          if (!isNaN(sp) && sp > 0) {
-            if (audio.readyState >= 1) audio.currentTime = sp;
-            else audio.addEventListener('loadedmetadata', function(){ try { audio.currentTime = sp; } catch(e){} }, {once:true});
-          }
-        } catch(e){}
-      }
-      restorePos();
-      function savePos() { try { if (!audio.paused) localStorage.setItem(posKey, String(audio.currentTime)); } catch(e){} }
-      setInterval(savePos, 1000);
-      window.addEventListener('pagehide', savePos);
-      window.addEventListener('beforeunload', savePos);
-      function play() {
-        return audio.play().then(() => { render(true); localStorage.setItem(key, 'on'); return true; })
-          .catch(() => { render(false); return false; });
-      }
-      function stop() { audio.pause(); render(false); localStorage.setItem(key, 'off'); savePos(); }
-      btn.addEventListener('click', () => (audio.paused ? play() : stop()));
-      if (localStorage.getItem(key) !== 'off') {
-        play().then((ok) => {
-          if (ok) return;
-          const events = ['pointerdown', 'keydown', 'touchstart', 'wheel'];
-          const once = (ev) => {
-            if (btn.contains(ev && ev.target)) {
-              events.forEach((e) => document.removeEventListener(e, once, true));
-              return;
-            }
-            events.forEach((e) => document.removeEventListener(e, once, true));
-            if (localStorage.getItem(key) !== 'off') play();
-          };
-          events.forEach((ev) => document.addEventListener(ev, once, true));
-        });
-      }
-    })();
+<script src="theme/tet-music.js"></script>
+<script>
+(function(){
+  var btn = document.getElementById('musicToggle');
+  if (!btn || !window.FSDMusic) return;
+  var label = btn.querySelector('.music-label');
+  function render(on){
+    btn.classList.toggle('playing', on);
+    btn.setAttribute('aria-pressed', String(on));
+    if (label) label.textContent = on ? '⏸ Tắt nhạc Tết' : '🎵 Nhạc Tết';
+    btn.title = on ? 'Tạm dừng nhạc Tết · Long Phụng Sum Vầy' : 'Bật nhạc Tết · Long Phụng Sum Vầy';
+  }
+  btn.addEventListener('click', function(){ window.FSDMusic.toggle(); });
+  window.FSDMusic.onChange(render);
+  window.FSDMusic.init();
+})();
 </script>
 
 <script>

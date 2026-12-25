@@ -445,69 +445,33 @@
     window.addEventListener('pageshow', function () { navBusy = false; });
   }
 
-  /* ---------- nhạc Tết 2027 (đồng bộ với các trang báo cáo qua fsd50_music) ---------- */
-  var dzAudio = null;
-  function musicEls() { if (!dzAudio) dzAudio = $('#dzMusic'); return dzAudio; }
+  /* ---------- nhạc Tết · Long Phụng Sum Vầy (YouTube) ---------- */
   function renderMusic(on) {
     var b = $('#dzMusicBtn'), dock = $('#dzDockMusic');
+    var tip = on ? 'Tạm dừng nhạc Tết · Long Phụng Sum Vầy' : 'Bật nhạc Tết · Long Phụng Sum Vầy';
     if (b) {
       b.classList.toggle('is-playing', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.title = on ? 'Tạm dừng nhạc Tết 2027' : 'Bật nhạc Tết 2027';
+      b.title = tip;
+      b.setAttribute('aria-label', tip);
     }
     if (dock) {
       dock.classList.toggle('is-playing', on);
-      dock.title = on ? 'Tạm dừng nhạc Tết 2027' : 'Bật nhạc Tết 2027';
+      dock.title = tip;
       dock.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
   }
   function saveMusicPos() {
-    var a = musicEls();
-    if (!a) return;
-    try { if (!a.paused && a.currentTime > 0) localStorage.setItem('fsd50_music_pos', String(a.currentTime)); } catch (e) {}
+    if (window.FSDMusic) window.FSDMusic.savePos();
   }
   function initMusic() {
-    var a = musicEls();
-    if (!a) return;
-    a.volume = 0.5;
-    try {
-      var p = parseFloat(localStorage.getItem('fsd50_music_pos'));
-      if (!isNaN(p) && p > 0) {
-        if (a.readyState >= 1) a.currentTime = p;
-        else a.addEventListener('loadedmetadata', function () { try { a.currentTime = p; } catch (e) {} }, { once: true });
-      }
-    } catch (e) {}
-    setInterval(saveMusicPos, 1000);
-    window.addEventListener('pagehide', saveMusicPos);
-    window.addEventListener('beforeunload', saveMusicPos);
-    window.__dzPlayMusic = function () {
-      return a.play().then(function () {
-        renderMusic(true);
-        try { localStorage.setItem('fsd50_music', 'on'); } catch (e) {}
-        return true;
-      }).catch(function () { renderMusic(false); return false; });
-    };
-    window.__dzStopMusic = function () {
-      a.pause(); renderMusic(false);
-      try { localStorage.setItem('fsd50_music', 'off'); } catch (e) {}
-      saveMusicPos();
-    };
-    window.__dzToggleMusic = function () { if (a.paused) window.__dzPlayMusic(); else window.__dzStopMusic(); };
+    if (!window.FSDMusic) return;
+    window.__dzPlayMusic = function () { window.FSDMusic.play(); return Promise.resolve(true); };
+    window.__dzStopMusic = function () { window.FSDMusic.pause(); };
+    window.__dzToggleMusic = function () { window.FSDMusic.toggle(); };
+    window.FSDMusic.onChange(renderMusic);
+    window.FSDMusic.init();
     renderMusic(false);
-    var wantOn = false;
-    try { wantOn = localStorage.getItem('fsd50_music') === 'on'; } catch (e) {}
-    if (wantOn) {
-      window.__dzPlayMusic().then(function (ok) {
-        if (ok) return;
-        var once = function () {
-          document.removeEventListener('pointerdown', once, true);
-          document.removeEventListener('keydown', once, true);
-          if (a.paused) window.__dzPlayMusic();
-        };
-        document.addEventListener('pointerdown', once, true);
-        document.addEventListener('keydown', once, true);
-      });
-    }
   }
   function openDayReport() {
     fadeNavigate(FILE_MAP.day.href);
