@@ -1,4 +1,4 @@
-﻿﻿<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
@@ -7,7 +7,7 @@
 <style>
   :root{
     --bg:#070709; --bg-2:#0C0C10; --panel:#101014; --panel-2:#15151B;
-    --gold-1:#F0D68A; --gold-2:#C9A227; --gold-3:#98720F; --gold-deep:#A9841C;
+    --gold-1:#D0879D; --gold-2:#B85C7C; --gold-3:#98435F; --gold-deep:#C47490;
     --line:#23232D; --line-soft:#191920;
     --text:#EDE6D8; --muted:#8F8877; --hdH:0px;
     --shadow-sm:0 1px 3px rgba(0,0,0,.5);
@@ -72,7 +72,7 @@
     background:linear-gradient(180deg,var(--gold-1),var(--gold-3))}
   .kpi-label{font-size:11px;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted);font-weight:600}
   .kpi-value{font-family:Georgia,'Times New Roman',serif;font-size:26px;font-weight:700;margin-top:4px;
-    background:linear-gradient(180deg,#F6E9C2,var(--gold-2));-webkit-background-clip:text;background-clip:text;
+    background:linear-gradient(180deg,#F7E0E6,var(--gold-2));-webkit-background-clip:text;background-clip:text;
     -webkit-text-fill-color:transparent;color:var(--gold-1);font-variant-numeric:tabular-nums}
   .kpi-sub{font-size:11px;color:var(--muted);margin-top:2px}
 /* v20261105: KPI tong Sale Amount (-VAT) - so 11 chu so -> ha co chu cho vua the */
@@ -172,7 +172,7 @@
   .d-title{min-width:0}
   .d-ano{font-family:Georgia,'Times New Roman',serif;font-size:15px;letter-spacing:.5px;color:var(--muted)}
   .d-name{font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;margin-top:3px;
-    background:linear-gradient(180deg,#F6E9C2,var(--gold-2));-webkit-background-clip:text;background-clip:text;
+    background:linear-gradient(180deg,#F7E0E6,var(--gold-2));-webkit-background-clip:text;background-clip:text;
     -webkit-text-fill-color:transparent;color:var(--gold-1);overflow-wrap:anywhere}
   .d-close{flex-shrink:0;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);cursor:pointer;
     background:var(--bg-2);color:var(--gold-1);font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;
@@ -285,8 +285,14 @@ header{height:auto !important; min-height:64px; padding-top:6px !important; padd
 @media (max-width:1100px){ .header-left{padding-left:46px;} }
 /* ===== v20261203-r18header-end ===== */
 </style>
+
+<link rel="stylesheet" href="theme/tet-pink.css">
+
+<link rel="stylesheet" href="theme/dossier-reports.css" data-dossier-asset="1">
+<script src="theme/dossier-early.js"></script>
 </head>
 <body>
+<div class="tet-bg-deco" aria-hidden="true"></div>
   <canvas id="snow" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
 <header id="r18Header">
   <div class="header-inner">
@@ -295,7 +301,7 @@ header{height:auto !important; min-height:64px; padding-top:6px !important; padd
         <div class="seal">FSD</div>
         <div class="brand-text">
           <div class="brand-name">RPT18 Dashboard <span class="dot">·</span> FSD50</div>
-          <div class="brand-sub">Top 10 Art & Division · Christmas 2026</div>
+          <div class="brand-sub">Top 10 Art & Division · Xuân Đinh Mùi 2027</div>
         </div>
       </div>
     </div>
@@ -365,7 +371,7 @@ document.getElementById('srcCount').textContent = ALL.length.toLocaleString('vi-
 
 // Helpers
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-var PALETTE=['#F0D68A','#C9A227','#E8B84B','#98720F','#7A5B0D','#F6E9C2','#A9841C','#D9B95C'];
+var PALETTE=['#E7A15C','#C98245','#F2C188','#7C9A92','#B86B2D','#F6D9B5','#D9A15E','#8C4A26'];
 
 // Division chart (donut SVG)
 (function(){
@@ -385,10 +391,10 @@ var PALETTE=['#F0D68A','#C9A227','#E8B84B','#98720F','#7A5B0D','#F6E9C2','#A9841
     const P=polar(cx,cy,r,a0,a1), Q=polar(cx,cy,ir,a0,a1);
     const larc=(a1-a0)>Math.PI?1:0;
     const d='M'+P[0]+','+P[1]+' A'+r+','+r+' 0 '+larc+' 1 '+P[2]+','+P[3]+' L'+Q[2]+','+Q[3]+' A'+ir+','+ir+' 0 '+larc+' 0 '+Q[0]+','+Q[1]+' Z';
-    out+='<path d="'+d+'" fill="'+col+'" stroke="#101014" stroke-width="1.5"><title>'+esc(g.name)+': '+g.val.toLocaleString('vi-VN')+' ('+(frac*100).toFixed(1)+'%)</title></path>';
+    out+='<path d="'+d+'" fill="'+col+'" stroke="#1c1815" stroke-width="1.5"><title>'+esc(g.name)+': '+g.val.toLocaleString('vi-VN')+' ('+(frac*100).toFixed(1)+'%)</title></path>';
     angle=a1; i++;
   });
-  const svg='<svg viewBox="0 0 '+size+' '+size+'" width="100%" role="img" aria-label="Division"><g>'+out+'</g><text x="'+cx+'" y="'+(cy-4)+'" text-anchor="middle" font-size="22" font-weight="700" fill="#F0D68A">'+total.toLocaleString('vi-VN',{maximumFractionDigits:1})+'</text><text x="'+cx+'" y="'+(cy+16)+'" text-anchor="middle" font-size="11" fill="#8F8877">tổng Qty</text></svg>';
+  const svg='<svg viewBox="0 0 '+size+' '+size+'" width="100%" role="img" aria-label="Division"><g>'+out+'</g><text x="'+cx+'" y="'+(cy-4)+'" text-anchor="middle" font-size="22" font-weight="700" fill="#F2C188">'+total.toLocaleString('vi-VN',{maximumFractionDigits:1})+'</text><text x="'+cx+'" y="'+(cy+16)+'" text-anchor="middle" font-size="11" fill="#B7AA9A">tổng Qty</text></svg>';
   const legend=groups.map((g,idx)=>'<div class="legend-row"><span class="legend-swatch" style="background:'+PALETTE[idx%PALETTE.length]+'"></span><span class="legend-name">'+esc(g.name)+'</span><span class="legend-val">'+g.val.toLocaleString('vi-VN')+' <span style="color:#8F8877">('+(g.val/total*100).toFixed(1)+'%)</span></span></div>').join('');
   el.innerHTML=svg+'<div class="legend">'+legend+'</div>';
 })();
@@ -413,7 +419,7 @@ var PALETTE=['#F0D68A','#C9A227','#E8B84B','#98720F','#7A5B0D','#F6E9C2','#A9841
     let grid='';
     yTicks.forEach(val=>{
       const yy=padT+plotH - (val/maxVal*plotH);
-      grid+='<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+yy.toFixed(1)+'" y2="'+yy.toFixed(1)+'" stroke="#23232D" stroke-width="0.7" stroke-dasharray="4 4" opacity="0.7"/><text x="'+(padL-8)+'" y="'+(yy+3).toFixed(1)+'" text-anchor="end" font-size="9" fill="#8F8877">'+val+'</text>';
+      grid+='<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+yy.toFixed(1)+'" y2="'+yy.toFixed(1)+'" stroke="#655445" stroke-width="0.7" stroke-dasharray="4 4" opacity="0.7"/><text x="'+(padL-8)+'" y="'+(yy+3).toFixed(1)+'" text-anchor="end" font-size="9" fill="#B7AA9A">'+val+'</text>';
     });
     const n=top.length, bw=plotW/n, wbar=Math.max(28, bw*0.62);
     let bars='';
@@ -421,11 +427,11 @@ var PALETTE=['#F0D68A','#C9A227','#E8B84B','#98720F','#7A5B0D','#F6E9C2','#A9841
       const h=Math.max(3, it.qty/maxVal*plotH);
       const x=padL + bw*i + (bw-wbar)/2, y=padT+plotH-h;
       bars+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+wbar.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="4" fill="url(#gTop10Col)"><title>'+esc(it.ano)+' - '+esc(it.name)+': '+it.qty.toLocaleString('vi-VN')+'</title></rect>'
-        +'<text x="'+(x+wbar/2).toFixed(1)+'" y="'+(y-6).toFixed(1)+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="#F0D68A">'+it.qty.toLocaleString('vi-VN')+'</text>'
-        +'<text x="'+(x+wbar/2).toFixed(1)+'" y="'+(padT+plotH+14).toFixed(1)+'" text-anchor="middle" font-size="8" fill="#9B9277">'+esc(it.ano)+'</text>';
+        +'<text x="'+(x+wbar/2).toFixed(1)+'" y="'+(y-6).toFixed(1)+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="#F2C188">'+it.qty.toLocaleString('vi-VN')+'</text>'
+        +'<text x="'+(x+wbar/2).toFixed(1)+'" y="'+(padT+plotH+14).toFixed(1)+'" text-anchor="middle" font-size="8" fill="#B7AA9A">'+esc(it.ano)+'</text>';
     });
     const legend=top.map((it,idx)=>'<span style="display:inline-flex;align-items:center;gap:5px;font-size:9px;color:var(--muted)"><span style="width:8px;height:8px;border-radius:2px;background:'+PALETTE[idx%PALETTE.length]+'"></span>'+esc(it.ano)+' '+esc(it.name).slice(0,18)+'</span>').join('<span style="width:8px"></span>');
-    el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Top 10 Column" style="min-height:280px"><defs><linearGradient id="gTop10Col" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E9C2"/><stop offset="1" stop-color="#8A6A1A"/></linearGradient></defs>'+grid+bars+'</svg><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">'+legend+'</div>';
+    el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Top 10 Column" style="min-height:280px"><defs><linearGradient id="gTop10Col" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6D9B5"/><stop offset="1" stop-color="#B86B2D"/></linearGradient></defs>'+grid+bars+'</svg><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">'+legend+'</div>';
   })();
   // Table below
   const tb=document.getElementById('tbodyTop10');
@@ -435,7 +441,7 @@ var PALETTE=['#F0D68A','#C9A227','#E8B84B','#98720F','#7A5B0D','#F6E9C2','#A9841
 
 // Nav
 document.getElementById('btnToRpt18')?.addEventListener('click', ()=>{ window.location.href='RPT18 Fillrate Report.html'; });
-document.getElementById('btnToMainDash')?.addEventListener('click', ()=>{ window.location.href='Day Receive Detail Report.html'; });
+document.getElementById('btnToMainDash')?.addEventListener('click', ()=>{ window.location.href='Day Receive Detail Report.html?enter=1'; });
 document.getElementById('brandGo')?.addEventListener('click', ()=>{ window.location.href='RPT18 Fillrate Report.html'; });
 function r18BackGo(){ try{ if(window.self!==window.top) window.parent.postMessage({type:'r18Close'},'*'); else window.location.href='dashboard.html'; }catch(e){} }
 </script>
@@ -454,5 +460,9 @@ function r18BackGo(){ try{ if(window.self!==window.top) window.parent.postMessag
   })();
   </script>
 
+
+<script src="theme/tet-theme.js"></script>
+
+<script src="theme/dossier-reports.js" data-dossier-asset="1"></script>
 </body>
 </html>

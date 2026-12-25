@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" fill="none">
+  <defs>
+    <linearGradient id="bark2" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#6E4148"/><stop offset=".6" stop-color="#9A6460"/><stop offset="1" stop-color="#BE8A82"/>
+    </linearGradient>
+    <radialGradient id="maiP2" cx="35%" cy="28%" r="82%">
+      <stop offset="0" stop-color="#FFF6BF"/><stop offset=".5" stop-color="#FFD95E"/><stop offset="1" stop-color="#EFA91A"/>
+    </radialGradient>
+    <radialGradient id="daoP2" cx="35%" cy="28%" r="82%">
+      <stop offset="0" stop-color="#FFEDF3"/><stop offset=".5" stop-color="#FBBBD0"/><stop offset="1" stop-color="#EC7FA3"/>
+    </radialGradient>
+    <g id="m2">
+      <g stroke="#E6A11C" stroke-width=".9">
+        <path d="M0,-3 C-14,-11 -19,-29 -9,-37 C-4,-41 4,-41 9,-37 C19,-29 14,-11 0,-3Z" fill="url(#maiP2)"/>
+        <path d="M0,-3 C-14,-11 -19,-29 -9,-37 C-4,-41 4,-41 9,-37 C19,-29 14,-11 0,-3Z" fill="url(#maiP2)" transform="rotate(72)"/>
+        <path d="M0,-3 C-14,-11 -19,-29 -9,-37 C-4,-41 4,-41 9,-37 C19,-29 14,-11 0,-3Z" fill="url(#maiP2)" transform="rotate(144)"/>
+        <path d="M0,-3 C-14,-11 -19,-29 -9,-37 C-4,-41 4,-41 9,-37 C19,-29 14,-11 0,-3Z" fill="url(#maiP2)" transform="rotate(216)"/>
+        <path d="M0,-3 C-14,-11 -19,-29 -9,-37 C-4,-41 4,-41 9,-37 C19,-29 14,-11 0,-3Z" fill="url(#maiP2)" transform="rotate(288)"/>
+      </g>
+      <circle r="8" fill="#D9860C"/><g fill="#FFF0A8"><circle cx="0" cy="-6" r="1.7"/><circle cx="5.7" cy="-1.8" r="1.7"/><circle cx="3.5" cy="4.9" r="1.7"/><circle cx="-3.5" cy="4.9" r="1.7"/><circle cx="-5.7" cy="-1.8" r="1.7"/></g>
+    </g>
+    <g id="d2">
+      <g stroke="#E6789D" stroke-width=".9">
+        <path d="M0,-3 C-13,-11 -20,-28 -11,-37 C-5,-43 5,-43 11,-37 C20,-28 13,-11 0,-3Z" fill="url(#daoP2)"/>
+        <path d="M0,-3 C-13,-11 -20,-28 -11,-37 C-5,-43 5,-43 11,-37 C20,-28 13,-11 0,-3Z" fill="url(#daoP2)" transform="rotate(72)"/>
+        <path d="M0,-3 C-13,-11 -20,-28 -11,-37 C-5,-43 5,-43 11,-37 C20,-28 13,-11 0,-3Z" fill="url(#daoP2)" transform="rotate(144)"/>
+        <path d="M0,-3 C-13,-11 -20,-28 -11,-37 C-5,-43 5,-43 11,-37 C20,-28 13,-11 0,-3Z" fill="url(#daoP2)" transform="rotate(216)"/>
+        <path d="M0,-3 C-13,-11 -20,-28 -11,-37 C-5,-43 5,-43 11,-37 C20,-28 13,-11 0,-3Z" fill="url(#daoP2)" transform="rotate(288)"/>
+      </g>
+      <circle r="7.6" fill="#D14E7A"/><g fill="#FFE9A8"><circle cx="0" cy="-6" r="1.6"/><circle cx="5.7" cy="-1.8" r="1.6"/><circle cx="3.5" cy="4.9" r="1.6"/><circle cx="-3.5" cy="4.9" r="1.6"/><circle cx="-5.7" cy="-1.8" r="1.6"/></g>
+    </g>
+    <g id="by2"><path d="M0,-14 C10,-12 12,2 0,13 C-12,2 -10,-12 0,-14Z" fill="#FFD65A" stroke="#D99414" stroke-width=".8"/></g>
+    <g id="bp2"><path d="M0,-14 C10,-12 12,2 0,13 C-12,2 -10,-12 0,-14Z" fill="#FBB4C9" stroke="#E0789C" stroke-width=".8"/></g>
+  </defs>
+  <g stroke="url(#bark2)" stroke-linecap="round" fill="none">
+    <path d="M -10 196 C 70 176 128 138 194 112 C 258 86 312 92 372 70 C 420 52 456 34 504 22" stroke-width="10"/>
+    <path d="M 178 120 C 190 86 208 62 236 42" stroke-width="5"/>
+    <path d="M 302 86 C 326 106 356 120 392 128" stroke-width="4.5"/>
+    <path d="M 410 52 C 428 70 446 82 470 88" stroke-width="4"/>
+    <path d="M 88 166 C 110 190 128 206 160 216" stroke-width="4"/>
+  </g>
+  <use href="#d2" transform="translate(190 112) scale(1.05) rotate(-10)"/>
+  <use href="#m2" transform="translate(372 68) scale(0.95) rotate(12)"/>
+  <use href="#m2" transform="translate(232 44) scale(0.76) rotate(-14)"/>
+  <use href="#d2" transform="translate(392 128) scale(0.78) rotate(18)"/>
+  <use href="#m2" transform="translate(92 164) scale(0.86) rotate(-8)"/>
+  <use href="#d2" transform="translate(468 90) scale(0.62) rotate(6)"/>
+  <use href="#d2" transform="translate(158 216) scale(0.64) rotate(22)"/>
+  <use href="#m2" transform="translate(496 22) scale(0.58) rotate(-12)"/>
+  <use href="#bp2" transform="translate(268 78) rotate(50) scale(0.8)"/>
+  <use href="#by2" transform="translate(132 144) rotate(-70) scale(0.75)"/>
+  <use href="#bp2" transform="translate(436 44) rotate(30) scale(0.72)"/>
+  <use href="#by2" transform="translate(338 140) rotate(80) scale(0.7)"/>
+  <g fill="url(#d2)" opacity=".75"><ellipse cx="300" cy="40" rx="4.5" ry="9" transform="rotate(40 300 40)"/><ellipse cx="210" cy="176" rx="4.5" ry="8" transform="rotate(-25 210 176)"/><ellipse cx="420" cy="172" rx="4" ry="8" transform="rotate(15 420 172)"/></g>
+</svg>

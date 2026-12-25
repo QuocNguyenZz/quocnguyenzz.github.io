@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="vi" data-dz-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossier · FSD50 Report Workspace</title>
+<meta name="description" content="Dossier FSD50 — không gian báo cáo vận hành: mở nhanh, xem trước, chia sẻ theo quy tắc.">
+<meta name="color-scheme" content="dark light">
+<script>(function(){try{var t=localStorage.getItem('fsd_dossier_theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-dz-theme',t);}catch(e){}})();</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317120e'/%3E%3Cpath d='M17 15h33L35 32H10z' fill='%23f1dcc2'/%3E%3Cpath d='M35 32h15L35 50H10z' fill='%23fffaf2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme/dossier.css">
+</head>
+<body class="dz-body">
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-images" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="8.6" cy="10" r="1.5"/><path d="m4 17 4.7-4.2 3.3 2.7 3-2.8L20 17"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.3"/><path d="M12 7.6V12l3 2"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4L4.2 9.7l5.4-.8z"/></symbol>
+  <symbol id="i-star-fill" viewBox="0 0 24 24"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4L4.2 9.7l5.4-.8z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="m8.7 10.8 6.6-4M8.7 13.2l6.6 4"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.2a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8.6a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.7"/><path d="m16 16 4.2 4.2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5 17 7M7 17l-1.5 1.5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5 8.3 8.3 0 1 0 19.5 14.6z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h11"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11.5 12 16l4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11.5" height="12" rx="2.2"/><path d="M16 8V6.2A2.2 2.2 0 0 0 13.8 4H6.2A2.2 2.2 0 0 0 4 6.2v8.6A2.2 2.2 0 0 0 6.2 17H8"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.3-2.3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-2.3 2.3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></symbol>
+  <symbol id="i-comment" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-3 2v-4.3A7.5 7.5 0 0 1 12.5 4 7.5 7.5 0 0 1 20 11.5z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3.5h6.5L19 9v11.5H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M13.5 3.5V9H19"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="m9 4 6 0-1 5 3 3v2H7v-2l3-3zM12 14v6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 7h14M5 17h14"/><circle cx="9" cy="7" r="2.2" fill="var(--panel,#171411)"/><circle cx="15" cy="17" r="2.2" fill="var(--panel,#171411)"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M7 7l.8 12.2h8.4L17 7M10 10.5v5M14 10.5v5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 16H6c1.2-1.3 1.6-2.8 1.6-5.2A4.5 4.5 0 0 1 12 6.2a4.5 4.5 0 0 1 4.4 4.6c0 2.4.4 3.9 1.6 5.2zM10 19a2.1 2.1 0 0 0 4 0"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.6"/><path d="M9.2 4v16"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6.5l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></symbol>
+</svg>
+
+<div class="dz-ambient" aria-hidden="true"></div>
+
+<div class="dz-window" id="dzWindow">
+  <button class="dz-sb-scrim" id="dzSbScrim" aria-label="Đóng trình đơn" tabindex="-1"></button>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="dz-sidebar" id="dzSidebar" aria-label="Điều hướng Dossier">
+    <div class="dz-side-head">
+      <a class="dz-logo" href="dossier.html" aria-label="Dossier FSD50">
+        <span class="dz-logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path class="dz-logo-a" d="M13 9h27L29 24H2z" fill="#f1dcc2"/><path class="dz-logo-b" d="M29 24h12L29 39H2z" fill="#fffaf2"/></svg>
+        </span>
+        <span class="dz-logo-word">Dossier</span>
+        <span class="dz-logo-ed">FSD50</span>
+      </a>
+      <button class="dz-side-toggle" id="dzSideToggle" type="button" title="Thu gọn thanh bên" aria-label="Thu gọn thanh bên" aria-expanded="true"><svg class="ic"><use href="#i-panel"/></svg></button>
+    </div>
+
+    <button class="dz-workspace" id="dzWorkspace" type="button" title="Về trang báo cáo chính · FSD50">
+      <span class="dz-ws-badge">FS</span>
+      <span class="dz-ws-text"><b>Báo cáo FSD50</b><small>Store 10050 · MM Mega Market</small></span>
+      <svg class="ic dz-ws-chev"><use href="#i-chev-down"/></svg>
+    </button>
+
+    <nav class="dz-nav" aria-label="Chính">
+      <button class="dz-nav-item on" data-nav="home" data-tip="Tổng quan" type="button">
+        <svg class="ic"><use href="#i-home"/></svg><span>Tổng quan</span><kbd>H</kbd>
+      </button>
+      <button class="dz-nav-item" data-nav="gallery" data-tip="Bộ sưu tập" type="button">
+        <svg class="ic"><use href="#i-images"/></svg><span>Bộ sưu tập</span><em class="dz-nav-count">12</em>
+      </button>
+      <button class="dz-nav-item" data-nav="recent" data-tip="Gần đây" type="button">
+        <svg class="ic"><use href="#i-clock"/></svg><span>Gần đây</span>
+      </button>
+      <button class="dz-nav-item" data-nav="starred" data-tip="Đã đánh dấu" type="button">
+        <svg class="ic"><use href="#i-star"/></svg><span>Đã đánh dấu</span><em class="dz-nav-count" id="dzStarCount">4</em>
+      </button>
+      <button class="dz-nav-item" data-nav="shared" data-tip="Chia sẻ" type="button">
+        <svg class="ic"><use href="#i-share"/></svg><span>Chia sẻ</span>
+      </button>
+    </nav>
+
+    <div class="dz-side-title">
+      <span>Thư mục</span>
+      <button type="button" id="dzNewFolder" title="Thư mục mới" aria-label="Thư mục mới"><svg class="ic"><use href="#i-plus"/></svg></button>
+    </div>
+    <div class="dz-tree" id="dzTree"></div>
+
+    <div class="dz-side-title dz-side-title-2"><span>Nhãn</span></div>
+    <div class="dz-labels">
+      <button type="button" class="dz-label" data-label="all"><i style="background:#e7a15c"></i>Tất cả tệp</button>
+      <button type="button" class="dz-label" data-label="review"><i style="background:#7aa6a1"></i>Cần xem lại</button>
+      <button type="button" class="dz-label" data-label="final"><i style="background:#c98b9f"></i>Đã chốt</button>
+    </div>
+
+    <div class="dz-side-foot">
+      <div class="dz-sync">
+        <div class="dz-sync-row"><span class="dz-pulse"></span><span>Đồng bộ · 09:39</span><b>100%</b></div>
+        <div class="dz-sync-bar"><i></i></div>
+        <small>Dữ liệu báo cáo FSD50 · cập nhật tự động</small>
+      </div>
+      <div class="dz-user">
+        <span class="dz-avatar dz-avatar-lg">FS</span>
+        <span class="dz-user-text"><b>FSD50</b><small>Quản trị viên</small></span>
+        <button class="dz-icon-btn dz-icon-btn-sm" id="dzUserMore" type="button" aria-label="Tài khoản"><svg class="ic"><use href="#i-more"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <div class="dz-main">
+    <header class="dz-topbar">
+      <button class="dz-icon-btn dz-menu-btn" id="dzMenuBtn" type="button" aria-label="Mở trình đơn"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <div class="dz-crumbs">
+        <button class="dz-icon-btn dz-icon-btn-sm dz-crumb-back" id="dzBackBtn" type="button" title="Quay lại trang chính — Day Receive Detail" aria-label="Quay lại trang chính"><svg class="ic"><use href="#i-arrow-left"/></svg><span class="dz-back-label">Trang chính</span></button>
+        <span class="dz-crumb-root">Dossier</span>
+        <span class="dz-crumb-sep">/</span>
+        <span class="dz-crumb-mid">FSD50</span>
+        <span class="dz-crumb-sep">/</span>
+        <b id="dzCrumb">Tổng quan</b>
+      </div>
+
+      <button class="dz-searchbtn" id="dzSearchBtn" type="button" aria-label="Tìm kiếm và mở nhanh">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <span>Tìm tệp, thư mục hoặc hành động…</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <div class="dz-top-actions">
+        <button class="dz-icon-btn dz-music-btn" id="dzMusicBtn" type="button" title="Bật nhạc Tết 2027" aria-label="Bật/tắt nhạc Tết 2027" aria-pressed="false">
+          <svg class="ic"><use href="#i-music"/></svg>
+          <span class="dz-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <button class="dz-icon-btn" id="dzViewBtn" type="button" title="Thu gọn / mở rộng danh sách" aria-label="Chế độ xem"><svg class="ic" id="dzViewIcon"><use href="#i-grid"/></svg></button>
+        <button class="dz-icon-btn" id="dzThemeBtn" type="button" title="Sáng / tối" aria-label="Đổi giao diện sáng tối"><svg class="ic" id="dzThemeIcon"><use href="#i-moon"/></svg></button>
+        <button class="dz-icon-btn" id="dzShareBtn" type="button" title="Chia sẻ" aria-label="Chia sẻ"><svg class="ic"><use href="#i-share"/></svg></button>
+        <div class="dz-avatars" aria-label="4 nhóm đang xem">
+          <span class="dz-avatar" style="--av:#d18a5f">FS</span>
+          <span class="dz-avatar" style="--av:#7c9a92">CT</span>
+          <span class="dz-avatar" style="--av:#b5798d">VH</span>
+          <span class="dz-avatar dz-avatar-more">+1</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="dz-scroll" id="dzScroll" tabindex="-1">
+
+      <!-- ============ HOME VIEW ============ -->
+      <section class="dz-view" id="view-home">
+        <div class="dz-hero">
+          <div class="dz-hero-copy">
+            <div class="dz-eyebrow"><span class="dz-dot"></span>Dossier · Trung tâm báo cáo FSD50 · Store 10050</div>
+            <h1>Báo cáo <em>hôm nay</em></h1>
+            <p>Dossier tổng hợp toàn bộ báo cáo vận hành trong một cửa sổ: số liệu nổi bật từ SC, RPT18 Fillrate, TOP 50, Minus, Day Receive và Thiết bị — mở nhanh, xem trước, chia sẻ theo quy tắc.</p>
+          </div>
+          <div class="dz-hero-actions">
+            <button class="dz-btn dz-btn-ghost" id="dzHeroShare" type="button"><svg class="ic"><use href="#i-share"/></svg>Chia sẻ</button>
+            <a class="dz-btn dz-btn-primary" id="dzHeroOpen" href="Day Receive Detail Report.html?enter=1">Mở báo cáo <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+          </div>
+        </div>
+
+        <div class="dz-brief" aria-label="Số liệu nhanh">
+          <div class="dz-brief-item">
+            <span class="dz-brief-label">Doanh số <i id="dzDataDate">20/12</i></span>
+            <b id="dzSales">1,19 tỷ ₫</b>
+            <small id="dzSalesMeta">Invoice Amount (-VAT)</small>
+          </div>
+          <div class="dz-brief-item">
+            <span class="dz-brief-label">Hóa đơn kỳ <i id="dzInvDate">20/12</i></span>
+            <b id="dzInv">607</b>
+            <small id="dzInvMeta">MTD 10.221 · 118 KH · 208 địa chỉ giao</small>
+          </div>
+          <div class="dz-brief-item">
+            <span class="dz-brief-label">Stock Correction ngày</span>
+            <b id="dzSc" class="is-neg">-677.808 ₫</b>
+            <small id="dzScMeta">1 phòng ban · 178 giao dịch · MTD 12/2026</small>
+          </div>
+          <div class="dz-brief-item">
+            <span class="dz-brief-label">Minus Stock trong ngày</span>
+            <b id="dzMinus" class="is-neg">-107,3 tr ₫</b>
+            <small id="dzMinusMeta">16 nhóm ngành · 15 phòng ban · kỳ 20/12/2026</small>
+          </div>
+        </div>
+
+        <section class="dz-section dz-metrics" id="secPulse">
+          <div class="dz-sec-head">
+            <div class="dz-sec-title"><h2>Số liệu báo cáo</h2><span class="dz-sub" id="dzPulseSub">Đang tổng hợp từ các báo cáo…</span></div>
+            <button class="dz-sec-link" type="button" id="dzPulseRefresh"><svg class="ic"><use href="#i-sliders"/></svg> Nạp lại số liệu</button>
+          </div>
+          <div class="dz-kpi-grid" id="dzKpiGrid"></div>
+          <div class="dz-pulse-foot" id="dzPulseFoot"></div>
+        </section>
+
+        <section class="dz-section" id="secRecent">
+          <div class="dz-sec-head">
+            <div class="dz-sec-title"><h2>Gần đây</h2><span class="dz-sub" id="dzRecentSub">5 tệp · mở gần nhất</span></div>
+            <button class="dz-sec-link" type="button" data-goto="gallery">Xem bộ sưu tập <svg class="ic"><use href="#i-chev"/></svg></button>
+          </div>
+          <div class="dz-recent" id="dzRecent"></div>
+        </section>
+
+        <section class="dz-section" id="secFolders">
+          <div class="dz-sec-head">
+            <div class="dz-sec-title"><h2>Thư mục</h2><span class="dz-sub" id="dzFolderSub">6 thư mục · 12 tệp</span></div>
+            <button class="dz-sec-link" type="button" id="dzFoldersNew">Thư mục mới <svg class="ic"><use href="#i-plus"/></svg></button>
+          </div>
+          <div class="dz-folders" id="dzFolders"></div>
+        </section>
+
+        <section class="dz-section" id="secFiles">
+          <div class="dz-sec-head dz-sec-head-wrap">
+            <div class="dz-sec-title"><h2>Tệp</h2><span class="dz-sub" id="dzFilesSub">12 tệp</span></div>
+            <div class="dz-pills" id="dzFileFilters" role="tablist" aria-label="Lọc tệp">
+              <button class="dz-pill on" data-filter="all" type="button">Tất cả</button>
+              <button class="dz-pill" data-filter="daily" type="button">Báo cáo</button>
+              <button class="dz-pill" data-filter="devices" type="button">Thiết bị</button>
+              <button class="dz-pill" data-filter="ops" type="button">Vận hành</button>
+              <button class="dz-pill" data-filter="design" type="button">Giao diện</button>
+              <button class="dz-pill" data-filter="starred" type="button">Đã đánh dấu</button>
+            </div>
+          </div>
+          <div class="dz-tablecard">
+            <div class="dz-table-scroll">
+              <table class="dz-filetable">
+                <thead>
+                  <tr><th>Tên tệp</th><th>Thư mục</th><th>Loại</th><th>Dung lượng</th><th>Cập nhật</th><th>Người</th><th></th></tr>
+                </thead>
+                <tbody id="dzFileBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <footer class="dz-homefoot">
+          <span>Dossier · FSD50 Edition</span>
+          <span class="dz-foot-dot">•</span>
+          <span>Trung tâm báo cáo vận hành FSD50 · Store 10050</span>
+          <a href="Day Receive Detail Report.html?tet=1">Mở landing Tết 2027 <svg class="ic"><use href="#i-open"/></svg></a>
+        </footer>
+      </section>
+
+      <!-- ============ GALLERY VIEW ============ -->
+      <section class="dz-view" id="view-gallery" hidden>
+        <div class="dz-hero dz-hero-gallery">
+          <div class="dz-hero-copy">
+            <div class="dz-eyebrow"><span class="dz-dot"></span>Bộ sưu tập · 12 ảnh chụp</div>
+            <h1>Khoảnh khắc <em>dữ liệu</em></h1>
+            <p>Mỗi báo cáo là một khung hình. Lướt qua, phóng to bằng một thanh trượt, để lại bình luận — tất cả ngay tại đây.</p>
+          </div>
+          <div class="dz-hero-actions">
+            <button class="dz-btn dz-btn-ghost" id="dzGalleryShare" type="button"><svg class="ic"><use href="#i-share"/></svg>Chia sẻ bộ sưu tập</button>
+          </div>
+        </div>
+
+        <div class="dz-gallery-bar">
+          <div class="dz-pills" id="dzGalleryFilters" role="tablist" aria-label="Lọc bộ sưu tập">
+            <button class="dz-pill on" data-gfilter="all" type="button">Tất cả <span id="dzGfAll">12</span></button>
+            <button class="dz-pill" data-gfilter="daily" type="button">Báo cáo <span id="dzGfDaily">4</span></button>
+            <button class="dz-pill" data-gfilter="devices" type="button">Thiết bị <span id="dzGfDevices">4</span></button>
+            <button class="dz-pill" data-gfilter="ops" type="button">Vận hành <span id="dzGfOps">2</span></button>
+            <button class="dz-pill" data-gfilter="design" type="button">Giao diện <span id="dzGfDesign">2</span></button>
+          </div>
+          <span class="dz-gallery-hint">Bấm vào ảnh để mở chế độ xem lớn</span>
+        </div>
+
+        <div class="dz-month-head"><h3>Tháng 12, 2026 <span id="dzWallCount">12</span></h3><span>Dữ liệu báo cáo FSD50 · Store 10050</span></div>
+        <div class="dz-wall" id="dzWall"></div>
+
+        <div class="dz-wallbar" role="group" aria-label="Điều chỉnh kích thước ảnh">
+          <button class="dz-wall-zbtn" id="dzWallMinus" type="button" aria-label="Thu nhỏ ảnh">−</button>
+          <input type="range" id="dzWallRange" min="132" max="336" step="4" value="212" aria-label="Kích thước ảnh">
+          <button class="dz-wall-zbtn" id="dzWallPlus" type="button" aria-label="Phóng to ảnh">+</button>
+          <span class="dz-wall-val" id="dzWallVal">212 px</span>
+          <span class="dz-wall-tip">Một thanh trượt — cả bức tường thay đổi kích thước</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= FOLDER DRAWER ================= -->
+  <div class="dz-drawer-scrim" id="dzDrawerScrim"></div>
+  <aside class="dz-drawer" id="dzDrawer" aria-hidden="true" aria-label="Nội dung thư mục">
+    <header class="dz-drawer-head">
+      <span class="dz-drawer-badge" id="dzDrawerBadge"><svg class="ic"><use href="#i-folder"/></svg></span>
+      <div class="dz-drawer-title"><small>THƯ MỤC</small><h3 id="dzDrawerTitle">Báo cáo ngày</h3><p id="dzDrawerMeta">3 tệp · cập nhật 25/12/2026</p></div>
+      <button class="dz-icon-btn" id="dzDrawerClose" type="button" aria-label="Đóng thư mục"><svg class="ic"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="dz-drawer-tools">
+      <span><svg class="ic"><use href="#i-folder"/></svg> <b id="dzDrawerCrumb">FSD50 / Báo cáo ngày</b></span>
+      <span class="dz-drawer-tip">Bấm tệp để xem trước</span>
+    </div>
+    <div class="dz-drawer-list" id="dzDrawerList"></div>
+    <footer class="dz-drawer-foot">
+      <span class="dz-pulse"></span> Đã đồng bộ · 09:39
+      <span class="dz-drawer-foot-r">Dossier FSD50</span>
+    </footer>
+  </aside>
+</div>
+
+<!-- ================= LIGHTBOX / PREVIEW ================= -->
+<div class="dz-overlay dz-overlay-lb" id="dzLightbox" aria-hidden="true">
+  <div class="dz-lb" role="dialog" aria-modal="true" aria-label="Xem trước tệp">
+    <header class="dz-lb-top">
+      <div class="dz-lb-top-left">
+        <button class="dz-icon-btn dz-icon-btn-sm" id="dzLbClose" type="button" aria-label="Đóng xem trước"><svg class="ic"><use href="#i-close"/></svg></button>
+        <b class="dz-lb-name" id="dzLbName">Day Receive Detail</b>
+        <span class="dz-lb-idx" id="dzLbIdx">1 / 12</span>
+      </div>
+      <div class="dz-lb-top-right">
+        <button class="dz-icon-btn dz-icon-btn-sm" id="dzLbStar" type="button" aria-label="Đánh dấu"><svg class="ic"><use href="#i-star"/></svg></button>
+        <button class="dz-icon-btn dz-icon-btn-sm" id="dzLbDl" type="button" aria-label="Tải xuống"><svg class="ic"><use href="#i-download"/></svg></button>
+        <button class="dz-icon-btn dz-icon-btn-sm dz-lb-hide-sm" id="dzLbMore" type="button" aria-label="Thêm"><svg class="ic"><use href="#i-more"/></svg></button>
+        <button class="dz-btn dz-btn-ghost dz-btn-sm" id="dzLbShare" type="button"><svg class="ic"><use href="#i-share"/></svg>Chia sẻ</button>
+        <a class="dz-btn dz-btn-light dz-btn-sm" id="dzLbOpen" href="Day Receive Detail Report.html?enter=1">Mở báo cáo <svg class="ic"><use href="#i-open"/></svg></a>
+      </div>
+    </header>
+    <div class="dz-lb-body">
+      <div class="dz-lb-stage">
+        <button class="dz-lb-nav dz-lb-prev" id="dzLbPrev" type="button" aria-label="Ảnh trước"><svg class="ic"><use href="#i-arrow-left"/></svg></button>
+        <div class="dz-lb-art-wrap">
+          <img id="dzLbArt" src="theme/dossier-art/art-day.svg" alt="">
+          <span class="dz-lb-kind" id="dzLbKind">DASHBOARD</span>
+        </div>
+        <button class="dz-lb-nav dz-lb-next" id="dzLbNext" type="button" aria-label="Ảnh sau"><svg class="ic"><use href="#i-arrow-right"/></svg></button>
+        <div class="dz-lb-controls">
+          <div class="dz-lb-zoom">
+            <button id="dzLbZoomOut" type="button" aria-label="Thu nhỏ">−</button>
+            <span id="dzLbZoomVal">100%</span>
+            <button id="dzLbZoomIn" type="button" aria-label="Phóng to">+</button>
+          </div>
+          <div class="dz-lb-strip" id="dzLbStrip"></div>
+        </div>
+      </div>
+      <aside class="dz-lb-side">
+        <div class="dz-lb-tabs" role="tablist">
+          <button class="dz-lbtab" data-lbtab="details" type="button">Chi tiết</button>
+          <button class="dz-lbtab on" data-lbtab="comments" type="button">Bình luận <span id="dzLbCmtCount">0</span></button>
+          <button class="dz-lbtab" data-lbtab="versions" type="button">Phiên bản</button>
+        </div>
+        <div class="dz-lb-pane" id="pane-details">
+          <div class="dz-lb-live" id="dzLbLive"></div>
+          <p class="dz-lb-desc" id="dzLbDesc"></p>
+          <dl class="dz-lb-meta" id="dzLbMeta"></dl>
+          <div class="dz-lb-tags" id="dzLbTags"></div>
+          <a class="dz-btn dz-btn-primary dz-btn-block" id="dzLbOpen2" href="#">Mở báo cáo <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+        </div>
+        <div class="dz-lb-pane on" id="pane-comments">
+          <div class="dz-comments" id="dzComments"></div>
+          <div class="dz-composer">
+            <div class="dz-composer-av dz-avatar" style="--av:#d18a5f">FS</div>
+            <div class="dz-composer-field">
+              <textarea id="dzCmtInput" rows="2" placeholder="Viết bình luận…"></textarea>
+              <div class="dz-composer-actions">
+                <button class="dz-mini-btn" id="dzCmtPin" type="button" title="Ghim bình luận mới"><svg class="ic"><use href="#i-pin"/></svg>Ghim</button>
+                <button class="dz-mini-btn dz-mini-btn-accent" id="dzCmtSend" type="button">Gửi</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dz-lb-pane" id="pane-versions">
+          <ol class="dz-versions" id="dzVersions"></ol>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SHARE MODAL ================= -->
+<div class="dz-overlay dz-overlay-share" id="dzShareModal" aria-hidden="true">
+  <div class="dz-share" role="dialog" aria-modal="true" aria-label="Chia sẻ tệp">
+    <header class="dz-share-head">
+      <div><h3 id="dzShareTitle">Chia sẻ Báo cáo ngày</h3><p>Quyền truy cập được áp dụng cho mọi người trong danh sách.</p></div>
+      <button class="dz-icon-btn dz-icon-btn-sm" id="dzShareClose" type="button" aria-label="Đóng chia sẻ"><svg class="ic"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="dz-share-linkbox">
+      <span class="dz-share-linkic"><svg class="ic"><use href="#i-link"/></svg></span>
+      <div class="dz-share-linktext"><b>Liên kết nội bộ</b><span id="dzShareLink">dossier.html / bao-cao-ngay</span></div>
+      <button class="dz-mini-btn" id="dzShareCopy" type="button"><svg class="ic"><use href="#i-copy"/></svg>Sao chép</button>
+    </div>
+    <div class="dz-share-sub"><span>Thành viên có quyền</span><span id="dzShareCount">3 / 4</span></div>
+    <div class="dz-share-people" id="dzSharePeople"></div>
+    <div class="dz-share-rule">
+      <div><b>Link cho mọi người trong cửa hàng</b><small>Bất kỳ ai có liên kết đều có thể xem, không thể tải xuống.</small></div>
+      <button class="dz-switch on" id="dzShareToggle" type="button" role="switch" aria-checked="true" aria-label="Bật liên kết cho mọi người"><i></i></button>
+    </div>
+    <footer class="dz-share-foot">
+      <button class="dz-btn dz-btn-ghost dz-btn-sm" id="dzShareDone" type="button">Xong</button>
+      <button class="dz-btn dz-btn-primary dz-btn-sm" id="dzShareCopy2" type="button"><svg class="ic"><use href="#i-copy"/></svg>Sao chép liên kết</button>
+    </footer>
+  </div>
+</div>
+
+<!-- ================= COMMAND PALETTE ================= -->
+<div class="dz-overlay dz-overlay-cmdk" id="dzCmdk" aria-hidden="true">
+  <div class="dz-cmdk" role="dialog" aria-modal="true" aria-label="Tìm kiếm và mở nhanh">
+    <div class="dz-cmdk-input">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <input id="dzCmdkInput" type="text" placeholder="Tìm tệp, thư mục hoặc hành động…" autocomplete="off" spellcheck="false" aria-label="Tìm kiếm lệnh">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="dz-cmdk-list" id="dzCmdkList"></div>
+    <div class="dz-cmdk-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> di chuyển</span>
+      <span><kbd>↵</kbd> mở</span>
+      <span><kbd>esc</kbd> đóng</span>
+      <span class="dz-cmdk-brand">Dossier · FSD50</span>
+    </div>
+  </div>
+</div>
+
+<!-- Floating dock kiểu Admin Dashboard V45 -->
+<nav class="dz-dock" id="dzDock" aria-label="Truy cập nhanh">
+  <button class="dz-dock-app" data-dock="home" type="button" title="Tổng quan" aria-label="Tổng quan" style="--da:#4f9bff;--db:#1d5bd8"><svg class="ic"><use href="#i-home"/></svg></button>
+  <button class="dz-dock-app" data-dock="gallery" type="button" title="Bộ sưu tập" aria-label="Bộ sưu tập" style="--da:#28c7b3;--db:#0e8278"><svg class="ic"><use href="#i-images"/></svg></button>
+  <button class="dz-dock-app" data-dock="open" type="button" title="Mở báo cáo ngày" aria-label="Mở báo cáo ngày" style="--da:#ffb24d;--db:#e0661e"><svg class="ic"><use href="#i-open"/></svg></button>
+  <button class="dz-dock-app" data-dock="music" id="dzDockMusic" type="button" title="Bật nhạc Tết 2027" aria-label="Bật/tắt nhạc Tết 2027" style="--da:#f26d8d;--db:#c22d58"><svg class="ic"><use href="#i-music"/></svg></button>
+  <button class="dz-dock-app" data-dock="theme" type="button" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng tối" style="--da:#9b8cff;--db:#5a3fd0"><svg class="ic"><use href="#i-sun"/></svg></button>
+  <button class="dz-dock-app" data-dock="share" type="button" title="Chia sẻ" aria-label="Chia sẻ" style="--da:#57cc8a;--db:#1f8a56"><svg class="ic"><use href="#i-share"/></svg></button>
+  <span class="dz-dock-div" aria-hidden="true"></span>
+  <button class="dz-dock-user" data-dock="user" type="button" title="FSD50 · Trực ca">
+    <span class="dz-dock-av">FS</span>
+    <span class="dz-dock-user-text"><b>FSD50</b><small>Trực ca · Store 10050</small></span>
+    <svg class="ic"><use href="#i-chev"/></svg>
+  </button>
+</nav>
+
+<audio id="dzMusic" loop preload="none" src="audio/nhac-tet-2027.mp3"></audio>
+
+<div class="dz-toast" id="dzToast" role="status" aria-live="polite"></div>
+
+<script src="theme/dossier.js"></script>
+</body>
+</html>

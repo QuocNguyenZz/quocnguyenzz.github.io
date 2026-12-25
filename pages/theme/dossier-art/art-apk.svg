@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="2" stitchTiles="stitch"/>
+  <feColorMatrix values="0 0 0 0 1  0 0 0 0 .94  0 0 0 0 .84  0 0 0 .09 0"/>
+</filter>
+<filter id="blur28"><feGaussianBlur stdDeviation="28"/></filter>
+<filter id="blur10"><feGaussianBlur stdDeviation="10"/></filter>
+<filter id="blur4"><feGaussianBlur stdDeviation="4"/></filter>
+
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0e2cc"/><stop offset=".55" stop-color="#d7af7e"/><stop offset="1" stop-color="#8c4b27"/></linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b1c13"/><stop offset="1" stop-color="#5e341c"/></linearGradient>
+    <radialGradient id="disc" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffd49c"/><stop offset=".6" stop-color="#dd8a46"/><stop offset="1" stop-color="#9a4a24"/></radialGradient>
+    </defs>
+
+    <rect width="800" height="500" fill="url(#bg)"/>
+    <circle cx="540" cy="212" r="190" fill="#f8c886" opacity=".42" filter="url(#blur28)"/>
+    <circle cx="540" cy="212" r="132" fill="url(#disc)"/>
+    <path d="M540 142 V260 M494 218 L540 266 L586 218" fill="none" stroke="#29160c" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="540" y="312" width="238" height="18" rx="9" fill="#2a180e"/>
+    <g transform="rotate(-7 230 280)">
+      <path d="M92 178 L230 132 L358 178 L358 338 L230 396 L92 338 Z" fill="url(#box)"/>
+      <path d="M92 178 L230 226 L358 178 M230 226 V396" fill="none" stroke="#e6b37a" stroke-width="3" opacity=".6"/>
+      <path d="M92 178 L230 132 L358 178 L230 226 Z" fill="#f1c58f" opacity=".9"/>
+      <path d="M230 132 V226" stroke="#9c5b2e" stroke-width="2" opacity=".55"/>
+      <rect x="158" y="292" width="144" height="34" rx="8" fill="#f7dfbc" opacity=".92"/>
+      <text x="230" y="315" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="800" letter-spacing="1.4" fill="#3a2113">STOCKCHECK.APK</text>
+    </g>
+    <text x="50" y="454" font-family="Inter,Arial" font-size="13" font-weight="700" letter-spacing="2" fill="#3d2314" opacity=".8">CÀI ĐẶT · ANDROID · 1.9.9+</text>
+    
+<rect width="800" height="500" filter="url(#grain)" opacity=".8"/>
+</svg>

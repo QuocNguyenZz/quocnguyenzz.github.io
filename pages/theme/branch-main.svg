@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 660" fill="none">
+  <defs>
+    <linearGradient id="bark" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#6E4148"/>
+      <stop offset=".55" stop-color="#96615F"/>
+      <stop offset="1" stop-color="#B78079"/>
+    </linearGradient>
+    <radialGradient id="maiP" cx="35%" cy="28%" r="82%">
+      <stop offset="0" stop-color="#FFF6BF"/>
+      <stop offset=".5" stop-color="#FFD95E"/>
+      <stop offset="1" stop-color="#EFA91A"/>
+    </radialGradient>
+    <radialGradient id="daoP" cx="35%" cy="28%" r="82%">
+      <stop offset="0" stop-color="#FFEDF3"/>
+      <stop offset=".5" stop-color="#FBBBD0"/>
+      <stop offset="1" stop-color="#EC7FA3"/>
+    </radialGradient>
+    <radialGradient id="budY" cx="40%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#FFF3B5"/>
+      <stop offset="1" stop-color="#EEA61A"/>
+    </radialGradient>
+    <radialGradient id="budP" cx="40%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#FFE6EE"/>
+      <stop offset="1" stop-color="#EE85A6"/>
+    </radialGradient>
+    <radialGradient id="coreY" cx="40%" cy="35%" r="75%">
+      <stop offset="0" stop-color="#B86A08"/>
+      <stop offset="1" stop-color="#E69712"/>
+    </radialGradient>
+    <radialGradient id="coreP" cx="40%" cy="35%" r="75%">
+      <stop offset="0" stop-color="#BF3560"/>
+      <stop offset="1" stop-color="#E4678E"/>
+    </radialGradient>
+
+    <g id="mai">
+      <g stroke="#E6A11C" stroke-width=".9">
+        <path d="M0,-3 C-14,-11 -19,-29 -9,-37 C-4,-41 4,-41 9,-37 C19,-29 14,-11 0,-3Z" fill="url(#maiP)"/>
+        <path d="M0,-3 C-14,-11 -19,-29 -9,-37 C-4,-41 4,-41 9,-37 C19,-29 14,-11 0,-3Z" fill="url(#maiP)" transform="rotate(72)"/>
+        <path d="M0,-3 C-14,-11 -19,-29 -9,-37 C-4,-41 4,-41 9,-37 C19,-29 14,-11 0,-3Z" fill="url(#maiP)" transform="rotate(144)"/>
+        <path d="M0,-3 C-14,-11 -19,-29 -9,-37 C-4,-41 4,-41 9,-37 C19,-29 14,-11 0,-3Z" fill="url(#maiP)" transform="rotate(216)"/>
+        <path d="M0,-3 C-14,-11 -19,-29 -9,-37 C-4,-41 4,-41 9,-37 C19,-29 14,-11 0,-3Z" fill="url(#maiP)" transform="rotate(288)"/>
+      </g>
+      <g stroke="#EFA91A" stroke-width=".8" opacity=".55" stroke-linecap="round">
+        <path d="M0,-9 L0,-30"/><path d="M0,-9 L0,-30" transform="rotate(72)"/><path d="M0,-9 L0,-30" transform="rotate(144)"/>
+        <path d="M0,-9 L0,-30" transform="rotate(216)"/><path d="M0,-9 L0,-30" transform="rotate(288)"/>
+      </g>
+      <circle r="8.2" fill="url(#coreY)"/>
+      <g fill="#FFF0A8">
+        <circle cx="0" cy="-6.6" r="1.7"/><circle cx="6.3" cy="-2" r="1.7"/><circle cx="3.9" cy="5.4" r="1.7"/>
+        <circle cx="-3.9" cy="5.4" r="1.7"/><circle cx="-6.3" cy="-2" r="1.7"/>
+      </g>
+      <circle r="2.6" fill="#C67B0C"/>
+    </g>
+
+    <g id="dao">
+      <g stroke="#E6789D" stroke-width=".9">
+        <path d="M0,-3 C-13,-11 -20,-28 -11,-37 C-5,-43 5,-43 11,-37 C20,-28 13,-11 0,-3Z" fill="url(#daoP)"/>
+        <path d="M0,-3 C-13,-11 -20,-28 -11,-37 C-5,-43 5,-43 11,-37 C20,-28 13,-11 0,-3Z" fill="url(#daoP)" transform="rotate(72)"/>
+        <path d="M0,-3 C-13,-11 -20,-28 -11,-37 C-5,-43 5,-43 11,-37 C20,-28 13,-11 0,-3Z" fill="url(#daoP)" transform="rotate(144)"/>
+        <path d="M0,-3 C-13,-11 -20,-28 -11,-37 C-5,-43 5,-43 11,-37 C20,-28 13,-11 0,-3Z" fill="url(#daoP)" transform="rotate(216)"/>
+        <path d="M0,-3 C-13,-11 -20,-28 -11,-37 C-5,-43 5,-43 11,-37 C20,-28 13,-11 0,-3Z" fill="url(#daoP)" transform="rotate(288)"/>
+      </g>
+      <g stroke="#F2A2BC" stroke-width=".8" opacity=".7" stroke-linecap="round">
+        <path d="M0,-9 L0,-31"/><path d="M0,-9 L0,-31" transform="rotate(72)"/><path d="M0,-9 L0,-31" transform="rotate(144)"/>
+        <path d="M0,-9 L0,-31" transform="rotate(216)"/><path d="M0,-9 L0,-31" transform="rotate(288)"/>
+      </g>
+      <circle r="7.8" fill="url(#coreP)"/>
+      <g fill="#FFE9A8">
+        <circle cx="0" cy="-6.2" r="1.6"/><circle cx="5.9" cy="-1.9" r="1.6"/><circle cx="3.6" cy="5" r="1.6"/>
+        <circle cx="-3.6" cy="5" r="1.6"/><circle cx="-5.9" cy="-1.9" r="1.6"/>
+      </g>
+      <circle r="2.5" fill="#B72C58"/>
+    </g>
+
+    <g id="budYg"><path d="M0,-14 C10,-12 12,2 0,13 C-12,2 -10,-12 0,-14Z" fill="url(#budY)" stroke="#D99414" stroke-width=".8"/><path d="M0,-10 C5,-8 6,2 0,9" stroke="#D99414" stroke-width=".8" opacity=".5"/></g>
+    <g id="budPg"><path d="M0,-14 C10,-12 12,2 0,13 C-12,2 -10,-12 0,-14Z" fill="url(#budP)" stroke="#E0789C" stroke-width=".8"/><path d="M0,-10 C5,-8 6,2 0,9" stroke="#E0789C" stroke-width=".8" opacity=".5"/></g>
+  </defs>
+
+  <!-- branches -->
+  <g stroke="url(#bark)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M 640 650 C 540 585 510 505 438 432 C 370 365 350 300 292 225 C 260 185 210 152 168 112" stroke-width="15"/>
+    <path d="M 498 492 C 545 438 566 386 584 318 C 590 292 600 270 618 248" stroke-width="8"/>
+    <path d="M 392 386 C 430 322 436 268 432 206 C 430 184 436 162 452 140" stroke-width="7"/>
+    <path d="M 330 268 C 276 274 228 264 182 238" stroke-width="6"/>
+    <path d="M 350 320 C 398 330 444 340 492 332" stroke-width="5"/>
+    <path d="M 534 560 C 560 540 578 508 586 474" stroke-width="5"/>
+    <path d="M 270 196 C 250 176 238 154 202 138" stroke-width="4.5"/>
+  </g>
+
+  <!-- blossom clusters -->
+  <use href="#dao" transform="translate(436 424) rotate(8) scale(1.22)"/>
+  <use href="#mai" transform="translate(300 238) rotate(-12) scale(1.02)"/>
+  <use href="#dao" transform="translate(182 120) rotate(-18) scale(1.15)"/>
+  <use href="#dao" transform="translate(576 322) rotate(14) scale(0.92)"/>
+  <use href="#mai" transform="translate(514 470) rotate(20) scale(0.98)"/>
+  <use href="#mai" transform="translate(434 204) rotate(4) scale(0.82)"/>
+  <use href="#dao" transform="translate(426 556) rotate(-8) scale(0.95)"/>
+  <use href="#mai" transform="translate(184 240) rotate(-10) scale(0.84)"/>
+  <use href="#dao" transform="translate(490 332) rotate(10) scale(0.72)"/>
+  <use href="#mai" transform="translate(610 252) rotate(18) scale(0.66)"/>
+  <use href="#mai" transform="translate(240 116) rotate(-20) scale(0.7)"/>
+  <use href="#dao" transform="translate(584 480) rotate(12) scale(0.62)"/>
+
+  <!-- buds & loose petals -->
+  <use href="#budPg" transform="translate(150 92) rotate(-28) scale(0.9)"/>
+  <use href="#budYg" transform="translate(458 136) rotate(22) scale(0.9)"/>
+  <use href="#budPg" transform="translate(470 366) rotate(130) scale(0.8)"/>
+  <use href="#budYg" transform="translate(342 294) rotate(-45) scale(0.8)"/>
+  <use href="#budPg" transform="translate(250 156) rotate(-52) scale(0.75)"/>
+  <use href="#budYg" transform="translate(540 392) rotate(40) scale(0.75)"/>
+  <use href="#budPg" transform="translate(380 574) rotate(25) scale(0.7)"/>
+  <use href="#budPg" transform="translate(202 206) rotate(-15) scale(0.66)"/>
+
+  <g fill="url(#daoP)" opacity=".75">
+    <ellipse cx="330" cy="420" rx="6" ry="11" transform="rotate(35 330 420)"/>
+    <ellipse cx="510" cy="238" rx="5" ry="10" transform="rotate(-28 510 238)"/>
+    <ellipse cx="266" cy="310" rx="5" ry="9" transform="rotate(60 266 310)"/>
+    <ellipse cx="392" cy="150" rx="4.5" ry="9" transform="rotate(15 392 150)"/>
+  </g>
+  <g fill="url(#maiP)" opacity=".8">
+    <ellipse cx="368" cy="468" rx="5" ry="10" transform="rotate(-38 368 468)"/>
+    <ellipse cx="220" cy="176" rx="5" ry="9" transform="rotate(28 220 176)"/>
+    <ellipse cx="544" cy="410" rx="4.5" ry="9" transform="rotate(-20 544 410)"/>
+  </g>
+</svg>

@@ -1,0 +1,170 @@
+{
+  "generated": "2026-12-25 13:43:04",
+  "dataAsOf": "24/12/2026",
+  "mtdLabel": "12/2026",
+  "rpt18Updated": "2026-12-25 08:06:19",
+  "rpt18Max": "25/12/2026",
+  "brief": {
+    "sales": {
+      "value": 858603259.0,
+      "date": "24/12/2026"
+    },
+    "invoices": {
+      "today": 528,
+      "mtd": 12745,
+      "mtdDays": 24,
+      "customers": 97,
+      "delivery": 168,
+      "mtdTo": "24/12/2026"
+    },
+    "sc": {
+      "day": -144234.95,
+      "mtd": -33652600.85,
+      "dayTrans": 443,
+      "mtdTrans": 1433,
+      "dayDepts": 1,
+      "mtdDepts": 15,
+      "mtdLabel": "12/2026",
+      "dayDate": "24/12/2026"
+    },
+    "minus": {
+      "dailyStock": -6556.803,
+      "dailyAmount": -533586442.65,
+      "deptStock": -9689.231,
+      "deptAmount": -634891704.11,
+      "cats": 20,
+      "depts": 17,
+      "period": "24/12/2026"
+    }
+  },
+  "reports": {
+    "day": {
+      "latest": "24/12/2026",
+      "orderLines": 303,
+      "orders": 64,
+      "articles": 279,
+      "rcvQty": 11711.36,
+      "diff": -115.04,
+      "amount": 856797173.9,
+      "depts": 9,
+      "suppliers": 36,
+      "topDepts": [
+        {
+          "department": "0410 SWEETED GROCE.1",
+          "dept_no": 410,
+          "rcv_qty": 480.0,
+          "amount": 33408000.0
+        },
+        {
+          "department": "0430 SALTED GROCERY",
+          "dept_no": 430,
+          "rcv_qty": 2170.0,
+          "amount": 278420800.0
+        },
+        {
+          "department": "0440 BEVERAGE",
+          "dept_no": 440,
+          "rcv_qty": 5.0,
+          "amount": 0.0
+        },
+        {
+          "department": "0510 BUTCHERY",
+          "dept_no": 510,
+          "rcv_qty": 1579.4,
+          "amount": 187898240.0
+        },
+        {
+          "department": "0520 SEAFOOD",
+          "dept_no": 520,
+          "rcv_qty": 780.57,
+          "amount": 104075985.0
+        },
+        {
+          "department": "0530 PRODUCE",
+          "dept_no": 530,
+          "rcv_qty": 4560.39,
+          "amount": 128012174.9
+        },
+        {
+          "department": "0540 DELICATESSEN",
+          "dept_no": 540,
+          "rcv_qty": 664.0,
+          "amount": 15768150.0
+        },
+        {
+          "department": "0560 PERISHABLE",
+          "dept_no": 560,
+          "rcv_qty": 1456.0,
+          "amount": 105661824.0
+        },
+        {
+          "department": "0570 FROZEN",
+          "dept_no": 570,
+          "rcv_qty": 16.0,
+          "amount": 3552000.0
+        }
+      ]
+    },
+    "rpt18": {
+      "lines": 4147,
+      "qty": 13122.22,
+      "customers": 97,
+      "invoiceAmount": 858603259.0,
+      "saleAmount": 894762480.0,
+      "articles": 772,
+      "divisions": 4,
+      "departments": 17
+    },
+    "fillrate": {
+      "lines": 4682,
+      "delivered": 54891.24,
+      "sold": 53894.31,
+      "fillRate": 98.18,
+      "articles": 864,
+      "divisions": 5
+    },
+    "top50": {
+      "date": "24/12/2026",
+      "items": 50,
+      "qty": 5975.24,
+      "amount": 535608056.0,
+      "mtdAmount": 5374758859.0,
+      "mtdQty": 57134.03,
+      "topItem": {
+        "name": "CA HOI NK (FILLET-RD)-FSD",
+        "art_no": 431555,
+        "qty": 156,
+        "amount": 55380000
+      },
+      "mtdTopItem": {
+        "name": "DAU AN HAPPY PRICE 25KG",
+        "art_no": "259682",
+        "qty": 751,
+        "amount": 724003373
+      },
+      "storeSalesVat": 1060290616.0,
+      "storeSalesPlus": 1117557127.0,
+      "storeMtdVat": 294428986987.0
+    },
+    "it": {
+      "total": 165,
+      "new": 84,
+      "categories": 10,
+      "deployed": 126,
+      "suppliers": 7,
+      "units": 15
+    },
+    "tu": {
+      "items": 26,
+      "qty": 799.5,
+      "units": 8
+    },
+    "invoices": {
+      "today": 528,
+      "mtd": 12745,
+      "customers": 97,
+      "custTotal": 858603259.0,
+      "delivery": 168
+    }
+  }
+}

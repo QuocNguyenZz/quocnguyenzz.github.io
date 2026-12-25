@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 430" fill="none" role="img" aria-label="Dê Thoe — linh vật Tết Đinh Mùi 2027">
+  <defs>
+    <radialGradient id="fur" cx="42%" cy="34%" r="78%">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".68" stop-color="#FFF7F0"/><stop offset="1" stop-color="#F4DDD7"/>
+    </radialGradient>
+    <radialGradient id="furHead" cx="42%" cy="32%" r="80%">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#FFF8F2"/><stop offset="1" stop-color="#F3DAD5"/>
+    </radialGradient>
+    <linearGradient id="horn" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#A97745"/><stop offset=".55" stop-color="#D2A56E"/><stop offset="1" stop-color="#EDC997"/>
+    </linearGradient>
+    <linearGradient id="scarf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F58FB0"/><stop offset="1" stop-color="#DC5A85"/>
+    </linearGradient>
+    <radialGradient id="blush" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#F9A6BD" stop-opacity=".85"/><stop offset="1" stop-color="#F9A6BD" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="maiPet" cx="35%" cy="28%" r="82%">
+      <stop offset="0" stop-color="#FFF6BF"/><stop offset=".55" stop-color="#FFD45A"/><stop offset="1" stop-color="#EFA512"/>
+    </radialGradient>
+    <g id="blossom">
+      <path d="M0,-4 C-12,-10 -17,-26 -8,-33 C-3,-37 3,-37 8,-33 C17,-26 12,-10 0,-4Z" fill="url(#maiPet)" stroke="#E2A01B" stroke-width="1"/>
+      <path d="M0,-4 C-12,-10 -17,-26 -8,-33 C-3,-37 3,-37 8,-33 C17,-26 12,-10 0,-4Z" fill="url(#maiPet)" stroke="#E2A01B" stroke-width="1" transform="rotate(72)"/>
+      <path d="M0,-4 C-12,-10 -17,-26 -8,-33 C-3,-37 3,-37 8,-33 C17,-26 12,-10 0,-4Z" fill="url(#maiPet)" stroke="#E2A01B" stroke-width="1" transform="rotate(144)"/>
+      <path d="M0,-4 C-12,-10 -17,-26 -8,-33 C-3,-37 3,-37 8,-33 C17,-26 12,-10 0,-4Z" fill="url(#maiPet)" stroke="#E2A01B" stroke-width="1" transform="rotate(216)"/>
+      <path d="M0,-4 C-12,-10 -17,-26 -8,-33 C-3,-37 3,-37 8,-33 C17,-26 12,-10 0,-4Z" fill="url(#maiPet)" stroke="#E2A01B" stroke-width="1" transform="rotate(288)"/>
+      <circle r="7" fill="#D9860C"/><circle r="2.6" fill="#FFF0A8"/>
+    </g>
+  </defs>
+
+  <!-- ground shadow -->
+  <ellipse cx="180" cy="404" rx="104" ry="17" fill="#DDA6BC" opacity=".32"/>
+
+  <!-- tail -->
+  <path d="M 280 316 C 320 300 332 270 318 250 C 310 270 296 282 274 286 Z" fill="url(#fur)" stroke="#DDB6B1" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- back legs / hooves -->
+  <g>
+    <rect x="118" y="344" width="38" height="52" rx="18" fill="url(#fur)" stroke="#DDB6B1" stroke-width="3"/>
+    <rect x="204" y="344" width="38" height="52" rx="18" fill="url(#fur)" stroke="#DDB6B1" stroke-width="3"/>
+    <path d="M 118 376 C 130 366 144 366 156 376 L 156 386 C 156 394 146 398 137 398 C 128 398 118 394 118 386 Z" fill="#B88888"/>
+    <path d="M 204 376 C 216 366 230 366 242 376 L 242 386 C 242 394 232 398 223 398 C 214 398 204 394 204 386 Z" fill="#B88888"/>
+    <path d="M 124 390 L 150 390 M 210 390 L 236 390" stroke="#8F6363" stroke-width="2.4" stroke-linecap="round" opacity=".65"/>
+  </g>
+
+  <!-- body -->
+  <path d="M 180 206 C 244 206 286 250 286 306 C 286 356 246 386 180 386 C 114 386 74 356 74 306 C 74 250 116 206 180 206 Z" fill="url(#fur)" stroke="#DDB6B1" stroke-width="3.4"/>
+
+  <!-- pink scarf / collar -->
+  <path d="M 112 232 C 138 256 222 256 250 230 C 256 242 252 256 242 266 C 214 286 146 286 118 266 C 106 256 104 242 112 232 Z" fill="url(#scarf)" stroke="#C94874" stroke-width="2.4"/>
+  <path d="M 232 256 C 252 276 256 304 242 326 C 234 338 216 338 210 326 C 224 304 224 278 214 260 Z" fill="url(#scarf)" stroke="#C94874" stroke-width="2.4"/>
+  <path d="M 124 264 C 150 278 210 278 238 262" stroke="#FFD4E1" stroke-width="2.2" stroke-dasharray="6 6" stroke-linecap="round" opacity=".85"/>
+  <circle cx="181" cy="272" r="14" fill="#FFF4D6" stroke="#E2A01B" stroke-width="2.2"/>
+  <use href="#blossom" transform="translate(181 272) scale(0.24)"/>
+
+  <!-- little arm holding blossom sprig -->
+  <path d="M 250 292 C 276 286 298 298 304 320 C 308 336 294 348 278 346 C 260 342 244 326 240 308 Z" fill="url(#fur)" stroke="#DDB6B1" stroke-width="3.2"/>
+  <g>
+    <path d="M 296 318 C 310 294 330 280 344 268" stroke="#8E5A5A" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M 318 292 C 324 280 332 274 342 272" stroke="#8E5A5A" stroke-width="2.4" stroke-linecap="round"/>
+    <use href="#blossom" transform="translate(345 266) scale(0.7) rotate(12)"/>
+    <use href="#blossom" transform="translate(318 288) scale(0.5) rotate(-16)"/>
+    <path d="M 330 278 C 332 264 340 260 346 254" stroke="#8E5A5A" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="324" cy="270" r="5" fill="#FFD45A" stroke="#D99414" stroke-width="1.2"/>
+  </g>
+
+  <!-- head -->
+  <g>
+    <!-- horns -->
+    <path d="M 126 100 C 96 70 86 34 104 16 C 114 38 130 56 154 66 Z" fill="url(#horn)" stroke="#8F6239" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 234 100 C 264 70 274 34 256 16 C 246 38 230 56 206 66 Z" fill="url(#horn)" stroke="#8F6239" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 109 46 C 116 52 124 56 134 60 M 251 46 C 244 52 236 56 226 60" stroke="#8F6239" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+    <path d="M 100 28 C 106 20 112 16 108 10 M 260 28 C 254 20 248 16 252 10" stroke="#8F6239" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- ears -->
+    <ellipse cx="94" cy="162" rx="38" ry="22" transform="rotate(-22 94 162)" fill="url(#furHead)" stroke="#DDB6B1" stroke-width="3"/>
+    <ellipse cx="96" cy="163" rx="24" ry="12" transform="rotate(-22 96 163)" fill="#F8B7CA"/>
+    <ellipse cx="268" cy="162" rx="38" ry="22" transform="rotate(22 268 162)" fill="url(#furHead)" stroke="#DDB6B1" stroke-width="3"/>
+    <ellipse cx="266" cy="163" rx="24" ry="12" transform="rotate(22 266 163)" fill="#F8B7CA"/>
+
+    <!-- head shape -->
+    <path d="M 180 68 C 232 68 272 104 272 154 C 272 206 236 238 180 238 C 124 238 88 206 88 154 C 88 104 128 68 180 68 Z" fill="url(#furHead)" stroke="#DDB6B1" stroke-width="3.4"/>
+
+    <!-- forehead fluff -->
+    <path d="M 158 78 C 166 60 184 56 194 68 C 202 56 220 60 224 78 C 208 86 180 88 158 78 Z" fill="#FFF8F2" stroke="#DDB6B1" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M 180 94 C 174 110 176 122 182 130 C 188 122 190 110 180 94 Z" fill="#FFF8F2" stroke="#DDB6B1" stroke-width="2.2"/>
+
+    <!-- hair clip -->
+    <g transform="translate(240 96) rotate(16)">
+      <use href="#blossom" transform="scale(0.55)"/>
+      <path d="M 14 14 C 26 22 30 34 28 46" stroke="#8E5A5A" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+    </g>
+
+    <!-- eyes -->
+    <ellipse cx="147" cy="156" rx="12" ry="15" fill="#4A2A31"/>
+    <ellipse cx="213" cy="156" rx="12" ry="15" fill="#4A2A31"/>
+    <circle cx="143" cy="150" r="4.4" fill="#FFFFFF"/>
+    <circle cx="209" cy="150" r="4.4" fill="#FFFFFF"/>
+    <circle cx="151" cy="162" r="2.1" fill="#FFFFFF" opacity=".8"/>
+    <circle cx="217" cy="162" r="2.1" fill="#FFFFFF" opacity=".8"/>
+    <path d="M 132 137 C 140 131 152 131 160 136 M 200 136 C 208 131 220 131 228 137" stroke="#8F6363" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+
+    <!-- blush -->
+    <ellipse cx="122" cy="184" rx="21" ry="12" fill="url(#blush)"/>
+    <ellipse cx="238" cy="184" rx="21" ry="12" fill="url(#blush)"/>
+
+    <!-- nose & mouth -->
+    <path d="M 168 176 C 174 170 186 170 192 176 C 188 186 184 190 180 190 C 176 190 172 186 168 176 Z" fill="#F090A9" stroke="#D56687" stroke-width="2"/>
+    <path d="M 180 190 L 180 197 M 163 198 C 169 206 177 205 180 197 C 183 205 191 206 197 198" stroke="#9E5868" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 166 214 C 170 226 176 230 180 232 C 184 230 190 226 194 214 C 186 218 174 218 166 214 Z" fill="#FFF4EE" stroke="#DDB6B1" stroke-width="2"/>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="#FFD45A" opacity=".9">
+    <path d="M 58 90 l 3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 z"/>
+    <path d="M 302 190 l 2.4 7 7 2.4 -7 2.4 -2.4 7 -2.4 -7 -7 -2.4 7 -2.4 z"/>
+    <path d="M 44 326 l 2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 z"/>
+    <circle cx="318" cy="128" r="3.4"/>
+    <circle cx="56" cy="210" r="2.8"/>
+  </g>
+</svg>

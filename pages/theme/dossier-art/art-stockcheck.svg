@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="2" stitchTiles="stitch"/>
+  <feColorMatrix values="0 0 0 0 1  0 0 0 0 .94  0 0 0 0 .84  0 0 0 .09 0"/>
+</filter>
+<filter id="blur28"><feGaussianBlur stdDeviation="28"/></filter>
+<filter id="blur10"><feGaussianBlur stdDeviation="10"/></filter>
+<filter id="blur4"><feGaussianBlur stdDeviation="4"/></filter>
+
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f3538"/><stop offset=".52" stop-color="#1d5a5c"/><stop offset="1" stop-color="#c98245"/></linearGradient>
+    <linearGradient id="air" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5ce97"/><stop offset=".5" stop-color="#d18246"/><stop offset="1" stop-color="#8f4522"/></linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19120e"/><stop offset="1" stop-color="#2a1c14"/></linearGradient>
+    </defs>
+
+    <rect width="800" height="500" fill="url(#bg)"/>
+    <circle cx="610" cy="136" r="180" fill="#eda45e" opacity=".5" filter="url(#blur28)"/>
+    <g transform="rotate(8 400 250)">
+      <rect x="266" y="42" width="268" height="470" rx="40" fill="#0d0907" stroke="#e6b47a" stroke-width="3"/>
+      <rect x="282" y="64" width="236" height="424" rx="28" fill="url(#screen)"/>
+      <rect x="372" y="80" width="56" height="9" rx="4.5" fill="#dca66c" opacity=".65"/>
+      <text x="304" y="128" font-family="Inter,Arial" font-size="12" font-weight="700" letter-spacing="1.6" fill="#e8b982">STOCKCHECK · SO 50982110</text>
+      <rect x="304" y="146" width="190" height="46" rx="10" fill="#f3d7b0" opacity=".94"/>
+      <text x="322" y="176" font-family="Inter,Arial" font-size="15" font-weight="800" fill="#2b190f">125868 · 3 THÙNG</text>
+      <rect x="304" y="212" width="88" height="72" rx="10" fill="#c8773f"/>
+      <rect x="404" y="212" width="90" height="72" rx="10" fill="#f0c994" opacity=".8"/>
+      <text x="348" y="254" text-anchor="middle" font-family="Georgia,serif" font-size="24" fill="#fff0d8">3</text>
+      <text x="449" y="254" text-anchor="middle" font-family="Georgia,serif" font-size="24" fill="#3b2416">5</text>
+      <rect x="300" y="302" width="200" height="92" rx="12" fill="#0d0907" opacity=".72" stroke="#d39a63" stroke-opacity=".4"/>
+      <rect x="300" y="316" width="5" height="64" rx="1.5" fill="#f1d6b0" opacity="0.65"/><rect x="309" y="316" width="3" height="64" rx="1.5" fill="#f1d6b0" opacity="0.65"/><rect x="318" y="316" width="3" height="64" rx="1.5" fill="#f1d6b0" opacity="0.85"/><rect x="327" y="316" width="3" height="64" rx="1.5" fill="#f1d6b0" opacity="1"/><rect x="333" y="316" width="3" height="64" rx="1.5" fill="#f1d6b0" opacity="0.65"/><rect x="340" y="316" width="7" height="64" rx="1.5" fill="#f1d6b0" opacity="0.65"/><rect x="350" y="316" width="3" height="64" rx="1.5" fill="#f1d6b0" opacity="1"/><rect x="357" y="316" width="3" height="64" rx="1.5" fill="#f1d6b0" opacity="1"/><rect x="363" y="316" width="4" height="64" rx="1.5" fill="#f1d6b0" opacity="1"/><rect x="373" y="316" width="3" height="64" rx="1.5" fill="#f1d6b0" opacity="1"/><rect x="382" y="316" width="7" height="64" rx="1.5" fill="#f1d6b0" opacity="0.65"/><rect x="392" y="316" width="3" height="64" rx="1.5" fill="#f1d6b0" opacity="1"/><rect x="398" y="316" width="5" height="64" rx="1.5" fill="#f1d6b0" opacity="0.85"/><rect x="406" y="316" width="3" height="64" rx="1.5" fill="#f1d6b0" opacity="1"/><rect x="413" y="316" width="4" height="64" rx="1.5" fill="#f1d6b0" opacity="0.65"/><rect x="423" y="316" width="4" height="64" rx="1.5" fill="#f1d6b0" opacity="0.85"/><rect x="430" y="316" width="3" height="64" rx="1.5" fill="#f1d6b0" opacity="1"/><rect x="436" y="316" width="4" height="64" rx="1.5" fill="#f1d6b0" opacity="0.85"/><rect x="446" y="316" width="7" height="64" rx="1.5" fill="#f1d6b0" opacity="0.85"/><rect x="457" y="316" width="7" height="64" rx="1.5" fill="#f1d6b0" opacity="0.85"/><rect x="468" y="316" width="4" height="64" rx="1.5" fill="#f1d6b0" opacity="0.65"/><rect x="478" y="316" width="4" height="64" rx="1.5" fill="#f1d6b0" opacity="0.65"/><rect x="488" y="316" width="5" height="64" rx="1.5" fill="#f1d6b0" opacity="1"/><rect x="497" y="316" width="5" height="64" rx="1.5" fill="#f1d6b0" opacity="1"/>
+      <rect x="302" y="348" width="196" height="3" fill="#ffb766" opacity=".95"/>
+      <rect x="324" y="438" width="150" height="34" rx="17" fill="url(#air)"/>
+      <text x="399" y="460" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="800" letter-spacing="1.2" fill="#2a160c">ĐÃ LƯU · 3 THÙNG</text>
+    </g>
+    
+<rect width="800" height="500" filter="url(#grain)" opacity=".8"/>
+</svg>

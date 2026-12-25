@@ -1,4 +1,4 @@
-﻿﻿<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
@@ -109,8 +109,14 @@ body{
   @media (prefers-reduced-motion:reduce){#snow{display:none;}}
 
 </style>
+
+<link rel="stylesheet" href="theme/tet-pink.css">
+
+<link rel="stylesheet" href="theme/dossier-reports.css" data-dossier-asset="1">
+<script src="theme/dossier-early.js"></script>
 </head>
-<body>
+<body class="fillrate-legacy">
+<div class="tet-bg-deco" aria-hidden="true"></div>
   <canvas id="snow" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
 
 <div class="deco-layer" aria-hidden="true">
@@ -412,5 +418,9 @@ loadData(EMBEDDED_DATA);
   })();
   </script>
 
+
+<script src="theme/tet-theme.js"></script>
+
+<script src="theme/dossier-reports.js" data-dossier-asset="1"></script>
 </body>
 </html>

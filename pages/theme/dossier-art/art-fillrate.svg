@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="2" stitchTiles="stitch"/>
+  <feColorMatrix values="0 0 0 0 1  0 0 0 0 .94  0 0 0 0 .84  0 0 0 .09 0"/>
+</filter>
+<filter id="blur28"><feGaussianBlur stdDeviation="28"/></filter>
+<filter id="blur10"><feGaussianBlur stdDeviation="10"/></filter>
+<filter id="blur4"><feGaussianBlur stdDeviation="4"/></filter>
+
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1e5d2"/><stop offset="1" stop-color="#d4b58d"/></linearGradient>
+    <linearGradient id="strip" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a1c13"/><stop offset="1" stop-color="#4a2d1b"/></linearGradient>
+    <radialGradient id="seal" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#f7c27f"/><stop offset=".6" stop-color="#cf7c3d"/><stop offset="1" stop-color="#7e3d1c"/></radialGradient>
+    </defs>
+
+    <rect width="800" height="500" fill="url(#bg)"/>
+    <path d="M0 0 H230 L170 500 H0 Z" fill="#2a1b12" opacity=".92"/>
+    <circle cx="620" cy="160" r="124" fill="url(#seal)"/>
+    <circle cx="620" cy="160" r="97" fill="none" stroke="#f8deb5" stroke-opacity=".55" stroke-width="2"/>
+    <circle cx="620" cy="160" r="78" fill="none" stroke="#f8deb5" stroke-opacity=".35" stroke-width="1.4" stroke-dasharray="4 9"/>
+    <text x="620" y="155" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#fff0d6">RPT</text>
+    <text x="620" y="188" text-anchor="middle" font-family="Inter,Arial" font-size="16" font-weight="700" letter-spacing="3" fill="#ffe4ba">LEGACY</text>
+    <rect x="64" y="150" width="380" height="14" rx="7" fill="url(#strip)" opacity="0.85"/><rect x="462" y="150" width="40" height="14" rx="7" fill="#a8552c" opacity=".45"/><rect x="64" y="188" width="427" height="14" rx="7" fill="url(#strip)" opacity="0.78"/><rect x="509" y="188" width="69" height="14" rx="7" fill="#a8552c" opacity=".45"/><rect x="64" y="226" width="474" height="14" rx="7" fill="url(#strip)" opacity="0.71"/><rect x="556" y="226" width="46" height="14" rx="7" fill="#a8552c" opacity=".45"/><rect x="64" y="264" width="521" height="14" rx="7" fill="url(#strip)" opacity="0.6399999999999999"/><rect x="603" y="264" width="75" height="14" rx="7" fill="#a8552c" opacity=".45"/><rect x="64" y="302" width="388" height="14" rx="7" fill="url(#strip)" opacity="0.57"/><rect x="470" y="302" width="52" height="14" rx="7" fill="#a8552c" opacity=".45"/><rect x="64" y="340" width="435" height="14" rx="7" fill="url(#strip)" opacity="0.49999999999999994"/><rect x="517" y="340" width="81" height="14" rx="7" fill="#a8552c" opacity=".45"/><rect x="64" y="378" width="482" height="14" rx="7" fill="url(#strip)" opacity="0.42999999999999994"/><rect x="564" y="378" width="58" height="14" rx="7" fill="#a8552c" opacity=".45"/>
+    <path d="M64 118 H310" stroke="#3a2618" stroke-width="4" opacity=".55"/>
+    
+<rect width="800" height="500" filter="url(#grain)" opacity=".8"/>
+</svg>
