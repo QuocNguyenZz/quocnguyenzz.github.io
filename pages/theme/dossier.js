@@ -1188,21 +1188,43 @@
       renderLbDetails(FILE_MAP[state.lightbox.id]);
     }
   }
+  var metricsLoading = false, metricsLastLoad = 0, metricsAutoStarted = false;
   function loadMetrics(force) {
+    if (metricsLoading && !force) return;
+    metricsLoading = true;
     var sec = $('#secPulse');
     if (force && sec) sec.classList.add('is-loading');
-    fetch('report-metrics.json' + (force ? '?t=' + Date.now() : ''), { cache: 'no-store' }).then(function (r) {
+    // Luon them ?t= de khong bi cache CDN GitHub Pages (max-age=600)
+    fetch('report-metrics.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function (m) {
+      metricsLoading = false;
+      metricsLastLoad = Date.now();
       applyMetrics(m);
       if (sec) sec.classList.remove('is-loading');
       if (force) toast('Đã nạp lại số liệu báo cáo');
     }).catch(function () {
+      metricsLoading = false;
       if (sec) sec.classList.remove('is-loading');
       if (!METRICS) renderPulse(null);
       if (force) toast('Không tải được report-metrics.json');
     });
+  }
+  // Tu dong lam moi so lieu Dossier moi 5 phut (giong cac dashboard khac)
+  function startMetricsAutoRefresh() {
+    if (metricsAutoStarted) return;
+    metricsAutoStarted = true;
+    var REFRESH_MS = 5 * 60 * 1000;
+    setInterval(function () {
+      if (document.hidden) return;
+      loadMetrics(false);
+    }, REFRESH_MS);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) return;
+      if (!metricsLastLoad || Date.now() - metricsLastLoad >= REFRESH_MS) loadMetrics(false);
+    });
+    window.addEventListener('online', function () { loadMetrics(false); });
   }
 
   /* --------------------------------------------------------------------------
@@ -1608,6 +1630,7 @@
     setupSmoothNav();
     initMusic();
     loadMetrics(false);
+    startMetricsAutoRefresh();
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       /* noop — CSS handles animations */
     }
