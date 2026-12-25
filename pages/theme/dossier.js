@@ -26,7 +26,7 @@
       id: 'day', name: 'Day Receive Detail', shortName: 'Day Receive Detail', file: 'Day Receive Detail Report.html',
       href: 'Day Receive Detail Report.html?enter=1', folder: 'daily', badge: 'DASH', kind: 'dash', type: 'Dashboard',
       size: '4,8 MB', updated: 'Cập nhật tự động', short: '25/12 · 09:39', owner: 'FSD50',
-      art: 'theme/dossier-art/art-day.svg', starred: true,
+      art: 'theme/dossier-art/shot-day.jpg', starred: true,
       desc: 'Dashboard vận hành tổng hợp: Stock Correction, Minus Stock, Day Receive Detail và TOP 50 Sales. Dữ liệu cập nhật hằng ngày.',
       tags: ['Stock Correction', 'Minus Stock', 'TOP 50', 'Day Receive']
     },
@@ -34,7 +34,7 @@
       id: 'rpt18', name: 'Fill Rate RPT18', shortName: 'Fill Rate RPT18', file: 'RPT18 Fillrate Report.html',
       href: 'RPT18 Fillrate Report.html', folder: 'daily', badge: 'RPT', kind: 'sheet', type: 'Báo cáo',
       size: '874 KB', updated: '25/12/2026 · 09:31', short: '25/12 · 09:31', owner: 'FSD50',
-      art: 'theme/dossier-art/art-rpt18.svg', starred: true,
+      art: 'theme/dossier-art/shot-rpt18.jpg', starred: true,
       desc: 'Item Line Fill Rate — tỷ lệ đáp ứng theo từng dòng hàng, lọc theo ngành hàng và department, kèm lịch sử khách hàng & địa chỉ giao.',
       tags: ['Fill Rate', 'RPT18', 'Khách hàng', 'Địa chỉ giao']
     },
@@ -42,7 +42,7 @@
       id: 'rpt18dash', name: 'RPT18 Dashboard', shortName: 'RPT18 Dashboard', file: 'RPT18-dashboard.html',
       href: 'RPT18-dashboard.html', folder: 'daily', badge: 'CHART', kind: 'dash', type: 'Dashboard',
       size: '831 KB', updated: '25/12/2026 · 09:31', short: '25/12 · 09:31', owner: 'FSD50',
-      art: 'theme/dossier-art/art-rpt18dash.svg', starred: false,
+      art: 'theme/dossier-art/shot-rpt18dash.jpg', starred: false,
       desc: 'Bảng điều khiển RPT18 dạng tối giản: xu hướng fill rate, sale amount, invoice amount theo ngày và tháng.',
       tags: ['RPT18', 'Xu hướng', 'Invoice']
     },
@@ -50,7 +50,7 @@
       id: 'fillrate', name: 'Fill Rate (lưu trữ)', shortName: 'Fill Rate cũ', file: 'Fillrate Report.html',
       href: 'Fillrate Report.html', folder: 'archive', badge: 'OLD', kind: 'sheet', type: 'Báo cáo lưu trữ',
       size: '878 KB', updated: '25/12/2026 · 09:31', short: '25/12 · 09:31', owner: 'FSD50',
-      art: 'theme/dossier-art/art-fillrate.svg', starred: false,
+      art: 'theme/dossier-art/shot-fillrate.jpg', starred: false,
       desc: 'Bản Fill Rate cũ (fixed layout) được giữ lại để đối chiếu số liệu trước khi chuyển sang RPT18.',
       tags: ['Lưu trữ', 'Fill Rate', 'Đối chiếu']
     },
@@ -58,7 +58,7 @@
       id: 'it', name: 'Thiết Bị IT 10050', shortName: 'Thiết Bị IT', file: 'Bao-Cao-Thiet-Bi-IT-10050.html',
       href: 'Bao-Cao-Thiet-Bi-IT-10050.html', folder: 'devices', badge: 'SHEET', kind: 'sheet', type: 'Báo cáo thiết bị',
       size: '252 KB', updated: '25/12/2026 · 09:20', short: '25/12 · 09:20', owner: 'FSD50',
-      art: 'theme/dossier-art/art-it.svg', starred: false,
+      art: 'theme/dossier-art/shot-it.jpg', starred: false,
       desc: 'Bảng kê tài sản IT tại Store 10050: thiết bị văn phòng, máy tính, thiết bị mạng và tình trạng sử dụng.',
       tags: ['IT', 'Tài sản', 'Store 10050']
     },
@@ -66,7 +66,7 @@
       id: 'tu', name: 'Tủ Thiết Bị', shortName: 'Tủ Thiết Bị', file: 'Bao-Cao-Tu-Thiet-Bi.html',
       href: 'Bao-Cao-Tu-Thiet-Bi.html', folder: 'devices', badge: 'SHEET', kind: 'sheet', type: 'Báo cáo thiết bị',
       size: '121 KB', updated: '25/12/2026 · 09:12', short: '25/12 · 09:12', owner: 'FSD50',
-      art: 'theme/dossier-art/art-tu.svg', starred: true,
+      art: 'theme/dossier-art/shot-tu.jpg', starred: true,
       desc: 'Danh sách thiết bị theo tủ: mã tài sản, bộ phận, tình trạng, ghi chú bảo trì và ảnh minh họa.',
       tags: ['Tủ thiết bị', 'Bảo trì', 'Tài sản']
     },
@@ -74,7 +74,7 @@
       id: 'sop', name: 'SOP Handbook', shortName: 'SOP Handbook', file: 'SOP_Handbook.html',
       href: 'SOP_Handbook.html', folder: 'ops', badge: 'DOC', kind: 'doc', type: 'Tài liệu vận hành',
       size: '102 KB', updated: '25/12/2026 · 08:50', short: '25/12 · 08:50', owner: 'FSD50',
-      art: 'theme/dossier-art/art-sop.svg', starred: false,
+      art: 'theme/dossier-art/shot-sop.jpg', starred: false,
       desc: 'Cẩm nang vận hành hàng hóa: quy trình nhận hàng, trả hàng, kiểm kê và xử lý sai lệch theo từng chuyên mục.',
       tags: ['SOP', 'Vận hành', 'Cẩm nang']
     },
@@ -82,7 +82,7 @@
       id: 'soptree', name: 'Sơ đồ cây SOP', shortName: 'Cây SOP', file: 'SOP_Tree_Summary.html',
       href: 'SOP_Tree_Summary.html', folder: 'ops', badge: 'MAP', kind: 'doc', type: 'Sơ đồ',
       size: '923 KB', updated: '25/12/2026 · 08:50', short: '25/12 · 08:50', owner: 'FSD50',
-      art: 'theme/dossier-art/art-soptree.svg', starred: false,
+      art: 'theme/dossier-art/shot-soptree.jpg', starred: false,
       desc: 'Bản đồ toàn bộ cây SOP theo nhánh: từ quy trình tổng quát đến từng nghiệp vụ chi tiết, có tìm kiếm nhanh.',
       tags: ['SOP', 'Sơ đồ', 'Quy trình']
     },
@@ -90,7 +90,7 @@
       id: 'stockcheck', name: 'StockCheck Web', shortName: 'StockCheck', file: 'StockCheck.html',
       href: 'StockCheck.html', folder: 'stock', badge: 'APP', kind: 'app', type: 'Ứng dụng',
       size: '3,99 MB', updated: '25/12/2026 · 09:05', short: '25/12 · 09:05', owner: 'FSD50',
-      art: 'theme/dossier-art/art-stockcheck.svg', starred: true,
+      art: 'theme/dossier-art/shot-stockcheck.jpg', starred: true,
       desc: 'Ứng dụng kiểm kê hàng hóa trên PDA: quét barcode, kiểm thùng, HSD nhiều lô, đồng bộ đơn qua máy chủ 8081.',
       tags: ['StockCheck', 'Kho', 'PDA', 'Barcode']
     },
@@ -98,7 +98,7 @@
       id: 'apk', name: 'Cài đặt StockCheck', shortName: 'Tải APK', file: 'StockCheck-Download.html',
       href: 'StockCheck-Download.html', folder: 'stock', badge: 'APK', kind: 'app', type: 'Trang tải',
       size: '12 KB', updated: '25/12/2026 · 09:05', short: '25/12 · 09:05', owner: 'FSD50',
-      art: 'theme/dossier-art/art-apk.svg', starred: false,
+      art: 'theme/dossier-art/shot-apk.jpg', starred: false,
       desc: 'Trang tải APK & hướng dẫn cài đặt StockCheck cho PDA Android: kiểm tra phiên bản, SHA-256 và đồng bộ đơn.',
       tags: ['APK', 'Android', 'Cài đặt']
     },
@@ -106,7 +106,7 @@
       id: 'palette', name: 'Bảng màu 2027', shortName: 'Bảng màu 2027', file: 'bang-mau.html',
       href: 'bang-mau.html', folder: 'design', badge: 'PALETTE', kind: 'design', type: 'Bảng màu',
       size: '44 KB', updated: '25/12/2026 · 09:30', short: '25/12 · 09:30', owner: 'FSD50',
-      art: 'theme/dossier-art/art-palette.svg', starred: false,
+      art: 'theme/dossier-art/shot-palette.jpg', starred: false,
       desc: '10 tông màu gợi ý cho Xuân Đinh Mùi 2027 kèm thẻ mẫu giao diện, mã HEX và nút sao chép CSS.',
       tags: ['Bảng màu', 'Xuân Đinh Mùi', 'Thiết kế']
     },

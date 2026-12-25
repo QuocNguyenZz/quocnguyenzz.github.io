@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25 14:00:20",
+  "generated": "2026-12-25 14:08:09",
   "dataAsOf": "24/12/2026",
   "mtdLabel": "12/2026",
   "rpt18Updated": "2026-12-25 08:06:19",
@@ -20,7 +20,7 @@
     "sc": {
       "day": -144234.95,
       "mtd": -33652600.85,
-      "dayTrans": 443,
+      "dayTrans": 437,
       "mtdTrans": 1433,
       "dayDepts": 1,
       "mtdDepts": 15,
