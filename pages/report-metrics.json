@@ -1,27 +1,27 @@
 {
-  "generated": "2026-12-26 09:12:57",
-  "dataAsOf": "24/12/2026",
+  "generated": "2026-12-26 09:30:17",
+  "dataAsOf": "25/12/2026",
   "mtdLabel": "12/2026",
   "rpt18Updated": "2026-12-25 08:06:19",
   "rpt18Max": "25/12/2026",
   "brief": {
     "sales": {
       "value": 315665950.0,
-      "date": "24/12/2026"
+      "date": "25/12/2026"
     },
     "invoices": {
-      "today": 111,
-      "mtd": 12745,
-      "mtdDays": 24,
+      "today": 550,
+      "mtd": 5531,
+      "mtdDays": 0,
       "customers": 45,
-      "delivery": 54,
-      "mtdTo": "24/12/2026"
+      "delivery": 0,
+      "mtdTo": ""
     },
     "sc": {
       "day": -120285.73,
-      "mtd": -33652600.85,
+      "mtd": -33772886.59,
       "dayTrans": 381,
-      "mtdTrans": 1433,
+      "mtdTrans": 1442,
       "dayDepts": 2,
       "mtdDepts": 15,
       "mtdLabel": "12/2026",
@@ -39,69 +39,69 @@
   },
   "reports": {
     "day": {
-      "latest": "24/12/2026",
-      "orderLines": 303,
-      "orders": 64,
-      "articles": 279,
-      "rcvQty": 11711.36,
-      "diff": -115.04,
-      "amount": 856797173.9,
+      "latest": "25/12/2026",
+      "orderLines": 205,
+      "orders": 52,
+      "articles": 204,
+      "rcvQty": 11771.47,
+      "diff": -843.53,
+      "amount": 727350953.5,
       "depts": 9,
-      "suppliers": 36,
+      "suppliers": 33,
       "topDepts": [
         {
           "department": "0410 SWEETED GROCE.1",
           "dept_no": 410,
           "rcv_qty": 480.0,
-          "amount": 33408000.0
+          "amount": 10032000.0
         },
         {
           "department": "0430 SALTED GROCERY",
           "dept_no": 430,
-          "rcv_qty": 2170.0,
-          "amount": 278420800.0
+          "rcv_qty": 1700.0,
+          "amount": 176694000.0
         },
         {
           "department": "0440 BEVERAGE",
           "dept_no": 440,
-          "rcv_qty": 5.0,
-          "amount": 0.0
+          "rcv_qty": 50.0,
+          "amount": 5800000.0
         },
         {
           "department": "0510 BUTCHERY",
           "dept_no": 510,
-          "rcv_qty": 1579.4,
-          "amount": 187898240.0
+          "rcv_qty": 3766.64,
+          "amount": 295354010.0
         },
         {
           "department": "0520 SEAFOOD",
           "dept_no": 520,
-          "rcv_qty": 780.57,
-          "amount": 104075985.0
+          "rcv_qty": 658.76,
+          "amount": 83653170.0
         },
         {
           "department": "0530 PRODUCE",
           "dept_no": 530,
-          "rcv_qty": 4560.39,
-          "amount": 128012174.9
+          "rcv_qty": 3109.56,
+          "amount": 90452523.5
         },
         {
           "department": "0540 DELICATESSEN",
           "dept_no": 540,
-          "rcv_qty": 664.0,
-          "amount": 15768150.0
+          "rcv_qty": 780.5,
+          "amount": 18722050.0
         },
         {
           "department": "0560 PERISHABLE",
           "dept_no": 560,
-          "rcv_qty": 1456.0,
-          "amount": 105661824.0
+          "rcv_qty": 1136.0,
+          "amount": 38867200.0
         },
         {
           "department": "0570 FROZEN",
           "dept_no": 570,
-          "rcv_qty": 16.0,
-          "amount": 3552000.0
+          "rcv_qty": 90.0,
+          "amount": 7776000.0
         }
       ]
     },
@@ -124,27 +124,27 @@
       "divisions": 5
     },
     "top50": {
-      "date": "24/12/2026",
+      "date": "25/12/2026",
       "items": 50,
-      "qty": 5975.24,
-      "amount": 535608056.0,
-      "mtdAmount": 5374758859.0,
-      "mtdQty": 57134.03,
+      "qty": 5357.04,
+      "amount": 477696553.0,
+      "mtdAmount": 10024105905.0,
+      "mtdQty": 114329.98,
       "topItem": {
-        "name": "CA HOI NK (FILLET-RD)-FSD",
-        "art_no": 431555,
-        "qty": 156,
-        "amount": 55380000
+        "name": "BIA TIGER CRYSTAL 250ML*24LON",
+        "art_no": 452759,
+        "qty": 300,
+        "amount": 78654000
       },
       "mtdTopItem": {
         "name": "DAU AN HAPPY PRICE 25KG",
         "art_no": "259682",
-        "qty": 751,
-        "amount": 724003373
+        "qty": 1008,
+        "amount": 962158491
       },
-      "storeSalesVat": 1060290616.0,
-      "storeSalesPlus": 1117557127.0,
-      "storeMtdVat": 294428986987.0
+      "storeSalesVat": 864646269.0,
+      "storeSalesPlus": 916297620.0,
+      "storeMtdVat": 24662526599.0
     },
     "it": {
       "total": 165,
@@ -160,11 +160,11 @@
       "units": 8
     },
     "invoices": {
-      "today": 111,
-      "mtd": 12745,
-      "customers": 45,
-      "custTotal": 315665950.0,
-      "delivery": 54
+      "today": 550,
+      "mtd": 5531,
+      "customers": 0,
+      "custTotal": 0.0,
+      "delivery": 0
     }
   }
 }
