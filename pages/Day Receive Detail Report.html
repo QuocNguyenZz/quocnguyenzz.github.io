@@ -2953,6 +2953,16 @@ html[data-theme="dark"] #custCalModal .cc-panel{
 
 <link rel="stylesheet" href="theme/dossier-reports.css" data-dossier-asset="1">
 <script src="theme/dossier-early.js"></script>
+<style id="kpiTodayCss">
+/* v20261226-kpitoday: so KPI dai (319,313,050 / 24,981,839,649) khong bi wrap tren mobile */
+#topKpis #tk_sales, #topKpis #tk_mtd{white-space:nowrap;letter-spacing:-.02em;}
+@media (max-width:760px){
+  #topKpis #tk_sales, #topKpis #tk_mtd{font-size:clamp(15px,4.3vw,22px)!important;letter-spacing:-.03em;}
+}
+@media (max-width:340px){
+  #topKpis #tk_sales, #topKpis #tk_mtd{font-size:14px!important;}
+}
+</style>
 </head>
 <body>
 <div class="tet-bg-deco" aria-hidden="true"></div>
