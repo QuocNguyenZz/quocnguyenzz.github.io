@@ -1,20 +1,20 @@
 {
-  "generated": "2026-12-26 09:00:15",
+  "generated": "2026-12-26 09:10:46",
   "dataAsOf": "24/12/2026",
   "mtdLabel": "12/2026",
   "rpt18Updated": "2026-12-25 08:06:19",
   "rpt18Max": "25/12/2026",
   "brief": {
     "sales": {
-      "value": 300200415.0,
+      "value": 315665950.0,
       "date": "24/12/2026"
     },
     "invoices": {
-      "today": 109,
+      "today": 111,
       "mtd": 12745,
       "mtdDays": 24,
-      "customers": 44,
-      "delivery": 53,
+      "customers": 45,
+      "delivery": 54,
       "mtdTo": "24/12/2026"
     },
     "sc": {
@@ -28,12 +28,12 @@
       "dayDate": "24/12/2026"
     },
     "minus": {
-      "dailyStock": -5694.124,
-      "dailyAmount": -500523892.12,
-      "deptStock": -9689.231,
-      "deptAmount": -634891704.11,
-      "cats": 20,
-      "depts": 17,
+      "dailyStock": -7624.654,
+      "dailyAmount": -646303708.66,
+      "deptStock": -7624.654,
+      "deptAmount": -646303708.66,
+      "cats": 19,
+      "depts": 16,
       "period": "24/12/2026"
     }
   },
@@ -106,12 +106,12 @@
       ]
     },
     "rpt18": {
-      "lines": 797,
-      "qty": 3680.45,
-      "customers": 44,
-      "invoiceAmount": 300200415.0,
-      "saleAmount": 329097399.0,
-      "articles": 418,
+      "lines": 804,
+      "qty": 3700.45,
+      "customers": 45,
+      "invoiceAmount": 315665950.0,
+      "saleAmount": 344562924.0,
+      "articles": 424,
       "divisions": 4,
       "departments": 17
     },
@@ -128,8 +128,8 @@
       "items": 50,
       "qty": 5975.24,
       "amount": 535608056.0,
-      "mtdAmount": 5374758859.0,
-      "mtdQty": 57134.03,
+      "mtdAmount": 9602664052.0,
+      "mtdQty": 109349.06,
       "topItem": {
         "name": "CA HOI NK (FILLET-RD)-FSD",
         "art_no": 431555,
@@ -139,12 +139,12 @@
       "mtdTopItem": {
         "name": "DAU AN HAPPY PRICE 25KG",
         "art_no": "259682",
-        "qty": 751,
-        "amount": 724003373
+        "qty": 973,
+        "amount": 929203213
       },
       "storeSalesVat": 1060290616.0,
       "storeSalesPlus": 1117557127.0,
-      "storeMtdVat": 294428986987.0
+      "storeMtdVat": 23797880330.0
     },
     "it": {
       "total": 165,
@@ -160,11 +160,11 @@
       "units": 8
     },
     "invoices": {
-      "today": 109,
+      "today": 111,
       "mtd": 12745,
-      "customers": 44,
-      "custTotal": 300200415.0,
-      "delivery": 53
+      "customers": 45,
+      "custTotal": 315665950.0,
+      "delivery": 54
     }
   }
 }
