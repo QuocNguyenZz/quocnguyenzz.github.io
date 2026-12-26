@@ -3399,7 +3399,7 @@ html[data-theme="dark"] #custCalModal .cc-panel{
       </div>
       <div class="kpi-card">
         <div class="kpi-icon">📈</div>
-        <div class="kpi-en">MTD Sales</div><div class="kpi-vi">Doanh số MTD (-VAT)</div>
+        <div class="kpi-en">MTD Sales</div><div class="kpi-vi">Cộng dồn đến hôm nay (-VAT)</div>
         <div class="kpi-value" id="tk_mtd">0</div>
       </div>
       <div class="kpi-card clickable-kpi" id="kpiInvoiceCard" title="Bấm để xem danh sách khách hàng theo doanh số">
@@ -5660,8 +5660,25 @@ function renderTop50(){
   $('topInvoiceLabel').textContent = invTxt + ' hóa đơn · MTD ' + fmtInt(inv.mtd);
 
   var st = meta.storeTotal;
-  $('tk_sales').textContent = st ? fmtVnd(st.sales_vat) : '0';
-  $('tk_mtd').textContent = mtd ? fmtVnd(mtd.salesVat) : '0';
+  /* v20261226-kpitoday: Total Sales = sale HOM NAY (RPT18 live neu RPT18 da sang ngay moi
+     so voi TOP50 T-1); MTD Sales = cong don den hom nay (TOP50 den latestDate + sale RPT18 hom nay).
+     Neu TOP50 da co ngay hom nay (inv.date <= d.latestDate) hoac dang xem ngay cu -> giu cach cu. */
+  var _invYmd = inv.date ? Number(inv.date) : 0;
+  var _topYmd = Number(d.latestDate) || 0;
+  var _liveToday = isLatest && _invYmd > _topYmd && inv.cust_total !== undefined && inv.cust_total !== null;
+  var _salesVal = st ? (st.sales_vat || 0) : 0;
+  var _mtdVal = mtd ? (mtd.salesVat || 0) : 0;
+  if (_liveToday) {
+    _salesVal = Number(inv.cust_total) || 0;
+    var _mtdLive = computeMtdTop50(_invYmd);
+    _mtdVal = (_mtdLive ? (_mtdLive.salesVat || 0) : 0) + _salesVal;
+  }
+  $('tk_sales').textContent = fmtVnd(_salesVal);
+  $('tk_mtd').textContent = fmtVnd(_mtdVal);
+  var _ymdTxt = function(v){ v = String(v || ''); return v.length === 8 ? v.slice(6,8) + '/' + v.slice(4,6) + '/' + v.slice(0,4) : ''; };
+  var _tkS = $('tk_sales'), _tkM = $('tk_mtd');
+  if (_tkS) _tkS.title = _liveToday ? ('Sale hôm nay ' + _ymdTxt(_invYmd) + ' (-VAT, RPT18)') : (st ? 'Doanh số ngày ' + _ymdTxt(_topYmd) + ' (-VAT, TOP50)' : '');
+  if (_tkM) _tkM.title = _liveToday ? ('Cộng dồn đến ' + _ymdTxt(_invYmd) + ' = TOP50 đến ' + _ymdTxt(_topYmd) + ' + sale hôm nay ' + _ymdTxt(_invYmd) + ' (-VAT)') : (mtd ? 'Cộng dồn đến ' + _ymdTxt(_topYmd) + ' (-VAT, TOP50)' : '');
   $('tk_invoice').textContent = fmtInt(inv.today);
   var _tkInv = $('tk_invoice');
   if (_tkInv) _tkInv.title = (inv.source === 'RPT18' ? 'Đếm số hóa đơn (Invoice No) trong file RPT18' : 'Số hóa đơn theo workbook TOP 50') + (inv.date ? ' - ngày ' + String(inv.date).slice(6,8) + '/' + String(inv.date).slice(4,6) + '/' + String(inv.date).slice(0,4) : '');
