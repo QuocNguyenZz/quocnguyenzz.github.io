@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-26 12:09:22",
+  "generated": "2026-12-26 12:11:14",
   "dataAsOf": "25/12/2026",
   "mtdLabel": "12/2026",
   "rpt18Updated": "2026-12-25 08:06:19",
   "rpt18Max": "25/12/2026",
   "brief": {
     "sales": {
-      "value": 342140771.0,
+      "value": 341184971.0,
       "date": "25/12/2026"
     },
     "invoices": {
@@ -107,9 +107,9 @@
     },
     "rpt18": {
       "lines": 822,
-      "qty": 4166.75,
+      "qty": 4163.75,
       "customers": 48,
-      "invoiceAmount": 342140771.0,
+      "invoiceAmount": 341184971.0,
       "saleAmount": 371109705.0,
       "articles": 435,
       "divisions": 4,
@@ -163,7 +163,7 @@
       "today": 117,
       "mtd": 13274,
       "customers": 48,
-      "custTotal": 342140771.0,
+      "custTotal": 341184971.0,
       "delivery": 57
     }
   }
