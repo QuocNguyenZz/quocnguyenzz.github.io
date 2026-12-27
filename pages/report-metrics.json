@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27 10:00:20",
+  "generated": "2026-12-27 10:10:30",
   "dataAsOf": "26/12/2026",
   "mtdLabel": "12/2026",
   "rpt18Updated": "2026-12-27 08:06:02",
@@ -7,15 +7,15 @@
   "brief": {
     "sales": {
       "value": 214338884.0,
-      "date": "25/12/2026"
+      "date": "26/12/2026"
     },
     "invoices": {
       "today": 54,
-      "mtd": 13274,
-      "mtdDays": 25,
+      "mtd": 13397,
+      "mtdDays": 26,
       "customers": 18,
       "delivery": 24,
-      "mtdTo": "25/12/2026"
+      "mtdTo": "26/12/2026"
     },
     "sc": {
       "day": -831431.48,
@@ -112,17 +112,17 @@
       "divisions": 5
     },
     "top50": {
-      "date": "25/12/2026",
+      "date": "26/12/2026",
       "items": 50,
-      "qty": 5357.04,
-      "amount": 477696553.0,
+      "qty": 1967.0,
+      "amount": 224549228.0,
       "mtdAmount": 5374758859.0,
       "mtdQty": 57134.03,
       "topItem": {
-        "name": "BIA TIGER CRYSTAL 250ML*24LON",
-        "art_no": 452759,
-        "qty": 300,
-        "amount": 78654000
+        "name": "DAU AN HAPPY PRICE 25KG",
+        "art_no": 259682,
+        "qty": 40,
+        "amount": 37309867
       },
       "mtdTopItem": {
         "name": "DAU AN HAPPY PRICE 25KG",
@@ -130,9 +130,9 @@
         "qty": 751,
         "amount": 724003373
       },
-      "storeSalesVat": 864646269.0,
-      "storeSalesPlus": 916297620.0,
-      "storeMtdVat": 295293633256.0
+      "storeSalesVat": 344165139.0,
+      "storeSalesPlus": 364434757.0,
+      "storeMtdVat": 295637798395.0
     },
     "it": {
       "total": 165,
@@ -149,7 +149,7 @@
     },
     "invoices": {
       "today": 54,
-      "mtd": 13274,
+      "mtd": 13397,
       "customers": 18,
       "custTotal": 214338884.0,
       "delivery": 24
