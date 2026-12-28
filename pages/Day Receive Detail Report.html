@@ -579,6 +579,17 @@ table.data tbody tr.sc-nodata:hover{opacity:.85;}
 .pct-high{color:var(--red);}
 .pct-low{color:var(--good);}
 
+/* v20261228-minusarticles-css: bang chi tiet article Minus */
+#minusArticleCard{margin-top:18px;}
+#minusArticleCard .filter-row{margin-bottom:6px;}
+#minusArtCount{font-size:12px; color:var(--muted); white-space:nowrap; margin-left:auto;}
+#minusDetailTable td:nth-child(3){font-weight:700; font-variant-numeric:tabular-nums;}
+#minusDetailTable td:nth-child(4){min-width:170px;}
+@media (max-width:760px){
+  #minusArticleCard .filter-row{align-items:stretch;}
+  #minusArtCount{margin-left:0;}
+}
+
 /* ---------------------------------------------------------- 8. OVERLAYS */
 #scDeptModal,
 #deptRankModal,
@@ -3196,6 +3207,7 @@ html[data-theme="dark"] #custCalModal .cc-panel{
           <span style="font-size:12px; color:var(--muted); margin-right:4px;">Bảng:</span>
           <button type="button" class="sc-qj-btn" data-target="minusDailyTable">Daily</button>
           <button type="button" class="sc-qj-btn" data-target="minusDeptTable">By Dept</button>
+          <button type="button" class="sc-qj-btn" data-target="minusArticleCard">Articles</button>
         </div>
       </div>
       <div class="sc-period">
@@ -3250,6 +3262,16 @@ html[data-theme="dark"] #custCalModal .cc-panel{
       </div>
       <div class="table-wrap" style="max-height:330px;">
         <table class="data" id="minusDeptTable"></table>
+      </div>
+            <div id="minusArticleCard">
+        <div class="mini-h">Minus Articles Detail</div><div class="mini-h-vi">Chi tiết article có stock âm (theo Minus ngày) · sắp xếp theo Dept</div>
+        <div class="filter-row" style="margin-bottom:6px;">
+          <input type="text" id="minusArtSearch" class="search-inline" placeholder="Tìm theo ART_NO / tên hàng..." autocomplete="off">
+          <span id="minusArtCount"></span>
+        </div>
+        <div class="table-wrap" style="max-height:460px;">
+          <table class="data" id="minusDetailTable"></table>
+        </div>
       </div>
       <div class="mini-h" style="margin-top:16px;">Minus Amount by Department</div><div class="mini-h-vi">Xu hướng giá trị trừ khỏi kho theo phòng ban</div>
       <div class="ch-wrap" style="height:220px"><canvas id="lineMinusDept"></canvas></div>
@@ -4954,6 +4976,7 @@ $('daySearchFlow').addEventListener('input', renderDay);
 $('dayTotalDeptSearch').addEventListener('input', renderDay);
 $('minusDailyDeptSearch').addEventListener('input', renderMinus);
 $('minusDeptDeptSearch').addEventListener('input', renderMinus);
+$('minusArtSearch').addEventListener('input', function(){ renderMinusArticles(window.MINUS_DATA); });
 $('scDayDeptSearch').addEventListener('change', renderSc);
 $('scMtdDeptSearch').addEventListener('change', renderSc);
 $('scNgayDeptSearch').addEventListener('change', renderSc);
@@ -5154,9 +5177,62 @@ function mkLineDual(id, labels, s1, c1, s2, c2, n1, n2){
 /* ============================================================
    PAGE 2 — MINUS STOCK
 ============================================================ */
+/* v20261228-minusarticles-js: bang chi tiet article Minus (duoi Minus Stock by Department) */
+function _minusArtEsc(s){
+  return String(s === null || s === undefined ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function renderMinusArticles(d){
+  var tbl = $('minusDetailTable');
+  if (!tbl) return;
+  d = d || window.MINUS_DATA || {};
+  var all = (d.minusDetail && d.minusDetail.length) ? d.minusDetail.slice() : [];
+  all.sort(function(a, b){
+    var da = Number(a.dept_no), db = Number(b.dept_no);
+    if (isNaN(da)) da = 999999;
+    if (isNaN(db)) db = 999999;
+    if (da !== db) return da - db;
+    var ca = String(a.art_no || ''), cb = String(b.art_no || '');
+    if (ca !== cb) return ca.localeCompare(cb);
+    return String(a.art_name || '').localeCompare(String(b.art_name || ''));
+  });
+  var input = $('minusArtSearch');
+  var q = input ? input.value.trim().toLowerCase() : '';
+  var rows = q ? all.filter(function(r){
+    return String(r.art_no || '').toLowerCase().indexOf(q) >= 0 ||
+           String(r.art_name || '').toLowerCase().indexOf(q) >= 0;
+  }) : all;
+  var cnt = $('minusArtCount');
+  if (cnt) cnt.textContent = rows.length + ' / ' + all.length + ' article';
+  var html = '<thead><tr><th class="num">DEPT_NO</th><th>DEPT_NAME</th><th>ART_NO</th><th>ART_NAME</th><th class="num">MINUS QTY</th><th class="num">MINUS AMOUNT</th></tr></thead><tbody>';
+  if (!rows.length){
+    html += '<tr><td colspan="6" style="text-align:center;color:var(--faint);padding:18px;">Khong co article phu hop</td></tr>';
+  } else {
+    var tSto = 0, tAmt = 0;
+    rows.forEach(function(r){
+      var sto = Number(r.sto) || 0, amt = Number(r.amt) || 0;
+      tSto += sto; tAmt += amt;
+      html += '<tr>' +
+        '<td class="num">' + (r.dept_no === null || r.dept_no === undefined ? '' : r.dept_no) + '</td>' +
+        '<td>' + _minusArtEsc(r.dept_name) + '</td>' +
+        '<td>' + _minusArtEsc(r.art_no) + '</td>' +
+        '<td>' + _minusArtEsc(r.art_name) + '</td>' +
+        '<td class="num is-neg">' + fmtDec(sto, 2) + '</td>' +
+        '<td class="num is-neg">' + fmtVnd(amt) + '</td></tr>';
+    });
+    html += '<tr class="row-total"><td></td><td>Grand Total' + (q ? ' (loc)' : '') + '</td>' +
+      '<td colspan="2">' + rows.length + ' article</td>' +
+      '<td class="num">' + fmtDec(tSto, 2) + '</td>' +
+      '<td class="num">' + fmtVnd(tAmt) + '</td></tr>';
+  }
+  html += '</tbody>';
+  tbl.innerHTML = html;
+}
+
 function renderMinus(){
   var d = window.MINUS_DATA;
   if (!d) return;
+  renderMinusArticles(d);
   $('minusPeriodLabel').textContent = d.period || '(All)';
   $('mk_qty').textContent = fmtDec(Math.abs(d.dailyTotal.stock), 1);
   $('mk_amt').textContent = fmtVnd(Math.abs(d.dailyTotal.amount));
