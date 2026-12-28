@@ -1105,7 +1105,7 @@
           ['Nhóm loại · Nhà cung cấp', r.it.categories + ' nhóm · ' + r.it.suppliers + ' NCC'],
           ['Tủ thiết bị', r.tu.items + ' mục · ' + fmtFlex(r.tu.qty) + ' SL'],
           ['Đơn vị tính', r.tu.units + ' đơn vị'],
-          ['Tình trạng', 'Báo cáo snapshot 19/10 · 31/08']
+          ['Tình trạng', 'Cập nhật ' + (r.it.updated || '19/10/2026') + ' · Tủ 31/08']
         ],
         footL: 'Bao-Cao-Thiet-Bi-IT-10050.html', footR: 'Tủ Thiết Bị · 26 mục'
       }
@@ -1145,7 +1145,7 @@
         s: 'Sold ' + fmtFlex(r.fillrate.sold) + ' · ' + fmtInt(r.fillrate.articles) + ' mặt hàng · ' + fmtInt(r.fillrate.lines) + ' dòng · ' + r.fillrate.divisions + ' ngành hàng' };
     }
     if (fileId === 'it') {
-      return { k: 'Báo cáo Thiết bị IT · 19/10/2026', v: fmtInt(r.it.total) + ' thiết bị · ' + r.it.deployed + ' đang dùng', s: r.it.new + ' mới thêm · ' + r.it.categories + ' nhóm loại · ' + r.it.suppliers + ' nhà cung cấp' };
+      return { k: 'Báo cáo Thiết bị IT · ' + (r.it.updated || '19/10/2026'), v: fmtInt(r.it.total) + ' thiết bị · ' + r.it.deployed + ' đang dùng', s: r.it.new + ' mới thêm · ' + r.it.categories + ' nhóm loại · ' + r.it.suppliers + ' nhà cung cấp' };
     }
     if (fileId === 'tu') {
       return { k: 'Tủ Thiết Bị · 31/08/2026', v: r.tu.items + ' mục · ' + fmtFlex(r.tu.qty) + ' SL', s: r.tu.units + ' đơn vị tính · ' + r.day.depts + ' phòng ban đang nhận hàng trong ngày' };

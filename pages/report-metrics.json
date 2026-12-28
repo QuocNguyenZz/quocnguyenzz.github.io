@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28 12:34:35",
+  "generated": "2026-12-28 12:37:33",
   "dataAsOf": "27/12/2026",
   "mtdLabel": "12/2026",
   "rpt18Updated": "2026-12-28 08:06:24",
@@ -117,12 +117,14 @@
       "storeMtdVat": 295855653502.0
     },
     "it": {
-      "total": 165,
-      "new": 84,
+      "total": 207,
+      "new": 126,
       "categories": 10,
-      "deployed": 126,
-      "suppliers": 7,
-      "units": 15
+      "deployed": 135,
+      "suppliers": 8,
+      "units": 10,
+      "updated": "28/12/2026",
+      "source": "github"
     },
     "tu": {
       "items": 26,
