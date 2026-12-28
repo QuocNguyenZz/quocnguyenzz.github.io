@@ -1,31 +1,31 @@
 {
-  "generated": "2026-12-28 08:00:25",
-  "dataAsOf": "26/12/2026",
+  "generated": "2026-12-28 08:30:22",
+  "dataAsOf": "27/12/2026",
   "mtdLabel": "12/2026",
-  "rpt18Updated": "2026-12-27 08:06:02",
-  "rpt18Max": "27/12/2026",
+  "rpt18Updated": "2026-12-28 08:06:24",
+  "rpt18Max": "28/12/2026",
   "brief": {
     "sales": {
       "value": 817135783.0,
-      "date": "26/12/2026"
+      "date": "27/12/2026"
     },
     "invoices": {
       "today": 540,
-      "mtd": 13397,
-      "mtdDays": 26,
+      "mtd": 13453,
+      "mtdDays": 27,
       "customers": 108,
       "delivery": 179,
-      "mtdTo": "26/12/2026"
+      "mtdTo": "27/12/2026"
     },
     "sc": {
       "day": -831431.48,
-      "mtd": -33772886.59,
+      "mtd": -34604318.07,
       "dayTrans": 455,
-      "mtdTrans": 1442,
+      "mtdTrans": 1454,
       "dayDepts": 2,
       "mtdDepts": 15,
       "mtdLabel": "12/2026",
-      "dayDate": "26/12/2026"
+      "dayDate": "27/12/2026"
     },
     "minus": {
       "dailyStock": -5702.009,
@@ -39,57 +39,39 @@
   },
   "reports": {
     "day": {
-      "latest": "26/12/2026",
-      "orderLines": 139,
-      "orders": 43,
-      "articles": 138,
-      "rcvQty": 4987.56,
-      "diff": -324.84,
-      "amount": 345207194.7,
-      "depts": 7,
-      "suppliers": 22,
+      "latest": "27/12/2026",
+      "orderLines": 22,
+      "orders": 4,
+      "articles": 22,
+      "rcvQty": 191.55,
+      "diff": 0.0,
+      "amount": 11573300.0,
+      "depts": 4,
+      "suppliers": 4,
       "topDepts": [
         {
           "department": "0210 HOUSEWARE",
           "dept_no": 210,
-          "rcv_qty": 6.0,
+          "rcv_qty": 40.0,
           "amount": 0.0
         },
         {
-          "department": "0510 BUTCHERY",
-          "dept_no": 510,
-          "rcv_qty": 862.0,
-          "amount": 74379700.0
+          "department": "0410 SWEETED GROCE.1",
+          "dept_no": 410,
+          "rcv_qty": 0.4,
+          "amount": 376000.0
         },
         {
-          "department": "0520 SEAFOOD",
-          "dept_no": 520,
-          "rcv_qty": 424.46,
-          "amount": 116121310.0
+          "department": "0430 SALTED GROCERY",
+          "dept_no": 430,
+          "rcv_qty": 61.15,
+          "amount": 4421300.0
         },
         {
           "department": "0530 PRODUCE",
           "dept_no": 530,
-          "rcv_qty": 1931.1,
-          "amount": 60213484.7
-        },
-        {
-          "department": "0540 DELICATESSEN",
-          "dept_no": 540,
-          "rcv_qty": 107.0,
-          "amount": 2801900.0
-        },
-        {
-          "department": "0560 PERISHABLE",
-          "dept_no": 560,
-          "rcv_qty": 1209.0,
-          "amount": 44990800.0
-        },
-        {
-          "department": "0570 FROZEN",
-          "dept_no": 570,
-          "rcv_qty": 448.0,
-          "amount": 46700000.0
+          "rcv_qty": 90.0,
+          "amount": 6776000.0
         }
       ]
     },
@@ -112,17 +94,17 @@
       "divisions": 5
     },
     "top50": {
-      "date": "26/12/2026",
+      "date": "27/12/2026",
       "items": 50,
-      "qty": 1967.0,
-      "amount": 224549228.0,
+      "qty": 2443.03,
+      "amount": 184417927.0,
       "mtdAmount": 5374758859.0,
       "mtdQty": 57134.03,
       "topItem": {
-        "name": "DAU AN HAPPY PRICE 25KG",
-        "art_no": 259682,
-        "qty": 40,
-        "amount": 37309867
+        "name": "MA DUI GA KHAY WRF-BM",
+        "art_no": 411636,
+        "qty": 554,
+        "amount": 27146000
       },
       "mtdTopItem": {
         "name": "DAU AN HAPPY PRICE 25KG",
@@ -130,9 +112,9 @@
         "qty": 751,
         "amount": 724003373
       },
-      "storeSalesVat": 344165139.0,
-      "storeSalesPlus": 364434757.0,
-      "storeMtdVat": 295637798395.0
+      "storeSalesVat": 217855107.0,
+      "storeSalesPlus": 228315967.0,
+      "storeMtdVat": 295855653502.0
     },
     "it": {
       "total": 165,
@@ -149,7 +131,7 @@
     },
     "invoices": {
       "today": 540,
-      "mtd": 13397,
+      "mtd": 13453,
       "customers": 108,
       "custTotal": 817135783.0,
       "delivery": 179
