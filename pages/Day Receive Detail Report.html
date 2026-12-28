@@ -5182,6 +5182,23 @@ function _minusArtEsc(s){
   return String(s === null || s === undefined ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
+function _minusArtCmp(a, b){
+  var sa = String(a === null || a === undefined ? '' : a).trim();
+  var sb = String(b === null || b === undefined ? '' : b).trim();
+  if (!sa && !sb) return 0;
+  if (!sa) return -1;
+  if (!sb) return 1;
+  var ra = /^\d+$/.test(sa), rb = /^\d+$/.test(sb);
+  if (ra && rb){
+    var na = sa.replace(/^0+(?=\d)/, ''), nb = sb.replace(/^0+(?=\d)/, '');
+    if (na.length !== nb.length) return na.length - nb.length;
+    if (na !== nb) return na < nb ? -1 : 1;
+    return sa.localeCompare(sb);
+  }
+  if (ra !== rb) return ra ? -1 : 1;
+  return sa.localeCompare(sb, undefined, {numeric: true, sensitivity: 'base'});
+}
+/* v20261228-minusarticles-r2: dept tang dan, ART_NO so tang dan */
 function renderMinusArticles(d){
   var tbl = $('minusDetailTable');
   if (!tbl) return;
@@ -5192,8 +5209,8 @@ function renderMinusArticles(d){
     if (isNaN(da)) da = 999999;
     if (isNaN(db)) db = 999999;
     if (da !== db) return da - db;
-    var ca = String(a.art_no || ''), cb = String(b.art_no || '');
-    if (ca !== cb) return ca.localeCompare(cb);
+    var c = _minusArtCmp(a.art_no, b.art_no);
+    if (c) return c;
     return String(a.art_name || '').localeCompare(String(b.art_name || ''));
   });
   var input = $('minusArtSearch');
