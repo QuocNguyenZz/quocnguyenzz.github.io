@@ -1,24 +1,24 @@
 {
-  "generated": "2026-12-29 15:15:27",
+  "generated": "2026-12-29 15:24:44",
   "dataAsOf": "28/12/2026",
   "mtdLabel": "12/2026",
   "rpt18Updated": "2026-12-29 08:53:44",
   "rpt18Max": "29/12/2026",
   "brief": {
     "sales": {
-      "value": 1058500553.0,
+      "value": 1065405953.0,
       "date": "28/12/2026"
     },
     "invoices": {
-      "today": 518,
+      "today": 520,
       "mtd": 14021,
       "mtdDays": 28,
-      "customers": 106,
-      "delivery": 184,
+      "customers": 107,
+      "delivery": 185,
       "mtdTo": "28/12/2026"
     },
     "sc": {
-      "day": -394298.14,
+      "day": -963397.59,
       "mtd": -36110430.92,
       "dayTrans": 365,
       "mtdTrans": 1494,
@@ -124,12 +124,12 @@
       ]
     },
     "rpt18": {
-      "lines": 3907,
-      "qty": 14156.65,
-      "customers": 106,
-      "invoiceAmount": 1058500553.0,
-      "saleAmount": 1084257957.0,
-      "articles": 841,
+      "lines": 3909,
+      "qty": 14158.15,
+      "customers": 107,
+      "invoiceAmount": 1065405953.0,
+      "saleAmount": 1091437057.0,
+      "articles": 843,
       "divisions": 4,
       "departments": 18
     },
@@ -165,13 +165,13 @@
       "storeMtdVat": 296734851526.0
     },
     "it": {
-      "total": 207,
-      "new": 126,
+      "total": 208,
+      "new": 127,
       "categories": 10,
-      "deployed": 135,
+      "deployed": 136,
       "suppliers": 8,
       "units": 10,
-      "updated": "28/12/2026",
+      "updated": "29/12/2026",
       "source": "github"
     },
     "tu": {
@@ -180,11 +180,11 @@
       "units": 8
     },
     "invoices": {
-      "today": 518,
+      "today": 520,
       "mtd": 14021,
-      "customers": 106,
-      "custTotal": 1058500553.0,
-      "delivery": 184
+      "customers": 107,
+      "custTotal": 1065405953.0,
+      "delivery": 185
     }
   }
 }
