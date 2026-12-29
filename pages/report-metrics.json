@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29 08:11:17",
-  "dataAsOf": "27/12/2026",
+  "generated": "2026-12-29 08:30:25",
+  "dataAsOf": "28/12/2026",
   "mtdLabel": "12/2026",
   "rpt18Updated": "2026-12-28 08:06:24",
   "rpt18Max": "28/12/2026",
@@ -22,56 +22,104 @@
       "mtd": -34604318.07,
       "dayTrans": 217,
       "mtdTrans": 1454,
-      "dayDepts": 9,
+      "dayDepts": 10,
       "mtdDepts": 15,
       "mtdLabel": "12/2026",
-      "dayDate": "27/12/2026"
+      "dayDate": "28/12/2026"
     },
     "minus": {
-      "dailyStock": -3409.339,
-      "dailyAmount": -198827659.02,
-      "deptStock": -5702.009,
-      "deptAmount": -340110177.54,
-      "cats": 13,
-      "depts": 16,
-      "period": "27/12/2026"
+      "dailyStock": -5513.424,
+      "dailyAmount": -328491882.28,
+      "deptStock": -5513.424,
+      "deptAmount": -328491882.28,
+      "cats": 14,
+      "depts": 11,
+      "period": "28/12/2026"
     }
   },
   "reports": {
     "day": {
-      "latest": "27/12/2026",
-      "orderLines": 22,
-      "orders": 4,
-      "articles": 22,
-      "rcvQty": 191.55,
-      "diff": 0.0,
-      "amount": 11573300.0,
-      "depts": 4,
-      "suppliers": 4,
+      "latest": "28/12/2026",
+      "orderLines": 427,
+      "orders": 115,
+      "articles": 353,
+      "rcvQty": 20376.38,
+      "diff": -131.72,
+      "amount": 1341473597.8,
+      "depts": 13,
+      "suppliers": 37,
       "topDepts": [
         {
           "department": "0210 HOUSEWARE",
           "dept_no": 210,
-          "rcv_qty": 40.0,
-          "amount": 0.0
+          "rcv_qty": 30.0,
+          "amount": 3820000.0
         },
         {
           "department": "0410 SWEETED GROCE.1",
           "dept_no": 410,
-          "rcv_qty": 0.4,
-          "amount": 376000.0
+          "rcv_qty": 80.0,
+          "amount": 4459200.0
+        },
+        {
+          "department": "0420 SWEETED GROCE.2",
+          "dept_no": 420,
+          "rcv_qty": 300.0,
+          "amount": 17400000.0
         },
         {
           "department": "0430 SALTED GROCERY",
           "dept_no": 430,
-          "rcv_qty": 61.15,
-          "amount": 4421300.0
+          "rcv_qty": 5453.0,
+          "amount": 277002600.0
+        },
+        {
+          "department": "0470 HOUSEHOLD",
+          "dept_no": 470,
+          "rcv_qty": 424.0,
+          "amount": 35824000.0
+        },
+        {
+          "department": "0510 BUTCHERY",
+          "dept_no": 510,
+          "rcv_qty": 5423.3,
+          "amount": 575539290.0
+        },
+        {
+          "department": "0520 SEAFOOD",
+          "dept_no": 520,
+          "rcv_qty": 1123.95,
+          "amount": 154707397.0
         },
         {
           "department": "0530 PRODUCE",
           "dept_no": 530,
-          "rcv_qty": 90.0,
-          "amount": 6776000.0
+          "rcv_qty": 5413.54,
+          "amount": 174855100.8
+        },
+        {
+          "department": "0540 DELICATESSEN",
+          "dept_no": 540,
+          "rcv_qty": 712.6,
+          "amount": 16586410.0
+        },
+        {
+          "department": "0550 BAKERY",
+          "dept_no": 550,
+          "rcv_qty": 24.0,
+          "amount": 2328000.0
+        },
+        {
+          "department": "0560 PERISHABLE",
+          "dept_no": 560,
+          "rcv_qty": 1124.0,
+          "amount": 55716000.0
+        },
+        {
+          "department": "0570 FROZEN",
+          "dept_no": 570,
+          "rcv_qty": 258.0,
+          "amount": 23235600.0
         }
       ]
     },
