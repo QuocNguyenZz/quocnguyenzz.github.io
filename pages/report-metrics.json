@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29 10:00:20",
+  "generated": "2026-12-29 10:10:10",
   "dataAsOf": "28/12/2026",
   "mtdLabel": "12/2026",
   "rpt18Updated": "2026-12-29 08:53:44",
@@ -7,15 +7,15 @@
   "brief": {
     "sales": {
       "value": 849549367.0,
-      "date": "27/12/2026"
+      "date": "28/12/2026"
     },
     "invoices": {
       "today": 500,
-      "mtd": 13453,
-      "mtdDays": 27,
+      "mtd": 14021,
+      "mtdDays": 28,
       "customers": 99,
       "delivery": 176,
-      "mtdTo": "27/12/2026"
+      "mtdTo": "28/12/2026"
     },
     "sc": {
       "day": -1506112.85,
@@ -142,17 +142,17 @@
       "divisions": 5
     },
     "top50": {
-      "date": "27/12/2026",
+      "date": "28/12/2026",
       "items": 50,
-      "qty": 2443.03,
-      "amount": 184417927.0,
+      "qty": 4821.45,
+      "amount": 426534306.0,
       "mtdAmount": 5374758859.0,
       "mtdQty": 57134.03,
       "topItem": {
-        "name": "MA DUI GA KHAY WRF-BM",
-        "art_no": 411636,
-        "qty": 554,
-        "amount": 27146000
+        "name": "DAU AN HAPPY PRICE 25KG",
+        "art_no": 259682,
+        "qty": 45,
+        "amount": 42871144
       },
       "mtdTopItem": {
         "name": "DAU AN HAPPY PRICE 25KG",
@@ -160,9 +160,9 @@
         "qty": 751,
         "amount": 724003373
       },
-      "storeSalesVat": 217855107.0,
-      "storeSalesPlus": 228315967.0,
-      "storeMtdVat": 295855653502.0
+      "storeSalesVat": 879198024.0,
+      "storeSalesPlus": 928913589.0,
+      "storeMtdVat": 296734851526.0
     },
     "it": {
       "total": 207,
@@ -181,7 +181,7 @@
     },
     "invoices": {
       "today": 500,
-      "mtd": 13453,
+      "mtd": 14021,
       "customers": 99,
       "custTotal": 849549367.0,
       "delivery": 176
