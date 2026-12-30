@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30 07:53:35",
+  "generated": "2026-12-30 08:00:25",
   "dataAsOf": "29/12/2026",
   "mtdLabel": "12/2026",
   "rpt18Updated": "2026-12-29 08:53:44",
@@ -10,12 +10,12 @@
       "date": "29/12/2026"
     },
     "invoices": {
-      "today": 550,
-      "mtd": 5531,
-      "mtdDays": 0,
+      "today": 519,
+      "mtd": 14549,
+      "mtdDays": 29,
       "customers": 109,
-      "delivery": 0,
-      "mtdTo": ""
+      "delivery": 187,
+      "mtdTo": "29/12/2026"
     },
     "sc": {
       "day": -1998687.38,
@@ -28,13 +28,13 @@
       "dayDate": "29/12/2026"
     },
     "minus": {
-      "dailyStock": -6444.39,
-      "dailyAmount": -385509857.81,
+      "dailyStock": -6032.99,
+      "dailyAmount": -328048265.85,
       "deptStock": -6444.39,
       "deptAmount": -385509857.81,
-      "cats": 17,
+      "cats": 13,
       "depts": 14,
-      "period": "29/12/2026"
+      "period": "28/12/2026"
     }
   },
   "reports": {
@@ -116,8 +116,8 @@
       "items": 50,
       "qty": 5020.22,
       "amount": 706958009.0,
-      "mtdAmount": 11012065855.0,
-      "mtdQty": 122329.21,
+      "mtdAmount": 5374758859.0,
+      "mtdQty": 57134.03,
       "topItem": {
         "name": "BIA HEINEKEN SILVER 250ML*24",
         "art_no": 390070,
@@ -127,12 +127,12 @@
       "mtdTopItem": {
         "name": "DAU AN HAPPY PRICE 25KG",
         "art_no": "259682",
-        "qty": 1185,
-        "amount": 1131169965
+        "qty": 751,
+        "amount": 724003373
       },
       "storeSalesVat": 1200635826.0,
       "storeSalesPlus": 1279222074.0,
-      "storeMtdVat": 27304380695.0
+      "storeMtdVat": 297935487352.0
     },
     "it": {
       "total": 208,
@@ -150,11 +150,11 @@
       "units": 8
     },
     "invoices": {
-      "today": 550,
-      "mtd": 5531,
-      "customers": 0,
-      "custTotal": 0.0,
-      "delivery": 0
+      "today": 519,
+      "mtd": 14549,
+      "customers": 109,
+      "custTotal": 817670713.0,
+      "delivery": 187
     }
   }
 }
