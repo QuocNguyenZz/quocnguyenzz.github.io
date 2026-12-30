@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30 12:00:22",
+  "generated": "2026-12-30 12:09:09",
   "dataAsOf": "29/12/2026",
   "mtdLabel": "12/2026",
   "rpt18Updated": "2026-12-30 08:06:12",
@@ -18,23 +18,23 @@
       "mtdTo": "29/12/2026"
     },
     "sc": {
-      "day": -1998687.38,
+      "day": -1516560.0,
       "mtd": -38109118.3,
-      "dayTrans": 359,
+      "dayTrans": 392,
       "mtdTrans": 1505,
-      "dayDepts": 4,
+      "dayDepts": 1,
       "mtdDepts": 16,
       "mtdLabel": "12/2026",
       "dayDate": "29/12/2026"
     },
     "minus": {
-      "dailyStock": -6032.99,
-      "dailyAmount": -328048265.85,
+      "dailyStock": -5501.615,
+      "dailyAmount": -334062416.63,
       "deptStock": -6444.39,
       "deptAmount": -385509857.81,
-      "cats": 13,
+      "cats": 16,
       "depts": 14,
-      "period": "28/12/2026"
+      "period": "29/12/2026"
     }
   },
   "reports": {
