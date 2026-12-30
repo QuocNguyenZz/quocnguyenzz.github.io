@@ -1,125 +1,95 @@
 {
-  "generated": "2026-12-30 07:31:18",
-  "dataAsOf": "28/12/2026",
+  "generated": "2026-12-30 07:53:35",
+  "dataAsOf": "29/12/2026",
   "mtdLabel": "12/2026",
   "rpt18Updated": "2026-12-29 08:53:44",
   "rpt18Max": "29/12/2026",
   "brief": {
     "sales": {
       "value": 817670713.0,
-      "date": "28/12/2026"
+      "date": "29/12/2026"
     },
     "invoices": {
-      "today": 519,
-      "mtd": 14021,
-      "mtdDays": 28,
+      "today": 550,
+      "mtd": 5531,
+      "mtdDays": 0,
       "customers": 109,
-      "delivery": 187,
-      "mtdTo": "28/12/2026"
+      "delivery": 0,
+      "mtdTo": ""
     },
     "sc": {
       "day": -1998687.38,
-      "mtd": -36110430.92,
+      "mtd": -38109118.3,
       "dayTrans": 359,
-      "mtdTrans": 1494,
+      "mtdTrans": 1505,
       "dayDepts": 4,
       "mtdDepts": 16,
       "mtdLabel": "12/2026",
-      "dayDate": "28/12/2026"
+      "dayDate": "29/12/2026"
     },
     "minus": {
-      "dailyStock": -6032.99,
-      "dailyAmount": -328048265.85,
-      "deptStock": -6032.99,
-      "deptAmount": -328048265.85,
-      "cats": 13,
-      "depts": 10,
-      "period": "28/12/2026"
+      "dailyStock": -6444.39,
+      "dailyAmount": -385509857.81,
+      "deptStock": -6444.39,
+      "deptAmount": -385509857.81,
+      "cats": 17,
+      "depts": 14,
+      "period": "29/12/2026"
     }
   },
   "reports": {
     "day": {
-      "latest": "28/12/2026",
-      "orderLines": 427,
-      "orders": 115,
-      "articles": 353,
-      "rcvQty": 20376.38,
-      "diff": -131.72,
-      "amount": 1341473597.8,
-      "depts": 13,
-      "suppliers": 37,
+      "latest": "29/12/2026",
+      "orderLines": 265,
+      "orders": 72,
+      "articles": 237,
+      "rcvQty": 10779.53,
+      "diff": -85.77,
+      "amount": 955864456.1,
+      "depts": 7,
+      "suppliers": 36,
       "topDepts": [
-        {
-          "department": "0210 HOUSEWARE",
-          "dept_no": 210,
-          "rcv_qty": 30.0,
-          "amount": 3820000.0
-        },
-        {
-          "department": "0410 SWEETED GROCE.1",
-          "dept_no": 410,
-          "rcv_qty": 80.0,
-          "amount": 4459200.0
-        },
-        {
-          "department": "0420 SWEETED GROCE.2",
-          "dept_no": 420,
-          "rcv_qty": 300.0,
-          "amount": 17400000.0
-        },
         {
           "department": "0430 SALTED GROCERY",
           "dept_no": 430,
-          "rcv_qty": 5453.0,
-          "amount": 277002600.0
-        },
-        {
-          "department": "0470 HOUSEHOLD",
-          "dept_no": 470,
-          "rcv_qty": 424.0,
-          "amount": 35824000.0
+          "rcv_qty": 981.0,
+          "amount": 30032000.0
         },
         {
           "department": "0510 BUTCHERY",
           "dept_no": 510,
-          "rcv_qty": 5423.3,
-          "amount": 575539290.0
+          "rcv_qty": 2831.3,
+          "amount": 370743070.0
         },
         {
           "department": "0520 SEAFOOD",
           "dept_no": 520,
-          "rcv_qty": 1123.95,
-          "amount": 154707397.0
+          "rcv_qty": 1351.32,
+          "amount": 284009760.0
         },
         {
           "department": "0530 PRODUCE",
           "dept_no": 530,
-          "rcv_qty": 5413.54,
-          "amount": 174855100.8
+          "rcv_qty": 2240.41,
+          "amount": 55907146.1
         },
         {
           "department": "0540 DELICATESSEN",
           "dept_no": 540,
-          "rcv_qty": 712.6,
-          "amount": 16586410.0
-        },
-        {
-          "department": "0550 BAKERY",
-          "dept_no": 550,
-          "rcv_qty": 24.0,
-          "amount": 2328000.0
+          "rcv_qty": 577.5,
+          "amount": 13097980.0
         },
         {
           "department": "0560 PERISHABLE",
           "dept_no": 560,
-          "rcv_qty": 1124.0,
-          "amount": 55716000.0
+          "rcv_qty": 2023.0,
+          "amount": 122778500.0
         },
         {
           "department": "0570 FROZEN",
           "dept_no": 570,
-          "rcv_qty": 258.0,
-          "amount": 23235600.0
+          "rcv_qty": 775.0,
+          "amount": 79296000.0
         }
       ]
     },
@@ -142,27 +112,27 @@
       "divisions": 5
     },
     "top50": {
-      "date": "28/12/2026",
+      "date": "29/12/2026",
       "items": 50,
-      "qty": 4821.45,
-      "amount": 426534306.0,
-      "mtdAmount": 5374758859.0,
-      "mtdQty": 57134.03,
+      "qty": 5020.22,
+      "amount": 706958009.0,
+      "mtdAmount": 11012065855.0,
+      "mtdQty": 122329.21,
       "topItem": {
-        "name": "DAU AN HAPPY PRICE 25KG",
-        "art_no": 259682,
-        "qty": 45,
-        "amount": 42871144
+        "name": "BIA HEINEKEN SILVER 250ML*24",
+        "art_no": 390070,
+        "qty": 300,
+        "amount": 101826000
       },
       "mtdTopItem": {
         "name": "DAU AN HAPPY PRICE 25KG",
         "art_no": "259682",
-        "qty": 751,
-        "amount": 724003373
+        "qty": 1185,
+        "amount": 1131169965
       },
-      "storeSalesVat": 879198024.0,
-      "storeSalesPlus": 928913589.0,
-      "storeMtdVat": 296734851526.0
+      "storeSalesVat": 1200635826.0,
+      "storeSalesPlus": 1279222074.0,
+      "storeMtdVat": 27304380695.0
     },
     "it": {
       "total": 208,
@@ -180,11 +150,11 @@
       "units": 8
     },
     "invoices": {
-      "today": 519,
-      "mtd": 14021,
-      "customers": 109,
-      "custTotal": 817670713.0,
-      "delivery": 187
+      "today": 550,
+      "mtd": 5531,
+      "customers": 0,
+      "custTotal": 0.0,
+      "delivery": 0
     }
   }
 }
