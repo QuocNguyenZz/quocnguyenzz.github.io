@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31 13:34:55",
+  "generated": "2026-12-31 13:50:15",
   "dataAsOf": "30/12/2026",
   "mtdLabel": "12/2026",
   "rpt18Updated": "2026-12-31 08:06:27",
@@ -30,8 +30,8 @@
       "today": "31/12/2026"
     },
     "minus": {
-      "dailyStock": -5595.761,
-      "dailyAmount": -372332588.43,
+      "dailyStock": -5287.229,
+      "dailyAmount": -365536563.83,
       "deptStock": -6199.109,
       "deptAmount": -419012300.16,
       "cats": 15,
