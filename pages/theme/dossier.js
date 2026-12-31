@@ -1041,13 +1041,14 @@
       {
         file: 'day', color: '#e7a15c', icon: 'sliders', title: 'Stock Correction',
         sub: 'Điều chỉnh tồn kho theo ngày & MTD', href: FILE_MAP.day.href,
-        value: fullVnd(b.sc.day), neg: b.sc.day < 0, note: 'Ngày ' + (b.sc.dayDate || m.dataAsOf),
+        value: (b.sc.dayEmpty ? '—' : fullVnd(b.sc.day)), neg: (!b.sc.dayEmpty && b.sc.day < 0),
+        note: (b.sc.dayEmpty ? ('Chưa có dữ liệu ngày ' + (b.sc.today || '')) : ('Ngày ' + (b.sc.today || b.sc.dayDate || m.dataAsOf))),
         rows: [
           ['MTD ' + (b.sc.mtdLabel || ''), fullVnd(b.sc.mtd), b.sc.mtd < 0 ? 'neg' : ''],
-          ['Giao dịch ngày / MTD', fmtInt(b.sc.dayTrans) + ' / ' + fmtInt(b.sc.mtdTrans)],
-          ['Phòng ban phát sinh / MTD', b.sc.dayDepts + ' / ' + b.sc.mtdDepts]
+          ['Giao dịch ngày / MTD', (b.sc.dayEmpty ? '—' : fmtInt(b.sc.dayTrans)) + ' / ' + fmtInt(b.sc.mtdTrans)],
+          ['Phòng ban phát sinh / MTD', (b.sc.dayEmpty ? '—' : b.sc.dayDepts) + ' / ' + b.sc.mtdDepts]
         ],
-        footL: 'sc-data.json · ' + (b.sc.dayDate || m.dataAsOf), footR: 'BY DAY · MTD'
+        footL: 'sc-data.json · ' + (b.sc.dayEmpty ? ('BY DAY trống · ' + (b.sc.today || '')) : (b.sc.today || b.sc.dayDate || m.dataAsOf)), footR: 'BY DAY · MTD'
       },
       {
         file: 'rpt18', color: '#7c9a92', icon: 'file', title: 'RPT18 Fillrate',
@@ -1112,7 +1113,7 @@
     ];
     grid.innerHTML = cards.map(pulseCard).join('');
     var chips = [
-      { c: '#e7a15c', k: 'SC', v: (b.sc.dayDate || m.dataAsOf) },
+      { c: '#e7a15c', k: 'SC', v: (b.sc.dayEmpty ? (b.sc.today || m.dataAsOf) : (b.sc.today || b.sc.dayDate || m.dataAsOf)) },
       { c: '#7c9a92', k: 'RPT18', v: (m.rpt18Max || '') },
       { c: '#d98ca6', k: 'Fill Rate', v: fmtFlex(r.fillrate.fillRate) + '%' },
       { c: '#8f8cff', k: 'Thiết bị', v: (r.it.total || 0) + ' T.bị' },
@@ -1129,8 +1130,9 @@
     if (!m) return null;
     var b = m.brief, r = m.reports;
     if (fileId === 'day') {
-      return { k: 'Stock Correction · ' + (b.sc.dayDate || m.dataAsOf), v: fullVnd(b.sc.day) + ' / MTD ' + fullVnd(b.sc.mtd),
-        s: fmtInt(b.sc.dayTrans) + ' giao dịch ngày · ' + fmtInt(b.sc.mtdTrans) + ' MTD · ' + b.sc.dayDepts + ' phòng ban · Minus ngày ' + moneyShort(b.minus.dailyAmount) + ' · ' + fmtInt(b.invoices.today) + ' hóa đơn' };
+      return { k: 'Stock Correction · ' + (b.sc.dayEmpty ? ('chưa có dữ liệu ngày ' + (b.sc.today || '')) : (b.sc.today || b.sc.dayDate || m.dataAsOf)),
+        v: (b.sc.dayEmpty ? '—' : fullVnd(b.sc.day)) + ' / MTD ' + fullVnd(b.sc.mtd),
+        s: (b.sc.dayEmpty ? 'BY DAY trống (Symphony chưa phát hành)' : (fmtInt(b.sc.dayTrans) + ' giao dịch ngày · ' + b.sc.dayDepts + ' phòng ban')) + ' · ' + fmtInt(b.sc.mtdTrans) + ' MTD · Minus ngày ' + moneyShort(b.minus.dailyAmount) + ' · ' + fmtInt(b.invoices.today) + ' hóa đơn' };
     }
     if (fileId === 'rpt18') {
       return { k: 'RPT18 Fillrate · ' + (m.rpt18Max || ''), v: fmtInt(r.rpt18.lines) + ' dòng · ' + fullVnd(r.rpt18.invoiceAmount),
@@ -1168,14 +1170,14 @@
     var invEl = $('#dzInv'); if (invEl) invEl.textContent = fmtInt(inv.today);
     var invDate = $('#dzInvDate'); if (invDate) invDate.textContent = String(inv.mtdTo || b.sales.date || '').slice(0, 5);
     var imeta = $('#dzInvMeta'); if (imeta) imeta.textContent = 'MTD ' + fmtInt(inv.mtd) + ' · ' + fmtInt(inv.customers) + ' KH · ' + fmtInt(inv.delivery) + ' địa chỉ giao';
-    setNeg($('#dzSc'), fullVnd(b.sc.day));
-    var scmeta = $('#dzScMeta'); if (scmeta) scmeta.textContent = b.sc.dayDepts + ' phòng ban · ' + fmtInt(b.sc.dayTrans) + ' giao dịch · MTD ' + (b.sc.mtdLabel || '');
+    setNeg($('#dzSc'), b.sc.dayEmpty ? '—' : fullVnd(b.sc.day));
+    var scmeta = $('#dzScMeta'); if (scmeta) scmeta.textContent = (b.sc.dayEmpty ? ('Chưa có dữ liệu ngày ' + (b.sc.today || '')) : (b.sc.dayDepts + ' phòng ban · ' + fmtInt(b.sc.dayTrans) + ' giao dịch')) + ' · MTD ' + (b.sc.mtdLabel || '');
     setNeg($('#dzMinus'), compactVnd(b.minus.dailyAmount));
     var mmeta = $('#dzMinusMeta'); if (mmeta) mmeta.textContent = b.minus.cats + ' nhóm ngành · ' + b.minus.depts + ' phòng ban · kỳ ' + (b.minus.period || '');
     var sub = $('#dzPulseSub'); if (sub) sub.textContent = 'SC · RPT18 Fillrate · TOP 50 · Minus · Day Receive · Thiết bị — kỳ ' + (m.dataAsOf || '') + (m.rpt18Max ? ' → ' + m.rpt18Max : '');
     renderPulse(m);
     var live = {
-      day: 'SC ' + fullVnd(b.sc.day) + ' · ' + fmtInt(inv.today) + ' HĐ',
+      day: 'SC ' + (b.sc.dayEmpty ? '—' : fullVnd(b.sc.day)) + ' · ' + fmtInt(inv.today) + ' HĐ',
       rpt18: fmtInt(r.rpt18.lines) + ' dòng · ' + compactVnd(r.rpt18.invoiceAmount),
       stockcheck: 'Kiểm thùng · barcode · HSD',
       tu: r.tu.items + ' mục · ' + fmtFlex(r.tu.qty) + ' SL',
