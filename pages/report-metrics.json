@@ -1,20 +1,20 @@
 {
-  "generated": "2026-12-31 11:00:20",
+  "generated": "2026-12-31 11:11:06",
   "dataAsOf": "30/12/2026",
   "mtdLabel": "12/2026",
   "rpt18Updated": "2026-12-31 08:06:27",
   "rpt18Max": "31/12/2026",
   "brief": {
     "sales": {
-      "value": 795975938.0,
+      "value": 823074338.0,
       "date": "30/12/2026"
     },
     "invoices": {
-      "today": 522,
+      "today": 525,
       "mtd": 15152,
       "mtdDays": 30,
-      "customers": 97,
-      "delivery": 168,
+      "customers": 98,
+      "delivery": 169,
       "mtdTo": "30/12/2026"
     },
     "sc": {
@@ -120,11 +120,11 @@
       ]
     },
     "rpt18": {
-      "lines": 4058,
-      "qty": 12478.38,
-      "customers": 97,
-      "invoiceAmount": 795975938.0,
-      "saleAmount": 815793623.0,
+      "lines": 4061,
+      "qty": 12548.38,
+      "customers": 98,
+      "invoiceAmount": 823074338.0,
+      "saleAmount": 842892023.0,
       "articles": 790,
       "divisions": 4,
       "departments": 19
@@ -176,11 +176,11 @@
       "units": 8
     },
     "invoices": {
-      "today": 522,
+      "today": 525,
       "mtd": 15152,
-      "customers": 97,
-      "custTotal": 795975938.0,
-      "delivery": 168
+      "customers": 98,
+      "custTotal": 823074338.0,
+      "delivery": 169
     }
   }
 }
