@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01 10:00:21",
+  "generated": "2027-01-01 10:09:39",
   "dataAsOf": "31/12/2026",
   "mtdLabel": "12/2026",
   "rpt18Updated": "2027-01-01 08:06:01",
@@ -7,15 +7,15 @@
   "brief": {
     "sales": {
       "value": 1224756309.0,
-      "date": "30/12/2026"
+      "date": "31/12/2026"
     },
     "invoices": {
       "today": 582,
-      "mtd": 15152,
-      "mtdDays": 30,
+      "mtd": 15734,
+      "mtdDays": 31,
       "customers": 116,
       "delivery": 193,
-      "mtdTo": "30/12/2026"
+      "mtdTo": "31/12/2026"
     },
     "sc": {
       "day": null,
@@ -114,17 +114,17 @@
       "divisions": 5
     },
     "top50": {
-      "date": "30/12/2026",
+      "date": "31/12/2026",
       "items": 50,
-      "qty": 4759.81,
-      "amount": 534433523.0,
+      "qty": 5191.1,
+      "amount": 755599367.0,
       "mtdAmount": 5374758859.0,
       "mtdQty": 57134.03,
       "topItem": {
         "name": "DAU AN HAPPY PRICE 25KG",
         "art_no": 259682,
-        "qty": 60,
-        "amount": 55639507
+        "qty": 196,
+        "amount": 180801148
       },
       "mtdTopItem": {
         "name": "DAU AN HAPPY PRICE 25KG",
@@ -132,9 +132,9 @@
         "qty": 751,
         "amount": 724003373
       },
-      "storeSalesVat": 928464929.0,
-      "storeSalesPlus": 982656091.0,
-      "storeMtdVat": 298863952281.0
+      "storeSalesVat": 1199431627.0,
+      "storeSalesPlus": 1280804010.0,
+      "storeMtdVat": 300063383908.0
     },
     "it": {
       "total": 208,
@@ -153,7 +153,7 @@
     },
     "invoices": {
       "today": 582,
-      "mtd": 15152,
+      "mtd": 15734,
       "customers": 116,
       "custTotal": 1224756309.0,
       "delivery": 193
