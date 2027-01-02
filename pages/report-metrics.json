@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01 19:03:25",
+  "generated": "2027-01-02 07:00:23",
   "dataAsOf": "31/12/2026",
   "mtdLabel": "12/2026",
   "rpt18Updated": "2027-01-01 08:06:01",
@@ -27,7 +27,7 @@
       "mtdLabel": "12/2026",
       "dayDate": "31/12/2026",
       "dayEmpty": true,
-      "today": "01/01/2027"
+      "today": "02/01/2027"
     },
     "minus": {
       "dailyStock": -6266.953,
