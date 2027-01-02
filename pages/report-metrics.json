@@ -1,7 +1,7 @@
 {
-  "generated": "2027-01-02 08:11:06",
+  "generated": "2027-01-02 08:30:22",
   "dataAsOf": "31/12/2026",
-  "mtdLabel": "12/2026",
+  "mtdLabel": "01/2027",
   "rpt18Updated": "2027-01-02 08:05:04",
   "rpt18Max": "01/01/2027",
   "brief": {
@@ -19,13 +19,13 @@
     },
     "sc": {
       "day": null,
-      "mtd": -44854664.28,
+      "mtd": 0.0,
       "dayTrans": null,
-      "mtdTrans": 1572,
+      "mtdTrans": 1,
       "dayDepts": null,
-      "mtdDepts": 16,
-      "mtdLabel": "12/2026",
-      "dayDate": "31/12/2026",
+      "mtdDepts": 0,
+      "mtdLabel": "01/2027",
+      "dayDate": "01/01/2027",
       "dayEmpty": true,
       "today": "02/01/2027"
     },
