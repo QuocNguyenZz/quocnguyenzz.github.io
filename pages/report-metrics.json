@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-02 10:00:20",
+  "generated": "2027-01-02 10:08:21",
   "dataAsOf": "31/12/2026",
   "mtdLabel": "01/2027",
   "rpt18Updated": "2027-01-02 08:05:04",
@@ -7,15 +7,15 @@
   "brief": {
     "sales": {
       "value": 17792545.0,
-      "date": "31/12/2026"
+      "date": "01/01/2027"
     },
     "invoices": {
       "today": 4,
-      "mtd": 15734,
-      "mtdDays": 31,
+      "mtd": 4,
+      "mtdDays": 1,
       "customers": 1,
       "delivery": 1,
-      "mtdTo": "31/12/2026"
+      "mtdTo": "01/01/2027"
     },
     "sc": {
       "day": null,
@@ -114,17 +114,17 @@
       "divisions": 5
     },
     "top50": {
-      "date": "31/12/2026",
-      "items": 50,
-      "qty": 5191.1,
-      "amount": 755599367.0,
+      "date": "01/01/2027",
+      "items": 12,
+      "qty": 393.0,
+      "amount": 17792545.0,
       "mtdAmount": 5374758859.0,
       "mtdQty": 57134.03,
       "topItem": {
-        "name": "DAU AN HAPPY PRICE 25KG",
-        "art_no": 259682,
-        "qty": 196,
-        "amount": 180801148
+        "name": "DU DU RUOT VANG LOAI 1",
+        "art_no": 400114,
+        "qty": 100,
+        "amount": 4650000
       },
       "mtdTopItem": {
         "name": "DAU AN HAPPY PRICE 25KG",
@@ -132,9 +132,9 @@
         "qty": 751,
         "amount": 724003373
       },
-      "storeSalesVat": 1199431627.0,
-      "storeSalesPlus": 1280804010.0,
-      "storeMtdVat": 300063383908.0
+      "storeSalesVat": 17792545.0,
+      "storeSalesPlus": 18682173.0,
+      "storeMtdVat": 300081176453.0
     },
     "it": {
       "total": 208,
@@ -153,7 +153,7 @@
     },
     "invoices": {
       "today": 4,
-      "mtd": 15734,
+      "mtd": 4,
       "customers": 1,
       "custTotal": 17792545.0,
       "delivery": 1
